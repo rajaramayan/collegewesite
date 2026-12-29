@@ -39,6 +39,22 @@ The Insights page charts seats and notices from `content/*.json`. Its question b
 - If Claude declines a question, Anthropic may retry it on another Claude model (`fallbacks` in `ask.mjs`).
 - Restart the server after changing content, so the assistant sees it.
 
+## Deploying on Streamlit
+
+`streamlit_app.py` shows the same pages full screen and answers the question box in Python. The pages it shows are in `streamlit_site/`, which is committed because Streamlit's servers do not run Node.
+
+1. Sign in at https://share.streamlit.io with the GitHub account that owns the repository, and choose **Create app**.
+2. Repository `rajaramayan/collegewesite`, branch `main`, main file `streamlit_app.py`. Choose an address ending in `.streamlit.app`, then **Deploy**.
+3. For the assistant, open the app's **Settings, Secrets** and add these lines. Never commit the key.
+
+       ANTHROPIC_API_KEY = "your key"
+       ASK_DAILY_LIMIT = 200
+
+After changing content, run `npm run streamlit`, then commit and push. Streamlit picks up the push by itself.
+
+- The staff page is not on Streamlit, because files saved there are lost when the app restarts. Add notices with the staff page on your own computer, then run `npm run streamlit` and push.
+- To try it locally: `pip install -r requirements.txt`, then `streamlit run streamlit_app.py`.
+
 ## Going live
 
 1. Get the school's approval, and have the college's hosting manager create new1.pusat.edu.np.

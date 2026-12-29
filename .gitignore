@@ -3,3 +3,5 @@ node_modules/
 removed/
 dist/
 deploy/
+.streamlit/secrets.toml
+__pycache__/

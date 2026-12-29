@@ -14,13 +14,14 @@ const PER_VISITOR = 8, WINDOW = 10 * 60_000;
 const DAILY = Number(process.env.ASK_DAILY_LIMIT) || 200;
 
 const read = f => JSON.parse(readFileSync(new URL(`./content/${f}`, import.meta.url), 'utf8'));
-let Reply, SYSTEM;
+let Reply, SYSTEM, choices;
 // Called at start, and again when staff change a notice.
 export function reload() {
 const programs = read('programs.json'), notices = read('notices.json'), site = read('site.json'), syllabus = read('syllabus.json');
 const courses = Object.fromEntries(Object.entries(syllabus).map(([k, y]) => [k, { note: y.note, semesters: y.semesters.map(m => m.courses.map(c => c.title)), electives: y.electives?.map(e => [e.track, e.courses.map(c => c.title)]) }]));
 const types = [...new Set(notices.map(n => n.type))], years = [...new Set(notices.map(n => n.date.slice(0, 4)))];
 
+choices = { years, types };
 Reply = z.object({
   answer: z.string(),
   view: z.enum(['none', 'seats_by_program', 'seats_by_level', 'notices_by_year', 'notices_by_month', 'notices_by_type']),
@@ -41,6 +42,8 @@ ${JSON.stringify({ analytics: analyse(programs, notices), programs, courses_by_s
 </data>`;
 }
 reload();
+// The Streamlit version (streamlit.mjs) uses the same prompt.
+export const prompt = () => ({ system: SYSTEM, ...choices });
 
 let client = null;
 let connected = Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN || process.env.ANTHROPIC_PROFILE || existsSync(join(homedir(), '.config', 'anthropic')));
