@@ -1,0 +1,75 @@
+# PUSAT website
+
+Static website for Purbanchal University School of Science and Technology, planned for new1.pusat.edu.np. It needs Node 20.12 or later. The pages have no dependencies; the AI assistant uses the packages in `package.json`.
+
+    npm install        # once, for the assistant
+    node build.mjs     # writes dist/
+    node serve.mjs     # preview at http://localhost:8190
+
+## Updating content
+
+| To change | Edit |
+|---|---|
+| Contacts, director, intake banner | `content/site.json` |
+| Programs, seats, eligibility | `content/programs.json` |
+| Notices and results | `content/notices.json`, with files in `static/docs/` |
+| Course lists and syllabus files | `content/syllabus.json`, with files in `static/docs/syllabus/` |
+| Page text and layout | `build.mjs`, `static/style.css` |
+
+Run `node build.mjs` after each change. When an intake opens, set `intake.open` to `true` and update its text.
+
+## Staff page for notices
+
+Staff add, edit and remove notices at `/admin/`, and the site rebuilds itself after each change. It needs `node serve.mjs` running.
+
+- Set the password with `node set-password.mjs`, then restart the server. Run it again to change the password.
+- Everyone shares one password. Sign-in lasts 8 hours, and five wrong passwords block that address for 15 minutes.
+- Attachments can be PDF, JPG or PNG, 20 MB in total. Files from removed notices move to `removed/`, which is not public. Delete them from there when no longer needed.
+- Changes are written to `content/notices.json` and `static/docs/` on the server. Back up both, and do not overwrite them when uploading a new version of the site.
+
+## Insights and the AI assistant
+
+The Insights page charts seats and notices from `content/*.json`. Its question box uses Claude (`ask.mjs`).
+
+- Claude writes the sentence and picks a chart. The page draws the chart from the data, so chart numbers never come from the model.
+- To connect it, copy `.env.example` to `.env`, add an API key from https://platform.claude.com, and restart `node serve.mjs`. For local work, `ant auth login` also works, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+- Without a key the question box is switched off and the charts still work.
+- Limits: 300 characters a question, 8 questions per visitor in 10 minutes, and `ASK_DAILY_LIMIT` a day in total. Counts reset when the server restarts. Set a spend limit in the Claude Console too.
+- The server log records token counts, not questions. Questions go to Anthropic, and Claude Opus 5.6 requires 30-day data retention.
+- If Claude declines a question, Anthropic may retry it on another Claude model (`fallbacks` in `ask.mjs`).
+- Restart the server after changing content, so the assistant sees it.
+
+## Going live
+
+1. Get the school's approval, and have the college's hosting manager create new1.pusat.edu.np.
+2. Have the office check the items below.
+3. Set `"preview": false` in `content/site.json`. This removes the preview bar and lets search engines index the site.
+4. Build, then upload everything in `dist/`, including `.htaccess`, to the web root. Turn on HTTPS at the host.
+5. For the assistant, the host must run Node. Run `node serve.mjs` as the Node app, with the key in the host's environment settings, never inside `dist/`. Set `TRUST_PROXY=1` if the host's proxy sets `X-Forwarded-For`. On a host without Node, the site works with the question box off.
+
+## Where the content came from (December 2026)
+
+| Content | Source |
+|---|---|
+| Eligibility, notice list, photos, logo | pusat.edu.np public WordPress API |
+| Address, phones, email, director, 2083 fees and dates | PUSAT notice dated 2083/03, `static/docs/entrance-notice-2083.jpg` |
+| Scholarship share | Faculty notice, 2082/05/10 |
+| MCA and MIT first-semester fee | PUSAT notice, 2082/01/19 |
+| Course lists and files: BCA, BIT, MCA, PGDCA, B.Tech AI years 1 and 4, PGD-AI, PGD-CS | Finalized syllabus files supplied by the site owner (2021 to 2026) |
+| Course lists: MIT, B.Tech AI years 2 and 3 | Scans of the signed syllabus. The scans carry signatures, so they are not on the site |
+| Lab, library and project photos, facilities, careers, robotics results, alumni quotes | PUSAT prospectus, October 2025 |
+| Seats | pufost.edu.np/college |
+| Program lengths, BCA as first program | collegenp.com, Purbanchal University faculty page |
+| Founding year, facilities, office hours | Search-engine excerpts of the old site |
+
+## Check with the office
+
+- MIT seats: the faculty says 30, the university page says 33.
+- Founding year: the school says 1999, collegenp.com says 1994.
+- Office hours.
+- Director: the October 2025 prospectus names Naresh Kumar Shah, the later website names Dr. Gopal Prasad Sharma. The site uses the later one.
+- Syllabus versions. The BCA, MCA and PGDCA files predate the BCA-IT, MCA-IT and PGDCA-IT names.
+- Course files still needed for MIT and B.Tech AI years 2 and 3.
+- Permission from the people in the photos and the two graduates quoted.
+- The building photos show a School of Engineering and Technology sign.
+- 39 of the 56 notices have no file attached. Files for six others still load from pusat.edu.np, so copy them over before that site is retired.

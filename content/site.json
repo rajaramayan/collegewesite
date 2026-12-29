@@ -1,0 +1,19 @@
+{
+ "url": "https://new1.pusat.edu.np",
+ "preview": true,
+ "short": "PUSAT",
+ "name": "Purbanchal University School of Science and Technology",
+ "nepali": "पूर्वाञ्चल विश्वविद्यालय स्कूल अफ साइन्स एण्ड टेक्नोलोजी (पूस्याट)",
+ "address": "Kanya Marga (Gograha Chowk), Biratnagar-3, Morang, Nepal",
+ "phones": ["021-465108", "021-466270", "9852033540"],
+ "email": "pusatcollege@gmail.com",
+ "hours": "Sunday to Friday, 8:00 to 6:30. Closed Saturday.",
+ "apply": "https://entrance.pufost.edu.np",
+ "director": "Dr. Gopal Prasad Sharma",
+ "intake": {
+  "open": false,
+  "heading": "Applications for the 2083/084 (2026) intake have closed",
+  "text": "The entrance form closed on 2083/05/01 (17 August 2026). The next call is published on the notices page.",
+  "notice": "/docs/entrance-notice-2083.jpg"
+ }
+}

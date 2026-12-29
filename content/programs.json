@@ -1,0 +1,148 @@
+[
+ {
+  "slug": "bca-it",
+  "code": "BCA-IT",
+  "name": "Bachelor of Computer Application and Information Technology",
+  "level": "Bachelor",
+  "length": "4 years",
+  "terms": "8 semesters",
+  "seats": 60,
+  "about": "A four-year degree in building software and the systems it runs on, open to students from any +2 stream.",
+  "routine": "/docs/routine-bca-1.jpg",
+  "eligibility": [
+   "+2 or equivalent with at least a D grade in each subject (D+ under the old grading system) and an aggregate GPA of at least 2.0",
+   "Or at least 45% marks in Intermediate, or a 3-year Diploma, in any stream",
+   "Or A Level with at least an E grade in each subject, or an aggregate of 45%"
+  ],
+  "careers": [
+   "Software developer",
+   "Web developer",
+   "Database administrator",
+   "Systems analyst",
+   "Network administrator"
+  ]
+ },
+ {
+  "slug": "bit",
+  "code": "BIT",
+  "name": "Bachelor of Information Technology",
+  "level": "Bachelor",
+  "length": "4 years",
+  "terms": "8 semesters",
+  "seats": 60,
+  "about": "A four-year degree in information technology, from programming and electronics to the way organisations use computing.",
+  "routine": "/docs/routine-bit-1.jpg",
+  "eligibility": [
+   "+2 or equivalent with at least a D grade in each subject (D+ under the old grading system) and an aggregate GPA of at least 2.0",
+   "Or at least 45% marks in Intermediate with 100 marks in Mathematics or Computer Science, or a 3-year Diploma in any stream",
+   "Or A Level with at least an E grade in each subject, or an aggregate of 45%"
+  ],
+  "careers": [
+   "IT consultant",
+   "Software developer",
+   "Network engineer",
+   "Business analyst",
+   "Cloud engineer"
+  ]
+ },
+ {
+  "slug": "btech-ai",
+  "code": "B.Tech in AI",
+  "name": "Bachelor of Technology in Artificial Intelligence",
+  "level": "Bachelor",
+  "length": "4 years",
+  "terms": "8 semesters",
+  "seats": 48,
+  "about": "A four-year technology degree specialising in artificial intelligence, for students with a science background.",
+  "eligibility": [
+   "Grade XII, +2 Science, I.Sc. or PCL with GPA 2.00 or 45% marks, including Physics, Chemistry, English, and one of Biology, Mathematics or Computer Science",
+   "Or a Diploma in Engineering or equivalent with the same subjects and GPA 2.00 or 45% marks",
+   "Or A Level with the same subjects and GPA 2.00 or 45% marks"
+  ],
+  "careers": [
+   "AI engineer",
+   "Machine learning engineer",
+   "Data scientist",
+   "Natural language processing engineer",
+   "Computer vision engineer"
+  ]
+ },
+ {
+  "slug": "pgdca-it",
+  "code": "PGDCA-IT",
+  "name": "Post Graduate Diploma in Computer Application and Information Technology",
+  "level": "Postgraduate diploma",
+  "length": "1 year",
+  "terms": "2 semesters",
+  "seats": 20,
+  "about": "A one-year route into computing for graduates of any discipline. It is also an accepted qualification for the MCA-IT and MIT.",
+  "routine": "/docs/routine-pgdca-1.jpg",
+  "eligibility": [
+   "A Bachelor's degree in any discipline with at least 40% aggregate marks or GPA 2.0"
+  ]
+ },
+ {
+  "slug": "pgd-ai",
+  "code": "PGD-AI",
+  "name": "Post Graduate Diploma in Artificial Intelligence",
+  "level": "Postgraduate diploma",
+  "seats": 30,
+  "about": "A postgraduate diploma in artificial intelligence for graduates of any discipline. It is also an accepted qualification for the MCA-IT and MIT.",
+  "eligibility": [
+   "A Bachelor's degree in any discipline with at least 40% aggregate marks or GPA 2.0"
+  ],
+  "length": "1 year",
+  "terms": "2 semesters"
+ },
+ {
+  "slug": "pgd-cs",
+  "code": "PGD-CS",
+  "name": "Post Graduate Diploma in Cyber Security",
+  "level": "Postgraduate diploma",
+  "seats": 30,
+  "about": "A postgraduate diploma in cyber security for graduates of any discipline. It is also an accepted qualification for the MCA-IT and MIT.",
+  "eligibility": [
+   "A Bachelor's degree in any discipline with at least 40% aggregate marks or GPA 2.0"
+  ],
+  "length": "1 year",
+  "terms": "2 semesters"
+ },
+ {
+  "slug": "mca-it",
+  "code": "MCA-IT",
+  "name": "Master of Computer Application and Information Technology",
+  "level": "Master",
+  "length": "2 years",
+  "terms": "4 semesters",
+  "seats": 33,
+  "fee": "Rs. 97,100",
+  "about": "A two-year master's degree in computer application for graduates in computing and related fields.",
+  "master": true,
+  "careers": [
+   "Software engineer",
+   "Systems manager",
+   "Project manager",
+   "Database manager",
+   "Cloud architect"
+  ]
+ },
+ {
+  "slug": "mit",
+  "code": "MIT",
+  "name": "Master of Information Technology",
+  "level": "Master",
+  "length": "2 years",
+  "terms": "4 semesters",
+  "seats": 30,
+  "fee": "Rs. 97,100",
+  "about": "A two-year, 60-credit master's degree in information technology for graduates in computing and related fields.",
+  "master": true,
+  "careers": [
+   "IT manager",
+   "Systems architect",
+   "Software development manager",
+   "Data analyst or scientist",
+   "IT strategy consultant"
+  ]
+ }
+]

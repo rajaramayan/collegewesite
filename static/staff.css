@@ -1,0 +1,21 @@
+.narrow{max-width:420px}
+form label,#find{margin-top:16px}
+#notice h1{font-size:34px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+input[type=file]{padding:10px}
+.check{display:flex;gap:10px;align-items:start;font-weight:400;overflow-wrap:anywhere}
+.check input{flex:none;width:22px;min-height:22px;margin:2px 0}
+fieldset{margin:20px 0 0;padding:4px 16px 16px;border:1px solid var(--line);border-radius:4px}
+#msg{margin:16px 0;font-weight:600;color:var(--red)}
+#msg.good{color:var(--navy)}
+#msg:empty{display:none}
+.btn{border:0;font:600 17px Mukta,sans-serif;cursor:pointer;margin-top:16px}
+.btn:disabled{opacity:.6}
+.acts .btn{margin:16px 0}
+.plain{min-height:44px;padding:0 14px;font:600 16px Mukta,sans-serif;color:var(--navy);background:none;border:1px solid #8b93aa;border-radius:4px;cursor:pointer}
+.plain:hover{background:#eef0f7}
+.staff{list-style:none;padding:0;margin:16px 0;max-height:70vh;overflow-y:auto}
+.staff li{display:flex;gap:8px;align-items:center;padding:12px 4px;border-top:1px solid var(--line)}
+.staff div{flex:1}
+.staff strong{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.staff small{font-size:15px;color:var(--soft)}

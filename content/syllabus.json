@@ -1,0 +1,1650 @@
+{
+ "bca-it": {
+  "note": "The syllabus files are titled BCA. Ask the office whether a newer version applies to the BCA-IT intake.",
+  "semesters": [
+   {
+    "n": 1,
+    "courses": [
+     {
+      "code": "BCA101CO",
+      "title": "Computer System Concepts",
+      "credits": 3,
+      "file": "/docs/syllabus/bca101co.docx"
+     },
+     {
+      "code": "BCA102HS",
+      "title": "Mathematics I",
+      "credits": 3,
+      "file": "/docs/syllabus/bca102hs.docx"
+     },
+     {
+      "code": "BCA103HS",
+      "title": "Technical English",
+      "credits": 3,
+      "file": "/docs/syllabus/bca103hs.docx"
+     },
+     {
+      "code": "BCA104CO",
+      "title": "Computer Programming in C",
+      "credits": 3,
+      "file": "/docs/syllabus/bca104co.docx"
+     },
+     {
+      "code": "BCA105CO",
+      "title": "Digital Logic",
+      "credits": 3,
+      "file": "/docs/syllabus/bca105co.doc"
+     },
+     {
+      "code": "BCA106CO",
+      "title": "Computer Project I",
+      "credits": 2,
+      "file": "/docs/syllabus/bca106co.docx"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "courses": [
+     {
+      "code": "BCA151HS",
+      "title": "Mathematics II",
+      "credits": 3,
+      "file": "/docs/syllabus/bca151hs.doc"
+     },
+     {
+      "code": "BCA152MS",
+      "title": "Modern Business Practices",
+      "credits": 3,
+      "file": "/docs/syllabus/bca152ms.docx"
+     },
+     {
+      "code": "BCA153CO",
+      "title": "Microprocessor and Assembly Language",
+      "credits": 3,
+      "file": "/docs/syllabus/bca153co.doc"
+     },
+     {
+      "code": "BCA154CO",
+      "title": "Object Oriented Programming",
+      "credits": 3,
+      "file": "/docs/syllabus/bca154co.doc"
+     },
+     {
+      "code": "BCA155HS",
+      "title": "Sociology, Ethics and Emotional Intelligence",
+      "credits": 3,
+      "file": "/docs/syllabus/bca155hs.doc"
+     },
+     {
+      "code": "BCA156CO",
+      "title": "Computer Project II",
+      "credits": 2,
+      "file": "/docs/syllabus/bca156co.doc"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "courses": [
+     {
+      "code": "BCA201MS",
+      "title": "Financial Accounting",
+      "credits": 3,
+      "file": "/docs/syllabus/bca201ms.doc"
+     },
+     {
+      "code": "BCA202CO",
+      "title": "Computer Architecture",
+      "credits": 3,
+      "file": "/docs/syllabus/bca202co.doc"
+     },
+     {
+      "code": "BCA203CO",
+      "title": "Data Structure and Algorithm",
+      "credits": 3,
+      "file": "/docs/syllabus/bca203co.docx"
+     },
+     {
+      "code": "BCA204CO",
+      "title": "System Analysis and Design",
+      "credits": 3,
+      "file": "/docs/syllabus/bca204co.doc"
+     },
+     {
+      "code": "BCA205CO",
+      "title": "User Interface Design",
+      "credits": 3,
+      "file": "/docs/syllabus/bca205co.doc"
+     },
+     {
+      "code": "BCA206CO",
+      "title": "Computer Project III",
+      "credits": 2,
+      "file": "/docs/syllabus/bca206co.doc"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "courses": [
+     {
+      "code": "BCA251MS",
+      "title": "Technology and Operations Management",
+      "credits": 3,
+      "file": "/docs/syllabus/bca251ms.doc"
+     },
+     {
+      "code": "BCA252CO",
+      "title": "Numerical Methods",
+      "credits": 3,
+      "file": "/docs/syllabus/bca252co.doc"
+     },
+     {
+      "code": "BCA253CO",
+      "title": "Operating System",
+      "credits": 3,
+      "file": "/docs/syllabus/bca253co.doc"
+     },
+     {
+      "code": "BCA254CO",
+      "title": "Computer Network",
+      "credits": 3,
+      "file": "/docs/syllabus/bca254co.doc"
+     },
+     {
+      "code": "BCA255CO",
+      "title": "Database Management System",
+      "credits": 3,
+      "file": "/docs/syllabus/bca255co.doc"
+     },
+     {
+      "code": "BCA256CO",
+      "title": "Computer Project IV",
+      "credits": 2,
+      "file": "/docs/syllabus/bca256co.doc"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "courses": [
+     {
+      "code": "BCA301HS",
+      "title": "Probability and Statistics",
+      "credits": 3
+     },
+     {
+      "code": "BCA302CO",
+      "title": "Management Information System",
+      "credits": 3
+     },
+     {
+      "code": "BCA303CO",
+      "title": "Object Oriented Analysis and Design",
+      "credits": 3
+     },
+     {
+      "code": "BCA304CO",
+      "title": "Web Technology",
+      "credits": 3
+     },
+     {
+      "code": "BCA305CO",
+      "title": "Computer Graphics",
+      "credits": 3
+     },
+     {
+      "code": "BCA306CO",
+      "title": "Computer Project V",
+      "credits": 2
+     }
+    ],
+    "file": "/docs/syllabus/bca-year-3.docx"
+   },
+   {
+    "n": 6,
+    "courses": [
+     {
+      "code": "BCA351HS",
+      "title": "Research Methodology",
+      "credits": 3
+     },
+     {
+      "code": "BCA352CO",
+      "title": "Software Engineering",
+      "credits": 3
+     },
+     {
+      "code": "BCA353CO",
+      "title": "Cyber Security",
+      "credits": 3
+     },
+     {
+      "code": "BCA354CO",
+      "title": "Advanced Object Oriented Programming",
+      "credits": 3
+     },
+     {
+      "code": "BCA355CO",
+      "title": "Artificial Intelligence",
+      "credits": 3
+     },
+     {
+      "code": "BCA356CO",
+      "title": "Computer Project VI",
+      "credits": 2
+     }
+    ],
+    "file": "/docs/syllabus/bca-year-3.docx"
+   },
+   {
+    "n": 7,
+    "courses": [
+     {
+      "code": "BCA401CO",
+      "title": "IT in Banking",
+      "credits": 3
+     },
+     {
+      "code": "",
+      "title": "Specialisation 1, 2 and 3",
+      "credits": 9
+     },
+     {
+      "code": "BCA402CO",
+      "title": "Internship",
+      "credits": 3
+     }
+    ],
+    "file": "/docs/syllabus/bca-year-4.docx"
+   },
+   {
+    "n": 8,
+    "courses": [
+     {
+      "code": "BCA451CO",
+      "title": "Machine Learning with Python",
+      "credits": 3
+     },
+     {
+      "code": "",
+      "title": "Specialisation 4, 5 and 6",
+      "credits": 9
+     },
+     {
+      "code": "BCA452CO",
+      "title": "Apprentice Project",
+      "credits": 6
+     }
+    ],
+    "file": "/docs/syllabus/bca-year-4.docx"
+   }
+  ],
+  "electives": [
+   {
+    "track": "Information System Management",
+    "courses": [
+     {
+      "title": "IT Entrepreneurship and Supply Chain Management"
+     },
+     {
+      "title": "Computer based Financial Management"
+     },
+     {
+      "title": "Data Warehousing and Mining"
+     },
+     {
+      "title": "Macro and Micro Economics"
+     },
+     {
+      "title": "Fundamentals of Marketing and Business Strategy"
+     },
+     {
+      "title": "Information Security"
+     }
+    ]
+   },
+   {
+    "track": "Networking and Cloud Computing",
+    "courses": [
+     {
+      "title": "Cloud Computing and Big Data"
+     },
+     {
+      "title": "Network System Administration"
+     },
+     {
+      "title": "Remote Sensing and GIS"
+     },
+     {
+      "title": "Dot Net Programming"
+     },
+     {
+      "title": "Wireless Network and Mobile Computing"
+     },
+     {
+      "title": "Internet of Things"
+     }
+    ]
+   },
+   {
+    "track": "Digital Commerce and Business Analytics",
+    "courses": [
+     {
+      "title": "Digital Commerce"
+     },
+     {
+      "title": "Digital and Cloud Governance"
+     },
+     {
+      "title": "Multimedia and Application"
+     },
+     {
+      "title": "Big Data"
+     },
+     {
+      "title": "Database Programming"
+     },
+     {
+      "title": "Business Analytics"
+     }
+    ]
+   }
+  ]
+ },
+ "bit": {
+  "semesters": [
+   {
+    "n": 1,
+    "courses": [
+     {
+      "code": "BIT101CO",
+      "title": "Fundamentals of Information Technology",
+      "credits": 3,
+      "file": "/docs/syllabus/bit101co.docx"
+     },
+     {
+      "code": "BIT102HS",
+      "title": "Mathematics I",
+      "credits": 3,
+      "file": "/docs/syllabus/bit102hs.docx"
+     },
+     {
+      "code": "BIT103HS",
+      "title": "Technical Communication",
+      "credits": 3,
+      "file": "/docs/syllabus/bit103hs.docx"
+     },
+     {
+      "code": "BIT104HS",
+      "title": "Society and Ethics in IT",
+      "credits": 3,
+      "file": "/docs/syllabus/bit104hs.docx"
+     },
+     {
+      "code": "BIT105CO",
+      "title": "Computer Programming in C",
+      "credits": 3,
+      "file": "/docs/syllabus/bit105co.docx"
+     },
+     {
+      "code": "BIT106CO",
+      "title": "Project I",
+      "credits": 2,
+      "file": "/docs/syllabus/bit106co.docx"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "courses": [
+     {
+      "code": "BIT151HS",
+      "title": "Mathematics II",
+      "credits": 3,
+      "file": "/docs/syllabus/bit151hs.docx"
+     },
+     {
+      "code": "BIT152CO",
+      "title": "Digital Logic",
+      "credits": 3,
+      "file": "/docs/syllabus/bit152co.doc"
+     },
+     {
+      "code": "BIT153HS",
+      "title": "Discrete Structure",
+      "credits": 3,
+      "file": "/docs/syllabus/bit153hs.docx"
+     },
+     {
+      "code": "BIT154CO",
+      "title": "Object Oriented Programming in C++",
+      "credits": 3,
+      "file": "/docs/syllabus/bit154co.doc"
+     },
+     {
+      "code": "BIT155MS",
+      "title": "Financial Management and Accounting",
+      "credits": 3,
+      "file": "/docs/syllabus/bit155ms.doc"
+     },
+     {
+      "code": "BIT156CO",
+      "title": "Project II",
+      "credits": 2,
+      "file": "/docs/syllabus/bit156co.doc"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "courses": [
+     {
+      "code": "BIT201HS",
+      "title": "Numerical Methods",
+      "credits": 3,
+      "file": "/docs/syllabus/bit201hs.doc"
+     },
+     {
+      "code": "BIT202CO",
+      "title": "Microcontroller",
+      "credits": 3,
+      "file": "/docs/syllabus/bit202co.docx"
+     },
+     {
+      "code": "BIT203CO",
+      "title": "Data Structure and Algorithm",
+      "credits": 3,
+      "file": "/docs/syllabus/bit203co.docx"
+     },
+     {
+      "code": "BIT204CO",
+      "title": "Computer Network and Data Communication",
+      "credits": 3,
+      "file": "/docs/syllabus/bit204co.docx"
+     },
+     {
+      "code": "BIT205CO",
+      "title": "System Analysis and Design",
+      "credits": 3,
+      "file": "/docs/syllabus/bit205co.doc"
+     },
+     {
+      "code": "BIT206CO",
+      "title": "Project III",
+      "credits": 2,
+      "file": "/docs/syllabus/bit206co.docx"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "courses": [
+     {
+      "code": "BIT251HS",
+      "title": "Probability and Statistics",
+      "credits": 3,
+      "file": "/docs/syllabus/bit251hs.docx"
+     },
+     {
+      "code": "BIT252CO",
+      "title": "Computer Organization and Architecture",
+      "credits": 3,
+      "file": "/docs/syllabus/bit252co.docx"
+     },
+     {
+      "code": "BIT253CO",
+      "title": "Operating System",
+      "credits": 3,
+      "file": "/docs/syllabus/bit253co.doc"
+     },
+     {
+      "code": "BIT254CO",
+      "title": "Database Management System",
+      "credits": 3,
+      "file": "/docs/syllabus/bit254co.doc"
+     },
+     {
+      "code": "BIT255CO",
+      "title": "Programming in Java",
+      "credits": 3,
+      "file": "/docs/syllabus/bit255co.docx"
+     },
+     {
+      "code": "BIT256CO",
+      "title": "Project IV",
+      "credits": 2,
+      "file": "/docs/syllabus/bit256co.doc"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "courses": [
+     {
+      "code": "BIT301HS",
+      "title": "Research Methodology",
+      "credits": 3
+     },
+     {
+      "code": "BIT302CO",
+      "title": "Computer Graphics",
+      "credits": 3
+     },
+     {
+      "code": "BIT303CO",
+      "title": "Cryptography and Network Security",
+      "credits": 3
+     },
+     {
+      "code": "BIT304CO",
+      "title": "Web Technology",
+      "credits": 3
+     },
+     {
+      "code": "BIT305CO",
+      "title": "Internet of Things",
+      "credits": 3
+     },
+     {
+      "code": "BIT306CO",
+      "title": "Project V",
+      "credits": 2
+     }
+    ],
+    "file": "/docs/syllabus/bit-year-3.docx"
+   },
+   {
+    "n": 6,
+    "courses": [
+     {
+      "code": "BIT351CO",
+      "title": "Artificial Intelligence",
+      "credits": 3
+     },
+     {
+      "code": "BIT352CO",
+      "title": "Management Information System",
+      "credits": 3
+     },
+     {
+      "code": "BIT353CO",
+      "title": "Data Warehousing and Data Mining",
+      "credits": 3
+     },
+     {
+      "code": "BIT354CO",
+      "title": "Simulation and Modeling",
+      "credits": 3
+     },
+     {
+      "code": "BIT355CO",
+      "title": "Software Engineering",
+      "credits": 3
+     },
+     {
+      "code": "BIT356CO",
+      "title": "Project VI",
+      "credits": 2
+     }
+    ],
+    "file": "/docs/syllabus/bit-year-3.docx"
+   },
+   {
+    "n": 7,
+    "courses": [
+     {
+      "code": "BIT401CO",
+      "title": "Network Programming",
+      "credits": 3
+     },
+     {
+      "code": "BIT402CO",
+      "title": "Digital Governance",
+      "credits": 3
+     },
+     {
+      "code": "",
+      "title": "Specialisation 1 and 2",
+      "credits": 6
+     },
+     {
+      "code": "BIT403CO",
+      "title": "Internship",
+      "credits": 3
+     }
+    ],
+    "file": "/docs/syllabus/bit-year-4.docx"
+   },
+   {
+    "n": 8,
+    "courses": [
+     {
+      "code": "BIT451MS",
+      "title": "Principles of Management and Entrepreneurship in IT",
+      "credits": 3
+     },
+     {
+      "code": "BIT452CO",
+      "title": "Distributed and Cloud Computing",
+      "credits": 3
+     },
+     {
+      "code": "",
+      "title": "Specialisation 3 and 4",
+      "credits": 6
+     },
+     {
+      "code": "BIT453CO",
+      "title": "Apprentice Project",
+      "credits": 3
+     }
+    ],
+    "file": "/docs/syllabus/bit-year-4.docx"
+   }
+  ],
+  "electives": [
+   {
+    "track": "Intelligent Systems and Business Analytics",
+    "courses": [
+     {
+      "title": "Machine Learning"
+     },
+     {
+      "title": "Business Intelligence and Data Science"
+     },
+     {
+      "title": "Deep Learning"
+     },
+     {
+      "title": "Natural Language Processing"
+     },
+     {
+      "title": "Supply Chain Analytics"
+     }
+    ]
+   },
+   {
+    "track": "Digital Commerce and Mobile Application Development",
+    "courses": [
+     {
+      "title": "Digital Commerce"
+     },
+     {
+      "title": "Multimedia and Application"
+     },
+     {
+      "title": "Big Data"
+     },
+     {
+      "title": "Mobile App Development"
+     }
+    ]
+   },
+   {
+    "track": "Climate Change Management",
+    "courses": [
+     {
+      "title": "GIS"
+     },
+     {
+      "title": "Remote Sensing"
+     },
+     {
+      "title": "Data Center and Disaster Recovery Center"
+     },
+     {
+      "title": "Incident Response and Management System"
+     },
+     {
+      "title": "Climate Change Risk Management"
+     },
+     {
+      "title": "Disaster Governance"
+     }
+    ]
+   }
+  ]
+ },
+ "btech-ai": {
+  "note": "Course files for years 2 and 3 are not on this page yet. Ask the office for a copy.",
+  "semesters": [
+   {
+    "n": 1,
+    "courses": [
+     {
+      "code": "BT101CO",
+      "title": "Introduction to Programming",
+      "credits": 3
+     },
+     {
+      "code": "BT102CO",
+      "title": "Digital Logic",
+      "credits": 3
+     },
+     {
+      "code": "BT103HS",
+      "title": "Calculus",
+      "credits": 3
+     },
+     {
+      "code": "BT104CO",
+      "title": "Introduction to Artificial Intelligence",
+      "credits": 3
+     },
+     {
+      "code": "BT105HS",
+      "title": "Technical Report Writing and Presentation",
+      "credits": 3
+     },
+     {
+      "code": "BT106HS",
+      "title": "Society and Professional Ethics",
+      "credits": 3
+     }
+    ],
+    "file": "/docs/syllabus/btech-ai-year-1.docx"
+   },
+   {
+    "n": 2,
+    "courses": [
+     {
+      "code": "BT151CO",
+      "title": "Object Oriented Programming",
+      "credits": 3
+     },
+     {
+      "code": "BT152CO",
+      "title": "Artificial Intelligence and Intelligent Systems",
+      "credits": 3
+     },
+     {
+      "code": "BT153CO",
+      "title": "Microprocessor and Assembly Language",
+      "credits": 3
+     },
+     {
+      "code": "BT154CO",
+      "title": "Probability and Statistics",
+      "credits": 3
+     },
+     {
+      "code": "BT155HS",
+      "title": "Linear Algebra",
+      "credits": 3
+     },
+     {
+      "code": "BT156CO",
+      "title": "Project I",
+      "credits": 2
+     }
+    ],
+    "file": "/docs/syllabus/btech-ai-year-1.docx"
+   },
+   {
+    "n": 3,
+    "courses": [
+     {
+      "code": "BT201CO",
+      "title": "Database Management System",
+      "credits": 3
+     },
+     {
+      "code": "BT202CO",
+      "title": "Data Structure and Algorithm",
+      "credits": 3
+     },
+     {
+      "code": "BT203CO",
+      "title": "Computer Organization",
+      "credits": 3
+     },
+     {
+      "code": "BT204CO",
+      "title": "Operating System",
+      "credits": 3
+     },
+     {
+      "code": "BT205HS",
+      "title": "Differential Equations",
+      "credits": 3
+     },
+     {
+      "code": "BT206CO",
+      "title": "Project II",
+      "credits": 2
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "courses": [
+     {
+      "code": "BT251CO",
+      "title": "Numerical Methods",
+      "credits": 3
+     },
+     {
+      "code": "BT252CO",
+      "title": "Computer Networks",
+      "credits": 3
+     },
+     {
+      "code": "BT253CO",
+      "title": "Design and Analysis of Algorithms",
+      "credits": 3
+     },
+     {
+      "code": "BT254CO",
+      "title": "Programming for AI (Tools, Techniques and Libraries)",
+      "credits": 3
+     },
+     {
+      "code": "BT255HS",
+      "title": "Introduction to Data Science",
+      "credits": 3
+     },
+     {
+      "code": "BT256CO",
+      "title": "Project III",
+      "credits": 2
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "courses": [
+     {
+      "code": "BT301CO",
+      "title": "Machine Learning",
+      "credits": 3
+     },
+     {
+      "code": "BT302CO",
+      "title": "Optimization Techniques",
+      "credits": 3
+     },
+     {
+      "code": "BT303CO",
+      "title": "Embedded Systems",
+      "credits": 3
+     },
+     {
+      "code": "BT304CO",
+      "title": "Pattern Recognition and Image Processing",
+      "credits": 3
+     },
+     {
+      "code": "BT305CO",
+      "title": "Data Warehousing and Mining",
+      "credits": 3
+     },
+     {
+      "code": "BT306CO",
+      "title": "Project IV",
+      "credits": 2
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "courses": [
+     {
+      "code": "BT351CO",
+      "title": "Object Oriented Software Engineering",
+      "credits": 3
+     },
+     {
+      "code": "BT352CO",
+      "title": "Computer Vision",
+      "credits": 3
+     },
+     {
+      "code": "BT353CO",
+      "title": "Deep Learning",
+      "credits": 3
+     },
+     {
+      "code": "BT354CO",
+      "title": "Speech and Natural Language Processing",
+      "credits": 3
+     },
+     {
+      "code": "BT355HS",
+      "title": "Research Methods",
+      "credits": 3
+     },
+     {
+      "code": "BT356CO",
+      "title": "Project V",
+      "credits": 2
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "courses": [
+     {
+      "code": "BT401CO",
+      "title": "Internship",
+      "credits": 3,
+      "file": "/docs/syllabus/btech-bt401co.docx"
+     },
+     {
+      "code": "BT402CO",
+      "title": "Reinforcement Learning",
+      "credits": 3,
+      "file": "/docs/syllabus/btech-bt402co.docx"
+     },
+     {
+      "code": "BT403CO",
+      "title": "Cloud Computing",
+      "credits": 3,
+      "file": "/docs/syllabus/btech-bt403co.docx"
+     },
+     {
+      "code": "BT404CO",
+      "title": "Project VI",
+      "credits": 2,
+      "file": "/docs/syllabus/btech-bt404co.docx"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "courses": [
+     {
+      "code": "BT451CO",
+      "title": "IoT for Smart City",
+      "credits": 3,
+      "file": "/docs/syllabus/btech-bt451co.docx"
+     },
+     {
+      "code": "",
+      "title": "Elective I",
+      "credits": 3
+     },
+     {
+      "code": "",
+      "title": "Elective II",
+      "credits": 3
+     },
+     {
+      "code": "BT454CO",
+      "title": "Professional Project",
+      "credits": 3,
+      "file": "/docs/syllabus/btech-bt454co.docx"
+     }
+    ]
+   }
+  ],
+  "electives": [
+   {
+    "track": "Computer Vision",
+    "courses": [
+     {
+      "title": "Image and Video Processing",
+      "file": "/docs/syllabus/btech-bt452cv1.docx"
+     },
+     {
+      "title": "Surveillance Video Analytics",
+      "file": "/docs/syllabus/btech-bt452cv2.docx"
+     },
+     {
+      "title": "People Detection and Biometric Recognition",
+      "file": "/docs/syllabus/btech-bt453cv1.docx"
+     }
+    ]
+   },
+   {
+    "track": "Mathematics",
+    "courses": [
+     {
+      "title": "Introduction to Statistical Learning",
+      "file": "/docs/syllabus/btech-bt452ma1.docx"
+     },
+     {
+      "title": "Optimization Methods in Machine Learning",
+      "file": "/docs/syllabus/btech-bt452ma2.docx"
+     },
+     {
+      "title": "Bayesian Data Analysis",
+      "file": "/docs/syllabus/btech-bt453ma1.docx"
+     }
+    ]
+   },
+   {
+    "track": "Computing and IoT",
+    "courses": [
+     {
+      "title": "Smart Product Development",
+      "file": "/docs/syllabus/btech-bt452ci1.docx"
+     },
+     {
+      "title": "Predictive Analysis and IoT",
+      "file": "/docs/syllabus/btech-bt453ci1.docx"
+     },
+     {
+      "title": "Modeling and Simulation",
+      "file": "/docs/syllabus/btech-bt452ci2.docx"
+     },
+     {
+      "title": "Pervasive Computing",
+      "file": "/docs/syllabus/btech-bt453ci2.docx"
+     }
+    ]
+   },
+   {
+    "track": "Data Science",
+    "courses": [
+     {
+      "title": "Fundamentals of Big Data Analytics",
+      "file": "/docs/syllabus/btech-bt452ds1.docx"
+     },
+     {
+      "title": "Data Analysis and Visualization",
+      "file": "/docs/syllabus/btech-bt452ds2.docx"
+     },
+     {
+      "title": "Business Intelligence",
+      "file": "/docs/syllabus/btech-bt453ds1.docx"
+     },
+     {
+      "title": "Social Media Analytics",
+      "file": "/docs/syllabus/btech-bt253ds2.docx"
+     }
+    ]
+   }
+  ]
+ },
+ "pgdca-it": {
+  "note": "The syllabus files are titled PGDCA. Ask the office whether a newer version applies to the PGDCA-IT intake.",
+  "semesters": [
+   {
+    "n": 1,
+    "courses": [
+     {
+      "code": "PCA101",
+      "title": "Computer Concept and Programming in C",
+      "credits": 3,
+      "file": "/docs/syllabus/pca101.docx"
+     },
+     {
+      "code": "PCA102",
+      "title": "Data Communication and Networks",
+      "credits": 3,
+      "file": "/docs/syllabus/pca102.docx"
+     },
+     {
+      "code": "PCA103",
+      "title": "Web Technology",
+      "credits": 3,
+      "file": "/docs/syllabus/pca103.docx"
+     },
+     {
+      "code": "PCA104",
+      "title": "Mathematics",
+      "credits": 3,
+      "file": "/docs/syllabus/pca104.docx"
+     },
+     {
+      "code": "PCA105",
+      "title": "Digital System",
+      "credits": 3,
+      "file": "/docs/syllabus/pca105.docx"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "courses": [
+     {
+      "code": "PCA151",
+      "title": "Numerical and Statistical Computations",
+      "credits": 3,
+      "file": "/docs/syllabus/pca151.docx"
+     },
+     {
+      "code": "PCA152",
+      "title": "Object Oriented Programming in C++",
+      "credits": 3,
+      "file": "/docs/syllabus/pca152.docx"
+     },
+     {
+      "code": "PCA153",
+      "title": "System Analysis and Design",
+      "credits": 3,
+      "file": "/docs/syllabus/pca153.doc"
+     },
+     {
+      "code": "PCA154",
+      "title": "Data Structure and Algorithm",
+      "credits": 3,
+      "file": "/docs/syllabus/pca154.docx"
+     },
+     {
+      "code": "PCA155",
+      "title": "Database Management System",
+      "credits": 3,
+      "file": "/docs/syllabus/pca155.docx"
+     },
+     {
+      "code": "PCA156",
+      "title": "Project",
+      "credits": 2,
+      "file": "/docs/syllabus/pca156.docx"
+     }
+    ]
+   }
+  ]
+ },
+ "pgd-ai": {
+  "semesters": [
+   {
+    "n": 1,
+    "courses": [
+     {
+      "code": "PGDAI 101",
+      "title": "Fundamentals of Artificial Intelligence",
+      "credits": 3
+     },
+     {
+      "code": "PGDAI 102",
+      "title": "Python Programming",
+      "credits": 3
+     },
+     {
+      "code": "PGDAI 103",
+      "title": "Database Management Systems",
+      "credits": 3
+     },
+     {
+      "code": "PGDAI 104",
+      "title": "Data Science Fundamentals",
+      "credits": 3
+     },
+     {
+      "code": "PGDAI 105",
+      "title": "Mathematical Foundation of AI",
+      "credits": 3
+     }
+    ],
+    "file": "/docs/syllabus/pgd-ai-syllabus.docx"
+   },
+   {
+    "n": 2,
+    "courses": [
+     {
+      "code": "PGDAI 201",
+      "title": "Machine Learning and AI Tools",
+      "credits": 3
+     },
+     {
+      "code": "PGDAI 202",
+      "title": "Natural Language Processing and Text Analytics",
+      "credits": 3
+     },
+     {
+      "code": "PGDAI 203",
+      "title": "AI in Marketing, Operations and Supply",
+      "credits": 3
+     },
+     {
+      "code": "PGDAI 204",
+      "title": "Data Visualization and Storytelling",
+      "credits": 3
+     },
+     {
+      "code": "PGDAI 205",
+      "title": "AI Project",
+      "credits": 3
+     }
+    ],
+    "file": "/docs/syllabus/pgd-ai-syllabus.docx"
+   }
+  ]
+ },
+ "pgd-cs": {
+  "semesters": [
+   {
+    "n": 1,
+    "courses": [
+     {
+      "code": "PGDCS 101",
+      "title": "Fundamentals of Cyber Security",
+      "credits": 3
+     },
+     {
+      "code": "PGDCS 102",
+      "title": "Python Programming",
+      "credits": 3
+     },
+     {
+      "code": "PGDCS 103",
+      "title": "Fundamentals of Cryptography",
+      "credits": 3
+     },
+     {
+      "code": "PGDCS 104",
+      "title": "Database Security",
+      "credits": 3
+     },
+     {
+      "code": "PGDCS 105",
+      "title": "Mathematical Foundation of Cyber Security",
+      "credits": 3
+     }
+    ],
+    "file": "/docs/syllabus/pgd-cs-syllabus.docx"
+   },
+   {
+    "n": 2,
+    "courses": [
+     {
+      "code": "PGDCS 201",
+      "title": "Network Security",
+      "credits": 3
+     },
+     {
+      "code": "PGDCS 202",
+      "title": "Wireless Security",
+      "credits": 3
+     },
+     {
+      "code": "PGDCS 203",
+      "title": "Malware Analysis and Digital Forensics",
+      "credits": 3
+     },
+     {
+      "code": "PGDCS 204",
+      "title": "Cybersecurity Regulations and Compliance",
+      "credits": 3
+     },
+     {
+      "code": "PGDCS 205",
+      "title": "Project Work",
+      "credits": 3
+     }
+    ],
+    "file": "/docs/syllabus/pgd-cs-syllabus.docx"
+   }
+  ]
+ },
+ "mca-it": {
+  "note": "The syllabus files are titled MCA. Ask the office whether a newer version applies to the MCA-IT intake.",
+  "semesters": [
+   {
+    "n": 1,
+    "courses": [
+     {
+      "code": "MCA101",
+      "title": "Discrete Structures",
+      "credits": 3,
+      "file": "/docs/syllabus/mca101.docx"
+     },
+     {
+      "code": "MCA102",
+      "title": "Software Engineering",
+      "credits": 3,
+      "file": "/docs/syllabus/mca102.docx"
+     },
+     {
+      "code": "MCA103",
+      "title": "Operating System",
+      "credits": 3,
+      "file": "/docs/syllabus/mca103.docx"
+     },
+     {
+      "code": "MCA104",
+      "title": "Advanced Database Management System",
+      "credits": 3,
+      "file": "/docs/syllabus/mca104.doc"
+     },
+     {
+      "code": "MCA105",
+      "title": "Organizational Behaviour and Information Resource Management",
+      "credits": 4,
+      "file": "/docs/syllabus/mca105.docx"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "courses": [
+     {
+      "code": "MCA151",
+      "title": "Research Methodology",
+      "credits": 3,
+      "file": "/docs/syllabus/mca151.docx"
+     },
+     {
+      "code": "MCA152",
+      "title": "Visual Programming Language and .NET",
+      "credits": 3,
+      "file": "/docs/syllabus/mca152.docx"
+     },
+     {
+      "code": "MCA153",
+      "title": "Cloud Computing",
+      "credits": 3,
+      "file": "/docs/syllabus/mca153.docx"
+     },
+     {
+      "code": "MCA154",
+      "title": "Information Security and Ethics",
+      "credits": 3,
+      "file": "/docs/syllabus/mca154.doc"
+     },
+     {
+      "code": "",
+      "title": "Specialisation 1 and 2",
+      "credits": 6
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "courses": [
+     {
+      "code": "MCA201",
+      "title": "Optimization Technique",
+      "credits": 3
+     },
+     {
+      "code": "MCA202",
+      "title": "Data Warehousing and Data Mining",
+      "credits": 3
+     },
+     {
+      "code": "MCA203",
+      "title": "Digital Marketing and Marketing Management",
+      "credits": 3
+     },
+     {
+      "code": "",
+      "title": "Specialisation 3 and 4",
+      "credits": 6
+     },
+     {
+      "code": "MCA204",
+      "title": "Project II",
+      "credits": 3
+     }
+    ],
+    "file": "/docs/syllabus/mca-year-2.docx"
+   },
+   {
+    "n": 4,
+    "courses": [
+     {
+      "code": "MCA251",
+      "title": "Thesis",
+      "credits": 10
+     }
+    ],
+    "file": "/docs/syllabus/mca-year-2.docx"
+   }
+  ],
+  "electives": [
+   {
+    "track": "Information System Management",
+    "courses": [
+     {
+      "title": "IT Entrepreneurship and Supply Chain Management",
+      "file": "/docs/syllabus/mca171.docx"
+     },
+     {
+      "title": "Computer based Accounting and Financial Management",
+      "file": "/docs/syllabus/mca172.docx"
+     },
+     {
+      "title": "Enterprise Resource Planning",
+      "file": "/docs/syllabus/mca173.docx"
+     },
+     {
+      "title": "Micro, Macro and Digital Economics"
+     },
+     {
+      "title": "Fundamentals of Marketing and Business Strategy"
+     }
+    ]
+   },
+   {
+    "track": "Networking and Cloud Computing",
+    "courses": [
+     {
+      "title": "Cloud Security",
+      "file": "/docs/syllabus/mca178.docx"
+     },
+     {
+      "title": "Network System Administration"
+     },
+     {
+      "title": "Remote Sensing and GIS",
+      "file": "/docs/syllabus/mca180.docx"
+     },
+     {
+      "title": "Open Source Linux Administration"
+     },
+     {
+      "title": "Wireless Network and Mobile Computing"
+     },
+     {
+      "title": "Internet of Things"
+     }
+    ]
+   },
+   {
+    "track": "Digital Commerce and Web Application Development",
+    "courses": [
+     {
+      "title": "Digital Commerce",
+      "file": "/docs/syllabus/mca185.docx"
+     },
+     {
+      "title": "Digital Governance",
+      "file": "/docs/syllabus/mca186.docx"
+     },
+     {
+      "title": "Multimedia and Application",
+      "file": "/docs/syllabus/mca187.doc"
+     },
+     {
+      "title": "Mobile Computing and WAP Based Application"
+     },
+     {
+      "title": "Big Data"
+     },
+     {
+      "title": "Database Programming"
+     },
+     {
+      "title": "Business Analytics"
+     },
+     {
+      "title": "Mobile Application Development"
+     }
+    ]
+   },
+   {
+    "track": "Artificial Intelligence and Business Analytics",
+    "courses": [
+     {
+      "title": "Artificial Intelligence",
+      "file": "/docs/syllabus/mca192.doc"
+     },
+     {
+      "title": "Machine Learning",
+      "file": "/docs/syllabus/mca193.docx"
+     },
+     {
+      "title": "Business Intelligence, Analytics and Data Science",
+      "file": "/docs/syllabus/mca194.doc"
+     },
+     {
+      "title": "Big Data Management"
+     },
+     {
+      "title": "Supply Chain Analytics"
+     },
+     {
+      "title": "Marketing Analytics"
+     },
+     {
+      "title": "Internet and Social Media Marketing"
+     }
+    ]
+   }
+  ]
+ },
+ "mit": {
+  "note": "Course files for the MIT are not on this page yet. Ask the office for a copy.",
+  "semesters": [
+   {
+    "n": 1,
+    "courses": [
+     {
+      "code": "MIT111",
+      "title": "Advanced Database Management Systems",
+      "credits": 3
+     },
+     {
+      "code": "MIT112",
+      "title": "Advanced Operating Systems",
+      "credits": 3
+     },
+     {
+      "code": "MIT113",
+      "title": "Optimization Techniques",
+      "credits": 3
+     },
+     {
+      "code": "MIT114",
+      "title": "Object Oriented Software Engineering",
+      "credits": 3
+     },
+     {
+      "code": "MIT115",
+      "title": "Information System Management",
+      "credits": 3
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "courses": [
+     {
+      "code": "MIT121",
+      "title": "Design and Analysis of Algorithms",
+      "credits": 3
+     },
+     {
+      "code": "MIT122",
+      "title": "Information Security",
+      "credits": 3
+     },
+     {
+      "code": "MIT123",
+      "title": "Big Data",
+      "credits": 3
+     },
+     {
+      "code": "MIT124",
+      "title": "Data Communication and Networking",
+      "credits": 3
+     },
+     {
+      "code": "MIT125",
+      "title": "Elective I",
+      "credits": 3
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "courses": [
+     {
+      "code": "MIT211",
+      "title": "Intelligent Systems",
+      "credits": 3
+     },
+     {
+      "code": "MIT212",
+      "title": "Cloud and Distributed Computing",
+      "credits": 3
+     },
+     {
+      "code": "MIT213",
+      "title": "Entrepreneurship",
+      "credits": 2
+     },
+     {
+      "code": "MIT214",
+      "title": "Elective II",
+      "credits": 3
+     },
+     {
+      "code": "MIT215",
+      "title": "Elective III",
+      "credits": 3
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "courses": [
+     {
+      "code": "MIT221",
+      "title": "Thesis, with scientific report writing and presentation",
+      "credits": 16
+     }
+    ]
+   }
+  ],
+  "electives": [
+   {
+    "track": "Database Administration and Security",
+    "courses": [
+     {
+      "title": "Database Administration and Security"
+     },
+     {
+      "title": "Object Oriented and Distributed Database Management System"
+     },
+     {
+      "title": "Database Performance Tuning"
+     }
+    ]
+   },
+   {
+    "track": "System and Network Administration",
+    "courses": [
+     {
+      "title": "System and Network Administration"
+     },
+     {
+      "title": "Networking with IPv6"
+     },
+     {
+      "title": "Wireless Networking"
+     }
+    ]
+   },
+   {
+    "track": "Recent Trends in IT",
+    "courses": [
+     {
+      "title": "Data Security"
+     },
+     {
+      "title": "Information Retrieval and Search Engines"
+     },
+     {
+      "title": "E-business and E-governance"
+     }
+    ]
+   }
+  ]
+ }
+}
