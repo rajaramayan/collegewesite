@@ -6,29 +6,29 @@
 const PROGRAMS = [
   ['pgdca-it', /\bpgdca\b|पिजिडिसिए|पीजीडीसीए/], ['pgd-ai', /\bpgd ?ai\b|diploma.*(\bai\b|artificial)|(\bai\b|artificial).*diploma/], ['pgd-cs', /\bpgd ?cs\b|cyber/],
   ['btech-ai', /\bb ?tech\b|बिटेक|बीटेक|bachelor.*(\bai\b|artificial)|(\bai\b|artificial).*bachelor/],
-  ['bca-it', /\bbca\b|बिसिए|बीसीए|बिसीए/], ['bit', /\bbit\b|बिआईटी|बीआईटी|बिआइटी/], ['mca-it', /\bmca\b|एमसिए|एमसीए/], ['mit', /\bmit\b|एमआईटी|एमआइटी/],
+  ['bca-it', /\bbca\b|बिसिए|बीसीए|बिसीए/], ['bit', /\bbit\b|(^| )(बिट|बीट|बिटमा|बिटको)( |$)|बिआईटी|बीआईटी|बिआइटी/], ['mca-it', /\bmca\b|एमसिए|एमसीए/], ['mit', /\bmit\b|एमआईटी|एमआइटी/],
 ];
 const LEVELS = [['Postgraduate diploma', /\bpgd\b|post ?graduate|diplomas?\b|डिप्लोमा/], ['Bachelor', /\bbachelors?\b|बैचलर|ब्याचलर|\bundergraduate\b|स्नातक(?!ोत्तर)/], ['Master', /\bmasters?\b|स्नातकोत्तर|मास्टर/]];
 const ORDINALS = [/\b(1|1st|first|i|one)\b|पहिलो|पहला|पहले|प्रथम|फर्स्ट/, /\b(2|2nd|second|ii|two)\b|दोस्रो|दूसरा|दूसरे|द्वितीय|सेकंड/, /\b(3|3rd|third|iii|three)\b|तेस्रो|तीसरा|तीसरे|तृतीय|थर्ड/, /\b(4|4th|fourth|iv|four)\b|चौथो|चौथा|चौथे|चतुर्थ/, /\b(5|5th|fifth|v|five)\b|पाँचौ|पाँचवें|पांचवें|पांचवा|पञ्चम/, /\b(6|6th|sixth|vi|six)\b|छैटौ|छठौ|छठा|छठे/, /\b(7|7th|seventh|vii|seven)\b|सातौ|सातव/, /\b(8|8th|eighth|viii|eight)\b|आठौ|आठव/];
 const ASK = {
-  seats: /\b(seats?|quota|capacity|intake size)\b|सिट|सीट/,
+  seats: /\b(seats?|quota|capacity|intake size|how many students)\b|सिट|सीट|(कितन\p{M}*|कति|मेनी|मैनी) (छात्र|स्टूडेंट|विद्यार्थी)/u,
   eligibility: /\b(eligib\w*|qualif\w*|require\w*|criteria|minimum|gpa|cgpa|percent\w*|who can|can i (apply|join|study)|yogyata)\b|योग्यता|एलिजिबिलिटी|कौन .*सकत/,
-  length: /\b(how long|duration|length|how many (years|semesters)|barsa)\b|अवधि|कति वर्ष|कितने (साल|वर्ष)/,
-  careers: /\b(careers?|jobs?|scope|future|salary)\b|रोजगार|जागिर|नौकरी|करियर/,
+  length: /\b(how long|duration|length|how many (years|semesters)|barsa)\b|अवधि|हाउ लॉन्ग|हाउ लांग|ड्यूरेशन|(मेनी|मैनी) (ईयर|इयर|यर्स)|कति वर्ष|कितने (साल|वर्ष)/,
+  careers: /\b(careers?|jobs?|scope|future|salary)\b|रोजगार|जॉब|जागिर|नौकरी|करियर/,
   fee: /\b(fees?|cost|price|tuition|shulka|sulka)\b|शुल्क|(^| )(फि|फी|फीस)( |$)/,
   syllabus: /\b(syllabus|syllabi|courses?|subjects?|semesters?|sem|curriculum|credits?|pathyakram)\b|पाठ्यक्रम|विषय|सेमेस्टर|सिलेबस|सब्जेक्ट/,
-  routine: /\b(routines?|exam (dates?|schedules?|timetable)|timetable)\b|रुटिन|रूटीन|तालिका/,
+  routine: /\b(routines?|exam (dates?|schedules?|timetable)|timetable)\b|रुटिन|रूटीन|टाइम ?टेबल|तालिका/,
   result: /\b(results?|merit list|natija)\b|नतिजा|नतीजा|रिजल्ट|परिणाम/,
   notice: /\b(notices?|news|announcements?|holidays?|suchana|latest)\b|सूचना|बिदा|छुट्टी|नोटिस/,
   entrance: /\b(entrance|exam)\b|परीक्षा|एंट्रेंस|इन्ट्रान्स/,
-  apply: /\b(apply|application|admissions?|enrol\w*|join|form|deadline|last date|bharna)\b|भर्ना|आवेदन|फारम|फाराम|फॉर्म|एडमिशन|एड्मिसन|दाखिला|प्रवेश/,
-  phone: /\b(phones?|call|mobile|telephone|numbers?|contact)\b|फोन|सम्पर्क|संपर्क/,
+  apply: /\b(apply|application|admissions?|enrol\w*|join|form|deadline|last date|bharna)\b|भर्ना|अप्लाई|एप्लाई|अप्लाइ|आवेदन|फारम|फाराम|फॉर्म|एडमिशन|एड्मिसन|दाखिला|प्रवेश/,
+  phone: /\b(phones?|call|mobile|telephone|numbers?|contact)\b|फोन|सम्पर्क|संपर्क|कॉन्टैक्ट|कॉन्टेक्ट|कांटेक्ट|कन्ट्याक्ट|मोबाइल|नंबर|नम्बर/,
   email: /\b(e ?mail|mail)\b|इमेल|ईमेल/,
-  address: /\b(address|where|location|located|map|kaha|directions?)\b|ठेगाना|कहाँ|कहां|(^| )पता( |$)/,
-  hours: /\b(hours|timing|open(ing)?|close[sd]?|office time)\b|समय/,
+  address: /\b(address|where|location|located|map|kaha|directions?)\b|ठेगाना|एड्रेस|अड्रेस|लोकेशन|व्हेयर|कहाँ|कहां|(^| )पता( |$)/,
+  hours: /\b(hours|timing|open(ing)?|close[sd]?|office time)\b|समय|टाइम|आवर्स|ओपन|खुल|बंद|बन्द/,
   director: /\b(director|principal|head of|campus chief)\b|निर्देशक|निदेशक|डायरेक्टर|प्रमुख/,
   chart: /\b(charts?|graphs?(?! theory)|plot|diagram|visually|visual|visuali[sz]e|(?<!data )visuali[sz]ations?|(?:chat|chats|cart|carts|graft) (?:by|of|for)|(?:show|draw|see|display)(?: me)?(?: the| a)? (?:chat|cart|graft)|(?<!data )analytics|compare|comparison)\b|चार्ट|ग्राफ/,
-  programs: /\b(programs?|programmes?|degrees?|faculties|what can i study|courses? (do you )?offer\w*|offer\w*)\b|कार्यक्रम|प्रोग्राम|कोर्स/,
+  programs: /\b(programs?|programmes?|degrees?|faculties|what can i study|courses? (do you )?offer\w*|offer\w*)\b|कार्यक्रम|प्रोग्राम|कोर्स|पढ\u093c?ा(ई|य|त)/,
 };
 const STOP = new Set('a an the of in on for to is are was do does did i my me we you your it its this that and or at from with by about please tell show give list what which who when where how many much can could have has there any all pusat college school want know need find get see be will if not no yes ma ko ka ki cha chha kati'.split(' '));
 const LETTERS = [[/\bb c a\b|बी ?सी ?ए(?!\p{L})|बि ?सि ?ए(?!\p{L})/gu, ' bca '], [/\bb i ?t\b|बी ?आ[ईइ] ?टी|बि ?आ[ईइ] ?टी/g, ' bit '], [/\bm c a\b|एम ?सी ?ए(?!\p{L})|एम ?सि ?ए(?!\p{L})/gu, ' mca '], [/\bm i ?t\b|एम ?आ[ईइ] ?टी/g, ' mit '], [/\bp ?g ?d ?c ?a\b|पी ?जी ?डी ?सी ?ए/g, ' pgdca '], [/\bb tech\b|बी ?टेक|बि ?टेक/g, ' btech '], [/साइबर/g, ' cyber '], [/आर्टिफिशियल|एआई/g, ' ai ']];
@@ -92,9 +92,12 @@ export function reply(question, data, seen = {}, spoken) {
   const pages = ps => ps.map(p => ({ t: p.code, h: `/programs/${p.slug}/` }));
 
   /* Small talk */
-  if (/^(hi|hello|hey|namaste|namaskar|good (morning|afternoon|evening)|नमस्ते|नमस्कार)\b/.test(q) || /^(नमस्ते|नमस्कार)/.test(q)) if (w.length <= (lang === 'en' ? 3 : 5) && !about) return say(HELLO[lang].text, { chips: examples });
-  if (/\b(thanks?|thank you|dhanyabad)\b|धन्यवाद/.test(q) && w.length <= 3) return say(L('You are welcome!', 'आपका स्वागत है!', 'स्वागत छ!'));
+  if (/^(hi|hello|hey|namaste|namaskar|good (morning|afternoon|evening)|नमस्ते|नमस्कार)\b/.test(q) || /^(नमस्ते|नमस्कार|हाय|हैलो|हेलो|हलो|हेल्लो)( |$)/.test(q)) if (w.length <= (lang === 'en' ? 3 : 5) && !about) return say(HELLO[lang].text, { chips: examples });
+  if (/\b(thanks?|thank you|dhanyabad)\b|धन्यवाद|थैंक|थ्याङ्क|शुक्रिया/.test(q) && w.length <= 3) return say(L('You are welcome!', 'आपका स्वागत है!', 'स्वागत छ!'));
   if (/\b(who|what) are you\b|\b(robot|chat ?bot|human)\b.*\byou\b|\bare you\b|(आप|तुम) कौन|तपाईं को हो|तपाई को हो/.test(q)) return say(L('I am an automatic helper, not a person. I find answers in the information published on this website.', 'मैं एक स्वचालित सहायक हूँ, इंसान नहीं। मैं इसी वेबसाइट की जानकारी से जवाब देता हूँ।', 'म स्वचालित सहायक हुँ, मानिस होइन। म यही वेबसाइटको जानकारीबाट जवाफ दिन्छु।'), { chips: examples });
+
+  // A pause can cut a spoken question short.
+  if (/^(how|how many|how much|हाउ|हाउ (मेनी|मैनी|मच)|कितन\p{M}*( है| हैं)?|कति( छ| छन्)?)$/u.test(q)) return say(L('How many of what? Please ask the whole question.', 'किसके बारे में? कृपया पूरा सवाल एक साथ पूछिए।', 'केको बारेमा? कृपया पूरा प्रश्न एकैपटक सोध्नुहोस्।'), { chips: examples, none: true });
 
   /* Charts. The numbers are counted here from the same data as the pages. */
   const tally = f => [...data.notices.reduce((m, n) => m.set(f(n), (m.get(f(n)) || 0) + 1), new Map())];
@@ -206,7 +209,7 @@ export function reply(question, data, seen = {}, spoken) {
     const r = data.notices.map(n => [topic.filter(x => clean(n.title).split(' ').some(y => same(x, y))).length, n]).filter(([k]) => k === topic.length);
     if (r.length) return say(L('I found this on the notices page:', 'नोटिस पेज पर यह मिला:', 'सूचना पृष्ठमा यो भेटियो:'), { items: r.slice(0, 5).map(([, n]) => ({ t: `${DAY(n.date)}: ${n.title}`, h: n.files[0] })), links: [{ t: 'All notices', h: '/notices/' }] });
   }
-  return say(L(`I could not find that on this website. Try other words, or ask the office on ${site.phones[0]}.`, `इस वेबसाइट पर इसका जवाब नहीं मिला। दूसरे शब्दों में पूछें, या कार्यालय से पूछें: ${site.phones[0]}।`, `यो वेबसाइटमा यसको जवाफ भेटिएन। अर्को शब्दमा सोध्नुहोस्, वा कार्यालयमा सोध्नुहोस्: ${site.phones[0]}।`), { links: [office, write], chips: examples });
+  return say(L(`I could not find that on this website. Try other words, or ask the office on ${site.phones[0]}.`, `इस वेबसाइट पर इसका जवाब नहीं मिला। दूसरे शब्दों में पूछें, या कार्यालय से पूछें: ${site.phones[0]}।`, `यो वेबसाइटमा यसको जवाफ भेटिएन। अर्को शब्दमा सोध्नुहोस्, वा कार्यालयमा सोध्नुहोस्: ${site.phones[0]}।`), { links: [office, write], chips: examples, none: true });
 }
 
 /* The chat window */
@@ -240,7 +243,7 @@ if (typeof document !== 'undefined') {
   let past = [], data; const seen = {};
   try { past = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch {}
   const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(past.slice(-12))); } catch {} };
-  const mine = text => log.append(make('p', { className: 'chat-me', textContent: text }));
+  const mine = text => log.appendChild(make('p', { className: 'chat-me', textContent: text }));
   // A real table with a bar in each row, as on the Insights page.
   function bars({ title, label, rows }) {
     const most = Math.max(1, ...rows.map(r => r[1])), head = (t, scope) => { const h = make('th', { textContent: t }); h.scope = scope; return h; };
@@ -259,13 +262,17 @@ if (typeof document !== 'undefined') {
     log.append(d);
     return d;
   }
-  async function ask(text, spoken) {
+  async function ask(text, spoken, others = []) {
     text = text.trim();
     if (!text) return;
     if (!spoken) hush();
-    mine(text);
-    let a;
-    try { data ??= (await import('./chat-data.js' + new URL(import.meta.url).search)).default; a = reply(text, data, seen, spoken && spoken !== 'en' ? spoken : undefined); past.push([text, a]); keep(); }
+    let a, bubble = mine(text);
+    try {
+      data ??= (await import('./chat-data.js' + new URL(import.meta.url).search)).default;
+      // The browser offers several guesses at what it heard: take the first one the site can answer.
+      const heardAs = [text, ...others].find(t => !reply(t, data, { ...seen }, spoken).none) || text;
+      if (heardAs !== text) bubble.textContent = text = heardAs;
+      a = reply(text, data, seen, spoken && spoken !== 'en' ? spoken : undefined); past.push([text, a]); keep(); }
     catch (e) { console.error(e); a = { text: 'The answers could not be loaded. Check your connection and try again.' }; }
     log.scrollTop += theirs(a).previousSibling.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
     if (spoken) speak(a);
@@ -280,7 +287,8 @@ if (typeof document !== 'undefined') {
   function speak(a) {
     const turn = talk, next = () => { if (turn && talk === turn && !ear) listen(); };
     // English names and titles are shown but not read out in a Hindi or Nepali answer.
-    const items = (a.items || []).map(i => i.t).filter(t => a.lang === 'en' || /[\u0900-\u097f]/.test(t)).slice(0, 4), text = [a.text, ...items].join('. ').replace(/https?:\S+/g, '');
+    const items = (a.items || []).map(i => i.t).filter(t => a.lang === 'en' || /[\u0900-\u097f]/.test(t)).slice(0, 4), text = [a.text, ...items].join('. ').replace(/https?:\S+/g, '')
+      .replace(/\b0\d\d-\d{6}\b|\b9\d{9}\b/g, n => [...n.replace('-', '')].join(' ')); // telephone numbers digit by digit
     const want = a.lang === 'hi' ? ['hi'] : a.lang === 'ne' ? ['ne', 'hi'] : ['en'], all = say?.getVoices() || [];
     const v = want.map(l => all.find(x => x.lang.toLowerCase().startsWith(l))).find(Boolean);
     heard.textContent = '';
@@ -295,15 +303,15 @@ if (typeof document !== 'undefined') {
   if (!Hear) voice.hidden = true;
   function listen() {
     const turn = talk, e = ear = new Hear();
-    let text = '', problem = '';
+    let text = '', problem = '', others = [];
     const end = why => { const at = document.activeElement === stop; talk = null; idle(); heard.textContent = why; if (at) mics.find(b => b.dataset.lang === turn.lang).focus(); };
-    e.lang = { en: 'en-IN', ne: 'ne-NP', hi: 'hi-IN' }[turn.lang]; e.interimResults = true;
-    e.onresult = v => { text = [...v.results].map(x => x[0].transcript).join(' '); heard.textContent = text; };
+    e.lang = { en: 'en-IN', ne: 'ne-NP', hi: 'hi-IN' }[turn.lang]; e.interimResults = true; e.maxAlternatives = 5;
+    e.onresult = v => { text = [...v.results].map(x => x[0].transcript).join(' '); others = v.results.length === 1 ? [...v.results[0]].slice(1).map(x => x.transcript) : []; heard.textContent = text; };
     e.onerror = v => { problem = v.error; };
     e.onend = () => {
       if (ear !== e) return; // stopped by the visitor
       ear = null;
-      if (text) { quiet = 0; heard.textContent = ''; ask(text, turn.lang); }
+      if (text) { quiet = 0; heard.textContent = ''; ask(text, turn.lang, others); }
       else if ((!problem || problem === 'no-speech') && ++quiet < 2) listen();
       else end(problem ? TROUBLE[problem] || 'Voice did not work. Please try again or type.' : TROUBLE['no-speech']);
     };

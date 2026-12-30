@@ -33,7 +33,7 @@
 <div><h3>Students</h3><ul><li><a href="../syllabus/index.html">Syllabus</a></li><li><a href="../notices/index.html">Notices and results</a></li><li><a href="../admissions/index.html">Admissions</a></li><li><a href="../insights/index.html">Insights and AI assistant</a></li><li><a href="../about/index.html#gallery">Photos</a></li></ul></div>
 <div><h3>University</h3><ul><li><a href="https://pufost.edu.np" target="_blank" rel="noopener">Faculty of Science and Technology</a></li><li><a href="https://purbanchaluniversity.edu.np" target="_blank" rel="noopener">Purbanchal University</a></li><li><a href="https://entrance.pufost.edu.np" target="_blank" rel="noopener">Entrance application portal</a></li></ul></div></div></footer>
 <script>{const m=document.getElementById('menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))}</script>
-<script type="module" src="../chat.js?v=c35e0a3cab"></script>
+<script type="module" src="../chat.js?v=8ed1d86bbe"></script>
 <script>{const g=i=>document.getElementById(i),q=g('sq'),f=g('sp'),D=[...document.querySelectorAll('.prog')],first=D.map(d=>d.open);
 const run=()=>{const w=q.value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;D.forEach((d,i)=>{const inP=!f.value||d.dataset.p===f.value;let k=0;for(const s of d.querySelectorAll('.terms section')){let m=0;for(const l of s.querySelectorAll('li')){const t=l.textContent.toLowerCase(),ok=w.every(x=>t.includes(x));l.hidden=!ok;m+=ok}s.hidden=!m;k+=m}
 const h=d.querySelector('.tracks');if(h)h.hidden=![...h.nextElementSibling.children].some(x=>!x.hidden);d.hidden=!inP||!k;if(inP)n+=k;d.open=w.length||f.value?!d.hidden:first[i]});
