@@ -1,0 +1,36 @@
+# Rebuilds streamlit_site/ after the content changes, for example when staff publish a notice.
+name: Build site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['content/**', 'static/**', '*.mjs', 'streamlit-bridge.js', 'package-lock.json', '.github/workflows/build-site.yml']
+permissions:
+  contents: write
+concurrency:
+  group: build-site
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build and commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Start again from the newest commit if another notice arrives during the build.
+          for try in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            rm -rf dist && npm run -s streamlit
+            git add streamlit_site streamlit_data.json
+            git diff --cached --quiet && echo 'Nothing changed' && exit 0
+            git commit -q -m 'Rebuild site'
+            git push origin HEAD:main && exit 0
+          done
+          exit 1

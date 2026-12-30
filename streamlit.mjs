@@ -35,5 +35,5 @@ let pages = 0;
   }
 })(out);
 mkdirSync(join(root, '.streamlit'), { recursive: true });
-writeFileSync(join(root, 'streamlit_data.json'), JSON.stringify(prompt()));
+writeFileSync(join(root, 'streamlit_data.json'), JSON.stringify({ ...prompt(), notices: JSON.parse(readFileSync(join(root, 'content', 'notices.json'), 'utf8')) }));
 console.log(`Prepared ${pages} pages for Streamlit in streamlit_site/`);

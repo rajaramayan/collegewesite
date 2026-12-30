@@ -52,8 +52,27 @@ The Insights page charts seats and notices from `content/*.json`. Its question b
 
 After changing content, run `npm run streamlit`, then commit and push. Streamlit picks up the push by itself.
 
-- The staff page is not on Streamlit, because files saved there are lost when the app restarts. Add notices with the staff page on your own computer, then run `npm run streamlit` and push.
+- Notices are added on the live site, see below. The `/admin/` staff page works only with `node serve.mjs`.
 - To try it locally: `pip install -r requirements.txt`, then `streamlit run streamlit_app.py`.
+
+### Staff page on Streamlit
+
+Open the app's address with `?page=staff` at the end. Staff can add, edit and remove notices and attach PDF, JPG or PNG files, 20 MB in total.
+
+Each change is saved as a commit to the GitHub repository, because files saved on Streamlit are lost when it restarts. The `Build site` job in GitHub Actions then rebuilds `streamlit_site/`, and Streamlit updates in about three minutes.
+
+To set it up:
+
+1. On GitHub, open **Settings, Developer settings, Personal access tokens, Fine-grained tokens** and choose **Generate new token**. Under **Repository access** select only `collegewesite`. Under **Permissions**, give **Contents** the access **Read and write**. Note the expiry date: publishing stops then, until a new token is added.
+2. In the Streamlit app's **Settings, Secrets**, add these lines. Never commit them.
+
+       STAFF_PASSWORD = "a long password, at least 12 characters"
+       GITHUB_TOKEN = "github_pat_..."
+
+- Everyone shares one password. Ten wrong passwords in 15 minutes block sign-in for everyone until the 15 minutes pass.
+- The repository is public, so attached files stay in its history even after a notice is removed. Do not attach anything that may need to be withdrawn.
+- If a notice does not appear, look at the repository's **Actions** tab for a failed `Build site` job.
+- Run `git pull` on your computer before editing, so you have the notices staff added.
 
 ## Going live
 

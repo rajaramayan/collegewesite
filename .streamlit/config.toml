@@ -7,3 +7,6 @@ gatherUsageStats = false
 [theme]
 base = "light"
 primaryColor = "#b3122a"
+
+[server]
+maxUploadSize = 20

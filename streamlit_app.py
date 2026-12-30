@@ -1,6 +1,7 @@
 """PUSAT website on Streamlit.
 
 Shows the pages in streamlit_site/ full screen and answers the Insights page's questions with Claude.
+Staff add notices at ?page=staff (staff.py).
 Rebuild streamlit_site/ and streamlit_data.json with `npm run streamlit` after changing content.
 """
 import json
@@ -15,11 +16,36 @@ import streamlit as st
 import streamlit.components.v1 as components
 from pydantic import create_model
 
+import staff
+
 ROOT = Path(__file__).parent
 MAX_QUESTION, PER_VISITOR, WINDOW = 300, 8, 600
 OFFLINE = "The assistant is not connected yet. The charts below still work."
 
-st.set_page_config(page_title="PUSAT", page_icon=str(ROOT / "streamlit_site/img/seal.png"), layout="wide")
+STAFF = st.query_params.get("page") == "staff"
+
+st.set_page_config(page_title="PUSAT staff" if STAFF else "PUSAT", page_icon=str(ROOT / "streamlit_site/img/seal.png"), layout="centered" if STAFF else "wide")
+
+
+def setting(name, default=""):
+    """Read from the app's secrets, then from the environment."""
+    try:
+        return st.secrets.get(name, os.environ.get(name, default))
+    except FileNotFoundError:
+        return os.environ.get(name, default)
+
+
+@st.cache_data(max_entries=2)
+def site_data(changed):
+    """What `npm run streamlit` wrote. `changed` is the file's time, so an update is read at once."""
+    return json.loads((ROOT / "streamlit_data.json").read_text(encoding="utf-8"))
+
+
+data = site_data((ROOT / "streamlit_data.json").stat().st_mtime)
+if STAFF:
+    staff.show(str(setting("STAFF_PASSWORD")), str(setting("GITHUB_TOKEN")), setting("GITHUB_REPO", "rajaramayan/collegewesite"), data["notices"])
+    st.stop()
+
 st.markdown(
     """<style>
     header[data-testid="stHeader"], footer {display: none}
@@ -33,28 +59,22 @@ st.markdown(
 site = components.declare_component("pusat_site", path=str(ROOT / "streamlit_site"))
 
 
-def setting(name, default=""):
-    """Read from the app's secrets, then from the environment."""
-    try:
-        return st.secrets.get(name, os.environ.get(name, default))
-    except FileNotFoundError:
-        return os.environ.get(name, default)
-
-
 @st.cache_resource
 def shared():
     """One client and one daily count for all visitors."""
-    data = json.loads((ROOT / "streamlit_data.json").read_text(encoding="utf-8"))
     key = setting("ANTHROPIC_API_KEY")
-    reply = create_model(
+    client = anthropic.Anthropic(api_key=key, timeout=40, max_retries=1) if key else None
+    return {"client": client, "day": None, "used": 0}
+
+
+def reply_format():
+    return create_model(
         "Reply",
         answer=(str, ...),
         view=(Literal["none", "seats_by_program", "seats_by_level", "notices_by_year", "notices_by_month", "notices_by_type"], ...),
         year=(Literal[tuple(["all", *data["years"]])], ...),
         type=(Literal[tuple(["all", *data["types"]])], ...),
     )
-    client = anthropic.Anthropic(api_key=key, timeout=40, max_retries=1) if key else None
-    return {"client": client, "system": data["system"], "format": reply, "day": None, "used": 0}
 
 
 def limited():
@@ -86,9 +106,9 @@ def answer(question):
             max_tokens=4000,
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
-            system=[{"type": "text", "text": s["system"], "cache_control": {"type": "ephemeral"}}],
+            system=[{"type": "text", "text": data["system"], "cache_control": {"type": "ephemeral"}}],
             output_config={"effort": "low"},
-            output_format=s["format"],
+            output_format=reply_format(),
             messages=[{"role": "user", "content": question}],
         )
         print("ask", r.stop_reason, r.usage.input_tokens, r.usage.cache_read_input_tokens, r.usage.output_tokens, flush=True)
@@ -110,6 +130,6 @@ def answer(question):
 
 asked = site(ready=shared()["client"] is not None, reply=st.session_state.get("reply"), key="site", default=None)
 if asked and asked["id"] != (st.session_state.get("reply") or {}).get("id"):
-    status, data = answer(asked.get("question"))
-    st.session_state.reply = {"id": asked["id"], "status": status, "data": data}
+    status, body = answer(asked.get("question"))
+    st.session_state.reply = {"id": asked["id"], "status": status, "data": body}
     st.rerun()
