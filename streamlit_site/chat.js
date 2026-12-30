@@ -221,9 +221,13 @@ if (typeof document !== 'undefined') {
   const log = make('div', { id: 'chat-log', tabIndex: 0 }), input = make('input', { id: 'chat-q', maxLength: 200, autocomplete: 'off', placeholder: 'Type your question' });
   log.setAttribute('role', 'log'); log.setAttribute('aria-label', 'Conversation');
   const close = make('button', { type: 'button', textContent: 'Close' });
-  const mic = make('button', { type: 'button', id: 'chat-mic', textContent: 'Speak', title: 'Ask by voice. Your browser turns speech into text and may send the sound to its maker.' });
-  const lang = make('select', { id: 'chat-lang' }, ...[['en-IN', 'English'], ['ne-NP', 'नेपाली'], ['hi-IN', 'हिन्दी']].map(([value, textContent]) => make('option', { value, textContent })));
-  const voice = make('div', { className: 'chat-voice' }, mic, make('label', { htmlFor: 'chat-lang', textContent: 'in' }), lang), heard = make('span', { id: 'chat-heard' });
+  // One button for each language: the browser can only listen for one at a time.
+  const mics = [['en', 'English', 'Speak in English'], ['ne', 'नेपाली', 'नेपालीमा बोल्नुहोस्'], ['hi', 'हिन्दी', 'हिन्दी में बोलिए']].map(([l, textContent, name]) => {
+    const b = make('button', { type: 'button', textContent, lang: l, title: 'Ask by voice. Your browser turns speech into text and may send the sound to its maker.' });
+    b.setAttribute('aria-label', name); b.dataset.lang = l; return b;
+  });
+  const stop = make('button', { type: 'button', id: 'chat-stop', className: 'on', textContent: 'Stop', hidden: true });
+  const voice = make('div', { className: 'chat-voice' }, make('span', { textContent: 'Speak in' }), ...mics, stop), heard = make('span', { id: 'chat-heard' });
   heard.setAttribute('role', 'status'); voice.append(heard);
   const form = make('form', {}, make('label', { htmlFor: 'chat-q', className: 'sr', textContent: 'Your question' }), input, make('button', { textContent: 'Send' }));
   const box = make('section', { id: 'chat', hidden: true }, make('div', { className: 'chat-top' }, make('h2', { textContent: 'Ask PUSAT' }), close), log, form, voice,
@@ -255,58 +259,65 @@ if (typeof document !== 'undefined') {
     log.append(d);
     return d;
   }
-  async function ask(text, aloud) {
+  async function ask(text, spoken) {
     text = text.trim();
     if (!text) return;
-    hush();
+    if (!spoken) hush();
     mine(text);
     let a;
-    try { data ??= (await import('./chat-data.js' + new URL(import.meta.url).search)).default; a = reply(text, data, seen, aloud && lang.value !== 'en-IN' ? lang.value.slice(0, 2) : undefined); past.push([text, a]); keep(); }
+    try { data ??= (await import('./chat-data.js' + new URL(import.meta.url).search)).default; a = reply(text, data, seen, spoken && spoken !== 'en' ? spoken : undefined); past.push([text, a]); keep(); }
     catch (e) { console.error(e); a = { text: 'The answers could not be loaded. Check your connection and try again.' }; }
     log.scrollTop += theirs(a).previousSibling.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
-    if (aloud) speak(a);
+    if (spoken) speak(a);
   }
 
   /* Voice. Hidden where the browser has no speech recognition, such as Firefox. */
   const Hear = window.SpeechRecognition || window.webkitSpeechRecognition, say = window.speechSynthesis;
-  let ear;
-  const idle = () => { mic.textContent = say?.speaking || say?.pending ? 'Stop' : 'Speak'; mic.classList.toggle('on', Boolean(ear)); };
-  function hush() { say?.cancel(); const e = ear; ear = null; e?.abort(); idle(); }
+  // Pressing a language starts a conversation: listen, answer aloud, listen again, until Stop or two silences.
+  let ear, talk, quiet = 0, utterance;
+  const idle = () => { stop.hidden = !talk && !say?.speaking; mics.forEach(b => { b.hidden = !stop.hidden && b.dataset.lang !== talk?.lang; b.disabled = !stop.hidden; }); };
+  function hush() { talk = null; const e = ear; ear = null; e?.abort(); say?.cancel(); heard.textContent = ''; idle(); }
   function speak(a) {
-    if (!say) return;
-    const items = (a.items || []).slice(0, 4).map(i => i.t), text = [a.text, ...items].join('. ').replace(/https?:\S+/g, '');
-    const want = a.lang === 'hi' ? ['hi'] : a.lang === 'ne' ? ['ne', 'hi'] : ['en'], all = say.getVoices();
+    const turn = talk, next = () => { if (turn && talk === turn && !ear) listen(); };
+    // English names and titles are shown but not read out in a Hindi or Nepali answer.
+    const items = (a.items || []).map(i => i.t).filter(t => a.lang === 'en' || /[\u0900-\u097f]/.test(t)).slice(0, 4), text = [a.text, ...items].join('. ').replace(/https?:\S+/g, '');
+    const want = a.lang === 'hi' ? ['hi'] : a.lang === 'ne' ? ['ne', 'hi'] : ['en'], all = say?.getVoices() || [];
     const v = want.map(l => all.find(x => x.lang.toLowerCase().startsWith(l))).find(Boolean);
-    if (!v && want[0] !== 'en') return; // an English voice cannot read Hindi or Nepali
-    const u = new SpeechSynthesisUtterance(text);
+    heard.textContent = '';
+    if (!say || (!v && want[0] !== 'en')) return void setTimeout(next, 2500); // no voice for this language: leave time to read
+    const u = utterance = new SpeechSynthesisUtterance(text);
     if (v) u.voice = v;
-    u.lang = v?.lang || 'en-US'; u.onend = u.onerror = idle; u.onstart = idle;
+    u.lang = v?.lang || 'en-US'; u.onend = u.onerror = () => { idle(); next(); };
     say.speak(u); idle();
   }
-  const TROUBLE = { 'not-allowed': 'The microphone is blocked. Allow it from the icon beside the web address, then try again.', 'service-not-allowed': 'This browser does not allow voice here. Please type.', 'audio-capture': 'No microphone was found.', 'no-speech': 'I heard nothing. Please try again.', 'language-not-supported': 'This browser cannot hear that language. Choose another, or type.', network: 'The voice service could not be reached. Please type.' };
+  const LISTENING = { en: 'Listening. Ask your question.', ne: 'सुन्दै छु। प्रश्न सोध्नुहोस्।', hi: 'सुन रहा हूँ। सवाल पूछिए।' };
+  const TROUBLE = { 'not-allowed': 'The microphone is blocked. Allow it from the icon beside the web address, then try again.', 'service-not-allowed': 'This browser does not allow voice here. Please type.', 'audio-capture': 'No microphone was found.', 'no-speech': 'I heard nothing, so I stopped listening. Press a language to talk again.', 'language-not-supported': 'This browser cannot hear that language. Choose another, or type.', network: 'The voice service could not be reached. Please type.' };
   if (!Hear) voice.hidden = true;
-  mic.onclick = () => {
-    if (ear || say?.speaking || say?.pending) { hush(); heard.textContent = ''; return; }
-    const e = ear = new Hear();
+  function listen() {
+    const turn = talk, e = ear = new Hear();
     let text = '', problem = '';
-    e.lang = lang.value; e.interimResults = true;
+    const end = why => { const at = document.activeElement === stop; talk = null; idle(); heard.textContent = why; if (at) mics.find(b => b.dataset.lang === turn.lang).focus(); };
+    e.lang = { en: 'en-IN', ne: 'ne-NP', hi: 'hi-IN' }[turn.lang]; e.interimResults = true;
     e.onresult = v => { text = [...v.results].map(x => x[0].transcript).join(' '); heard.textContent = text; };
-    e.onerror = v => { problem = TROUBLE[v.error] || 'Voice did not work. Please try again or type.'; };
+    e.onerror = v => { problem = v.error; };
     e.onend = () => {
       if (ear !== e) return; // stopped by the visitor
-      ear = null; idle();
-      heard.textContent = text ? '' : problem || TROUBLE['no-speech'];
-      if (text) ask(text, true);
+      ear = null;
+      if (text) { quiet = 0; heard.textContent = ''; ask(text, turn.lang); }
+      else if ((!problem || problem === 'no-speech') && ++quiet < 2) listen();
+      else end(problem ? TROUBLE[problem] || 'Voice did not work. Please try again or type.' : TROUBLE['no-speech']);
     };
-    try { e.start(); mic.textContent = 'Stop'; mic.classList.add('on'); heard.textContent = 'Listening. Your browser may send the sound to its maker to turn it into text.'; }
-    catch { ear = null; idle(); heard.textContent = 'Voice did not work. Please type.'; }
-  };
-  try { lang.value = localStorage.getItem(KEY + '-lang') || 'en-IN'; } catch {}
-  if (!lang.value) lang.value = 'en-IN';
-  lang.onchange = () => { try { localStorage.setItem(KEY + '-lang', lang.value); } catch {} seen.lang = undefined; hello(); log.scrollTop = log.scrollHeight; };
+    try { e.start(); heard.textContent = LISTENING[turn.lang]; idle(); }
+    catch { ear = null; end('Voice did not work. Please type.'); }
+  }
+  for (const b of mics) b.onclick = () => { hush(); quiet = 0; talk = { lang: b.dataset.lang }; seen.lang = talk.lang === 'en' ? undefined : talk.lang; remember(talk.lang); listen(); stop.focus(); };
+  stop.onclick = () => { const l = talk?.lang; hush(); heard.textContent = ''; (mics.find(b => b.dataset.lang === l) || mics[0]).focus(); };
+  let tongue = 'en';
+  const remember = l => { tongue = l; try { localStorage.setItem(KEY + '-lang', l); } catch {} };
+  try { const l = localStorage.getItem(KEY + '-lang')?.slice(0, 2); if (HELLO[l]) tongue = l; } catch {}
   say?.getVoices(); // the list loads on first request
   addEventListener('pagehide', hush);
-  const hello = () => { const l = lang.value.slice(0, 2); theirs({ ...HELLO[l], lang: l }); };
+  const hello = () => theirs({ ...HELLO[tongue], lang: tongue });
   async function show(on) {
     box.hidden = !on; open.setAttribute('aria-expanded', on);
     try { sessionStorage.setItem(KEY + '-open', on ? 1 : ''); } catch {}
