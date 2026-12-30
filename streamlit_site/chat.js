@@ -4,9 +4,9 @@
 
 /* Understanding the question */
 const PROGRAMS = [
-  ['pgdca-it', /\bpgdca\b|पिजिडिसिए|पीजीडीसीए/], ['pgd-ai', /\bpgd ?ai\b|diploma.*(\bai\b|artificial)|(\bai\b|artificial).*diploma/], ['pgd-cs', /\bpgd ?cs\b|cyber/],
+  ['pgdca-it', /\bpgdca(it)?\b|पिजिडिसिए|पीजीडीसीए/], ['pgd-ai', /\bpgd ?ai\b|diploma.*(\bai\b|artificial)|(\bai\b|artificial).*diploma/], ['pgd-cs', /\bpgd ?cs\b|cyber/],
   ['btech-ai', /\bb ?tech\b|बिटेक|बीटेक|bachelor.*(\bai\b|artificial)|(\bai\b|artificial).*bachelor/],
-  ['bca-it', /\bbca\b|बिसिए|बीसीए|बिसीए/], ['bit', /\bbit\b|(^| )(बिट|बीट|बिटमा|बिटको)( |$)|बिआईटी|बीआईटी|बिआइटी/], ['mca-it', /\bmca\b|एमसिए|एमसीए/], ['mit', /\bmit\b|एमआईटी|एमआइटी/],
+  ['bca-it', /\b(bca(it)?|bcit|bc)\b|बिसिए|बीसीए|बिसीए/], ['bit', /\bbit\b|\b(beat|bid|be it)(?= (ma|me|mein|main|may)\b)|\b(in|for) (beat|bid)\b|(^| )(बिट|बीट|बिटमा|बिटको)( |$)|बिआईटी|बीआईटी|बिआइटी/], ['mca-it', /\b(mca(it)?|mcit)\b|एमसिए|एमसीए/], ['mit', /\bmit\b|एमआईटी|एमआइटी/],
 ];
 const LEVELS = [['Postgraduate diploma', /\bpgd\b|post ?graduate|diplomas?\b|डिप्लोमा/], ['Bachelor', /\bbachelors?\b|बैचलर|ब्याचलर|\bundergraduate\b|स्नातक(?!ोत्तर)/], ['Master', /\bmasters?\b|स्नातकोत्तर|मास्टर/]];
 const ORDINALS = [/\b(1|1st|first|i|one)\b|पहिलो|पहला|पहले|प्रथम|फर्स्ट/, /\b(2|2nd|second|ii|two)\b|दोस्रो|दूसरा|दूसरे|द्वितीय|सेकंड/, /\b(3|3rd|third|iii|three)\b|तेस्रो|तीसरा|तीसरे|तृतीय|थर्ड/, /\b(4|4th|fourth|iv|four)\b|चौथो|चौथा|चौथे|चतुर्थ/, /\b(5|5th|fifth|v|five)\b|पाँचौ|पाँचवें|पांचवें|पांचवा|पञ्चम/, /\b(6|6th|sixth|vi|six)\b|छैटौ|छठौ|छठा|छठे/, /\b(7|7th|seventh|vii|seven)\b|सातौ|सातव/, /\b(8|8th|eighth|viii|eight)\b|आठौ|आठव/];
@@ -31,7 +31,7 @@ const ASK = {
   programs: /\b(programs?|programmes?|degrees?|faculties|what can i study|courses? (do you )?offer\w*|offer\w*)\b|कार्यक्रम|प्रोग्राम|कोर्स|पढ\u093c?ा(ई|य|त)/,
 };
 const STOP = new Set('a an the of in on for to is are was do does did i my me we you your it its this that and or at from with by about please tell show give list what which who when where how many much can could have has there any all pusat college school want know need find get see be will if not no yes ma ko ka ki cha chha kati'.split(' '));
-const LETTERS = [[/\bb c a\b|बी ?सी ?ए(?!\p{L})|बि ?सि ?ए(?!\p{L})/gu, ' bca '], [/\bb i ?t\b|बी ?आ[ईइ] ?टी|बि ?आ[ईइ] ?टी/g, ' bit '], [/\bm c a\b|एम ?सी ?ए(?!\p{L})|एम ?सि ?ए(?!\p{L})/gu, ' mca '], [/\bm i ?t\b|एम ?आ[ईइ] ?टी/g, ' mit '], [/\bp ?g ?d ?c ?a\b|पी ?जी ?डी ?सी ?ए/g, ' pgdca '], [/\bb tech\b|बी ?टेक|बि ?टेक/g, ' btech '], [/साइबर/g, ' cyber '], [/आर्टिफिशियल|एआई/g, ' ai ']];
+const LETTERS = [[/बी ?सी ?(ए ?)?आ[ईइ] ?टी|बि ?सि ?(ए ?)?आ[ईइ] ?टी/g, ' bca '], [/एम ?सी ?(ए ?)?आ[ईइ] ?टी|एम ?सि ?(ए ?)?आ[ईइ] ?टी/g, ' mca '], [/\bb c a\b|बी ?सी ?ए(?!\p{L})|बि ?सि ?ए(?!\p{L})/gu, ' bca '], [/\bb i ?t\b|बी ?आ[ईइ] ?टी|बि ?आ[ईइ] ?टी/g, ' bit '], [/\bm c a\b|एम ?सी ?ए(?!\p{L})|एम ?सि ?ए(?!\p{L})/gu, ' mca '], [/\bm i ?t\b|एम ?आ[ईइ] ?टी/g, ' mit '], [/\bp ?g ?d ?c ?a\b|पी ?जी ?डी ?सी ?ए/g, ' pgdca '], [/\bb tech\b|बी ?टेक|बि ?टेक/g, ' btech '], [/साइबर/g, ' cyber '], [/आर्टिफिशियल|एआई/g, ' ai ']];
 const clean = s => LETTERS.reduce((t, [a, b]) => t.replace(a, b), plain(s)).replace(/\s+/g, ' ').trim();
 const plain = s => s.normalize('NFC').replace(/\u095e|\u092b\u093c/g, 'फ').toLowerCase().replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d)).replace(/b\.\s?tech/g, 'btech').replace(/(?<=\b[a-z])\.(?=[a-z]\b)/g, '').replace(/[-–/]/g, ' ').replace(/[^\p{L}\p{M}\p{N}+ ]/gu, ' ').replace(/\s+/g, ' ').trim();
 const words = s => clean(s).split(' ').filter(w => (w.length > 1 || w === 'c') && !STOP.has(w));
@@ -43,14 +43,18 @@ const SEM = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'sevent
 
 /* The language of the answer. Hindi and Nepali share an alphabet, so count the words only one of them uses. */
 const count = (s, r) => (s.match(r) || []).length;
-const HINDI = /(?<=^| )(है|हैं|हूँ|हूं|था|क्या|कितन\p{M}*|कैसे|कब|की|का|में|से|कौन|कौन\p{M}+|बता\p{L}*\p{M}*|चाहिए|दिखा\p{L}*\p{M}*|मुझे|और|लिए|करें|करना|सीट\p{M}*|फीस|नतीजा|नौकरी|साल|दाखिला|महीने|ताज\p{M}*|आप|आपका)(?= |$)/gu;
-const NEPALI = /(?<=^| )(छ|छन्|छैन\p{M}*|कति|कसरी|कहिले|कुन|हो|हुन्|मलाई|देखाउ\p{L}*\p{M}*|देखाउनुहोस्|भन्नुहोस्|चाहिन्छ|सक्छु|गर्न|गर्ने|हुन्छ|सिट|सिटको|लागि|नतिजा|बिदा|भर्ना|फाराम|जागिर|ठेगाना|सम्पर्क|पछिल्ला|महिना)(?= |$)|(?<!डिप्लो)(?<=[\p{L}\p{M}])(मा|हरू|हरु|लाई)(?= |$)/gu;
-const ROMAN = [['hi', /\b(kitn[aei]|kya|hai|hain|kaise|mein|batao|bataiye|dikhao|dikhaiye|chahiye|kaun|kab|kahan)\b/], ['ne', /\b(kati|chha|cha|chhan|chan|kasari|kahile|hunchha|malai|dekhau\w*|bhannus|kaha)\b/]];
+const HINDI = /(?<=^| )(है|हैं|हूँ|हूं|था|क्या|कितन\p{M}*|कैसे|कब|की|का|में|से|कौन|कौन\p{M}+|बता\p{L}*\p{M}*|चाहिए|दिखा\p{L}*\p{M}*|मुझे|और|लिए|करें|करना|फीस|नतीजा|नौकरी|साल|दाखिला|महीने|ताज\p{M}*|आप|आपका)(?= |$)/gu;
+const NEPALI = /(?<=^| )(छ|छन्|छैन\p{M}*|कति|कसरी|कहिले|कुन|कती|कोटी|माकोटी|मकोटी|ओटा|वटा|अनि|छन|हो|हुन्|मलाई|देखाउ\p{L}*\p{M}*|देखाउनुहोस्|भन्नुहोस्|चाहिन्छ|सक्छु|गर्न|गर्ने|हुन्छ|सिट|सिटको|लागि|नतिजा|बिदा|भर्ना|फाराम|जागिर|ठेगाना|सम्पर्क|पछिल्ला|महिना)(?= |$)|(?<!डिप्लो)(?<=[\p{L}\p{M}])(मा|हरू|हरु|लाई)(?= |$)/gu;
+// English as a Hindi or Nepali listener spells it.
+const ENGLISH = /(?<=^| )(हाउ|मेनी|मैनी|मच|व्हाट|वॉट|वाट|इज|आर|देयर|फॉर|फोर|द|हू|व्हेन|वेन|व्हेयर|वेयर|डज|डू|यू|शो|टेल|प्लीज|हैव|ऑफ|कैन)(?= |$)/g;
+const ROMAN = [['hi', /\b(kitn[aei]y?|kidney(?= seats?)|kya|hai|hain|kaise|mein|batao|bataiye|dikhao|dikhaiye|chahiye|kaun|kab|kahan)\b/], ['ne', /\b(kati|koti|ma ?koti|chha|cha|chhan|chan|kasari|kahile|hunchha|malai|dekhau\w*|bhannus|kaha)\b/]];
 /** 'en', 'hi' or 'ne'. `hint` settles short questions that could be either Hindi or Nepali. */
 export function language(question, hint) {
   const q = plain(question);
   if (!/[\u0900-\u097f]/.test(q)) return ROMAN.find(([, r]) => r.test(q))?.[0] || 'en';
-  const hi = count(q, HINDI), ne = count(q, NEPALI) + count(q, /(?<=^| )को(?= |$)/g) / 2;
+  const hi = count(q, HINDI) + count(q, /सीट/g) / 2, ne = count(q, NEPALI) + count(q, /(?<=^| )को(?= |$)/g) / 2;
+  const en = count(q, ENGLISH);
+  if (en > hi && en > ne) return 'en';
   return hi > ne ? 'hi' : ne > hi ? 'ne' : hint || 'ne';
 }
 export const HELLO = {
@@ -68,9 +72,9 @@ const NAMES = {
 };
 
 /** Answers from `data` only. `seen` remembers the last program, so "and the fee?" works.
-    `spoken` is the language chosen for the microphone, when the question was spoken in Hindi or Nepali. */
+    `spoken` is the language chosen for the microphone: 'hi', 'ne', or 'any' to answer in the language heard. */
 export function reply(question, data, seen = {}, spoken) {
-  const q = clean(question), site = data.site, lang = spoken || language(question, seen.lang);
+  const q = clean(question), site = data.site, lang = spoken && spoken !== 'any' ? spoken : language(question, seen.lang || (spoken && 'hi'));
   if (lang !== 'en') seen.lang = lang;
   const L = (en, hi, ne) => lang === 'hi' ? hi : lang === 'ne' ? ne : en;
   const name = t => L(t, ...(NAMES[t] || [t, t])), examples = HELLO[lang].chips;
@@ -224,13 +228,14 @@ if (typeof document !== 'undefined') {
   const log = make('div', { id: 'chat-log', tabIndex: 0 }), input = make('input', { id: 'chat-q', maxLength: 200, autocomplete: 'off', placeholder: 'Type your question' });
   log.setAttribute('role', 'log'); log.setAttribute('aria-label', 'Conversation');
   const close = make('button', { type: 'button', textContent: 'Close' });
-  // One button for each language: the browser can only listen for one at a time.
-  const mics = [['en', 'English', 'Speak in English'], ['ne', 'नेपाली', 'नेपालीमा बोल्नुहोस्'], ['hi', 'हिन्दी', 'हिन्दी में बोलिए']].map(([l, textContent, name]) => {
-    const b = make('button', { type: 'button', textContent, lang: l, title: 'Ask by voice. Your browser turns speech into text and may send the sound to its maker.' });
+  // The browser listens for one language at a time. Its Hindi listener also takes English and much Nepali, so "any" uses that.
+  const mics = [['any', 'Speak', 'Speak in English, Nepali or Hindi'], ['en', 'English', 'Speak in English'], ['ne', 'नेपाली', 'नेपालीमा बोल्नुहोस्'], ['hi', 'हिन्दी', 'हिन्दी में बोलिए']].map(([l, textContent, name]) => {
+    const b = make('button', { type: 'button', textContent, lang: l === 'any' ? 'en' : l, title: 'Ask by voice. Your browser turns speech into text and may send the sound to its maker.' });
     b.setAttribute('aria-label', name); b.dataset.lang = l; return b;
   });
   const stop = make('button', { type: 'button', id: 'chat-stop', className: 'on', textContent: 'Stop', hidden: true });
-  const voice = make('div', { className: 'chat-voice' }, make('span', { textContent: 'Speak in' }), ...mics, stop), heard = make('span', { id: 'chat-heard' });
+  const only = make('span', { textContent: 'or only' });
+  const voice = make('div', { className: 'chat-voice' }, mics[0], only, ...mics.slice(1), stop), heard = make('span', { id: 'chat-heard' });
   heard.setAttribute('role', 'status'); voice.append(heard);
   const form = make('form', {}, make('label', { htmlFor: 'chat-q', className: 'sr', textContent: 'Your question' }), input, make('button', { textContent: 'Send' }));
   const box = make('section', { id: 'chat', hidden: true }, make('div', { className: 'chat-top' }, make('h2', { textContent: 'Ask PUSAT' }), close), log, form, voice,
@@ -282,7 +287,7 @@ if (typeof document !== 'undefined') {
   const Hear = window.SpeechRecognition || window.webkitSpeechRecognition, say = window.speechSynthesis;
   // Pressing a language starts a conversation: listen, answer aloud, listen again, until Stop or two silences.
   let ear, talk, quiet = 0, utterance;
-  const idle = () => { stop.hidden = !talk && !say?.speaking; mics.forEach(b => { b.hidden = !stop.hidden && b.dataset.lang !== talk?.lang; b.disabled = !stop.hidden; }); };
+  const idle = () => { stop.hidden = !talk && !say?.speaking; only.hidden = !stop.hidden; mics.forEach(b => { b.hidden = !stop.hidden && b.dataset.lang !== talk?.lang; b.disabled = !stop.hidden; }); };
   function hush() { talk = null; const e = ear; ear = null; e?.abort(); say?.cancel(); heard.textContent = ''; idle(); }
   function speak(a) {
     const turn = talk, next = () => { if (turn && talk === turn && !ear) listen(); };
@@ -298,14 +303,14 @@ if (typeof document !== 'undefined') {
     u.lang = v?.lang || 'en-US'; u.onend = u.onerror = () => { idle(); next(); };
     say.speak(u); idle();
   }
-  const LISTENING = { en: 'Listening. Ask your question.', ne: 'सुन्दै छु। प्रश्न सोध्नुहोस्।', hi: 'सुन रहा हूँ। सवाल पूछिए।' };
+  const LISTENING = { any: 'Listening. बोल्नुहोस्। बोलिए।', en: 'Listening. Ask your question.', ne: 'सुन्दै छु। प्रश्न सोध्नुहोस्।', hi: 'सुन रहा हूँ। सवाल पूछिए।' };
   const TROUBLE = { 'not-allowed': 'The microphone is blocked. Allow it from the icon beside the web address, then try again.', 'service-not-allowed': 'This browser does not allow voice here. Please type.', 'audio-capture': 'No microphone was found.', 'no-speech': 'I heard nothing, so I stopped listening. Press a language to talk again.', 'language-not-supported': 'This browser cannot hear that language. Choose another, or type.', network: 'The voice service could not be reached. Please type.' };
   if (!Hear) voice.hidden = true;
   function listen() {
     const turn = talk, e = ear = new Hear();
     let text = '', problem = '', others = [];
     const end = why => { const at = document.activeElement === stop; talk = null; idle(); heard.textContent = why; if (at) mics.find(b => b.dataset.lang === turn.lang).focus(); };
-    e.lang = { en: 'en-IN', ne: 'ne-NP', hi: 'hi-IN' }[turn.lang]; e.interimResults = true; e.maxAlternatives = 5;
+    e.lang = { any: 'hi-IN', en: 'en-IN', ne: 'ne-NP', hi: 'hi-IN' }[turn.lang]; e.interimResults = true; e.maxAlternatives = 5;
     e.onresult = v => { text = [...v.results].map(x => x[0].transcript).join(' '); others = v.results.length === 1 ? [...v.results[0]].slice(1).map(x => x.transcript) : []; heard.textContent = text; };
     e.onerror = v => { problem = v.error; };
     e.onend = () => {
@@ -318,7 +323,7 @@ if (typeof document !== 'undefined') {
     try { e.start(); heard.textContent = LISTENING[turn.lang]; idle(); }
     catch { ear = null; end('Voice did not work. Please type.'); }
   }
-  for (const b of mics) b.onclick = () => { hush(); quiet = 0; talk = { lang: b.dataset.lang }; seen.lang = talk.lang === 'en' ? undefined : talk.lang; remember(talk.lang); listen(); stop.focus(); };
+  for (const b of mics) b.onclick = () => { hush(); quiet = 0; talk = { lang: b.dataset.lang }; seen.lang = /hi|ne/.test(talk.lang) ? talk.lang : undefined; if (HELLO[talk.lang]) remember(talk.lang); listen(); stop.focus(); };
   stop.onclick = () => { const l = talk?.lang; hush(); heard.textContent = ''; (mics.find(b => b.dataset.lang === l) || mics[0]).focus(); };
   let tongue = 'en';
   const remember = l => { tongue = l; try { localStorage.setItem(KEY + '-lang', l); } catch {} };
