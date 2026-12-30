@@ -35,11 +35,11 @@ The "Ask PUSAT" button on every page (`static/chat.js`) answers from the site's 
 - Other answers, such as scholarships and documents, are in `content/chat.json`. Update them when the matching page text in `build.mjs` changes. The entrance form fee is `formFee` in `build.mjs`.
 - If nothing matches, it gives the office's phone number.
 - It draws bar charts of seats (by program or level) and notices (by month, year or type), counted from the same data.
-- **Speak**: press once and keep talking in English, Nepali or Hindi, even mixed. **Or only** English, नेपाली or हिन्दी listens for that language alone, which is more exact. The site listens, answers aloud, then listens again until **Stop** or two silences. It uses the browser's free speech service, which may send the sound to the browser's maker. It works in Chrome, Edge and Safari, and is hidden in browsers without it, such as Firefox. The answer is in the language of the question; eligibility rules, course names and notice titles stay in English.
+- **Speak**: press once and keep talking in English, Nepali or Hindi, even mixed. **Or only** English, नेपाली or हिन्दी listens for that language alone, which is more exact. The site listens, answers aloud, then listens again until **End voice**, or about three minutes in which nobody speaks. It uses the browser's free speech service, which may send the sound to the browser's maker. It works in Chrome, Edge and Safari, and is hidden in browsers without it, such as Firefox. The answer is in the language of the question; eligibility rules, course names and notice titles stay in English.
 
 ## Insights and the AI assistant
 
-The Insights page charts seats and notices from `content/*.json`. Its question box uses Claude (`ask.mjs`).
+The Insights page helps a visitor choose a program: what they can apply for, two programs side by side, and the months when entrance notices and results came out. All of it is worked out from `content/*.json`, so a new notice updates the calendar by itself if its title names a program, such as "MCA Entrance Result". Seat and notice charts follow. Its question box uses Claude (`ask.mjs`).
 
 - Claude writes the sentence and picks a chart. The page draws the chart from the data, so chart numbers never come from the model.
 - To connect it, copy `.env.example` to `.env`, add an API key from https://platform.claude.com, and restart `node serve.mjs`. For local work, `ant auth login` also works, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart

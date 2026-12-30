@@ -39,6 +39,19 @@ show($('c-level'), 'seats_by_level');
 const year = $('year'), redraw = () => { show($('c-month'), 'notices_by_month', year.value); show($('c-type'), 'notices_by_type', year.value); $('n-count').textContent = `${pick(year.value, 'all').length} notices`; };
 year.onchange = redraw; redraw();
 
+// Two programs side by side.
+const list = a => { const u = el('ul'); u.append(...a.map(t => el('li', '', t))); return u; };
+const link = p => { const a = el('a', '', p.code); a.href = new URL(`programs/${p.slug}/index.html`, import.meta.url).href; return a; };
+const ROWS = [['Full name', p => p.name], ['Level', p => p.level], ['Length', p => p.length], ['Seats a year', p => p.seats], ['Credits', p => p.credits], ['First-semester fee', p => p.fee ? `${p.fee} (2081/082)` : 'Ask the office'], ['Who can apply', p => list(p.eligibility)], ['Jobs it can lead to', p => p.careers ? list(p.careers) : 'Not listed']];
+function compare() {
+  const two = ['cmp-a', 'cmp-b'].map(id => D.programs.find(p => p.code === $(id).value)), t = el('table', 'cmp'), head = el('tr');
+  t.append(el('caption', 'sr', `${two[0].code} and ${two[1].code} compared`));
+  head.append(el('td'), ...two.map(p => { const h = el('th'); h.scope = 'col'; h.append(link(p)); return h; })); t.append(head);
+  for (const [name, get] of ROWS) { const tr = el('tr'), h = el('th', '', name); h.scope = 'row'; tr.append(h, ...two.map(p => { const d = el('td'); d.append(get(p)); return d; })); t.append(tr); }
+  $('cmp').replaceChildren(t);
+}
+$('cmp-a').onchange = $('cmp-b').onchange = compare; compare();
+
 const form = $('ask'), q = $('question'), btn = $('send'), out = $('reply'), status = $('ask-status');
 async function ask() {
   const question = q.value.trim();
@@ -65,6 +78,6 @@ form.onsubmit = e => { e.preventDefault(); ask(); };
 for (const b of document.querySelectorAll('#examples button')) b.onclick = () => { q.value = b.textContent; ask(); };
 fetch('/api/ask').then(r => r.json()).then(s => s.ready).catch(() => false).then(ready => {
   if (ready) return;
-  status.textContent = 'The assistant is not connected yet. The charts below still work.';
+  status.textContent = 'The assistant is not connected yet. The rest of this page works without it.';
   for (const c of form.querySelectorAll('input,button')) c.disabled = true;
 });

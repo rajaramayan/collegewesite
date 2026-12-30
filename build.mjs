@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync as write, mkdirSync, rmSync, cpSync, readdi
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { analyse } from './analytics.mjs';
+import { analyse, calendar, MONTHS } from './analytics.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const json = f => JSON.parse(readFileSync(join(root, 'content', f), 'utf8'));
@@ -60,6 +60,7 @@ const chatData = `export default ${JSON.stringify({
   faq: json('chat.json'), notices,
   programs: programs.map(({ slug, code, name, level, length, terms, seats, fee, about, careers, eligibility }) => ({ slug, code, name, level, length, terms, seats, fee, about, careers, eligibility, semesters: syllabus[slug].semesters.map(m => ({ n: m.n, courses: [...m.courses] })) })),
 })};\n`;
+const version = f => createHash('sha256').update(readFileSync(join(root, 'static', f))).digest('hex').slice(0, 10); // new address when the file changes
 const chatVersion = createHash('sha256').update(chatData).update(readFileSync(join(root, 'static', 'chat.js'))).digest('hex').slice(0, 10);
 
 const PHOTOS = [
@@ -104,7 +105,7 @@ ${site.preview || path === '/404.html' ? '<meta name="robots" content="noindex">
 <link rel="icon" href="/img/seal.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=${version('style.css')}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -131,11 +132,11 @@ ${script}
 const director = `<section class="band navy" id="director"><div class="wrap person"><img src="/img/director.webp" width="260" height="334" loading="lazy" alt="Portrait of ${esc(site.director)}"><div><h2>${esc(site.director)}</h2><p>Director</p><p>To reach the Director's office, call <a href="${tel(site.phones[0])}">${site.phones[0]}</a> or write to <a href="mailto:${site.email}">${site.email}</a>.</p></div></div></section>`;
 
 const finderScript = `<script>{
-const P=${JSON.stringify(programs.map(p => ({ c: p.code, n: p.name, s: p.slug })))};
+const P=${JSON.stringify(programs.map(p => ({ c: p.code, n: p.name, s: p.slug, f: `${p.length}, ${p.seats} seats` })))};
 const M={any:['bca-it','bit'],sci:['bca-it','bit','btech-ai'],grad:['pgdca-it','pgd-ai','pgd-cs'],itgrad:['mca-it','mit','pgdca-it','pgd-ai','pgd-cs']};
 const N={any:'You also need GPA 2.0 or 45%. BIT asks for Mathematics or Computer Science at Intermediate level.',sci:'You also need GPA 2.0 or 45%. B.Tech in AI requires Biology, Mathematics or Computer Science too.',grad:'You also need 40% or GPA 2.0. If your degree had at least 40% computing subjects, look at the IT option.',itgrad:'The master\\u2019s degrees need 2.0 CGPA or 50%. The diplomas need 40% or GPA 2.0.'};
 const s=document.getElementById('have'),o=document.getElementById('found');
-const draw=()=>{o.innerHTML='<ul>'+M[s.value].map(k=>P.find(p=>p.s===k)).map(p=>'<li><a href="/programs/'+p.s+'/"><strong>'+p.c+'</strong> '+p.n+'</a></li>').join('')+'</ul><p>'+N[s.value]+'</p>'};
+const draw=()=>{o.innerHTML='<ul>'+M[s.value].map(k=>P.find(p=>p.s===k)).map(p=>'<li><a href="/programs/'+p.s+'/"><strong>'+p.c+'</strong> '+p.n+'</a><small>'+p.f+'</small></li>').join('')+'</ul><p>'+N[s.value]+'</p>'};
 s.onchange=draw;document.getElementById('finder').onsubmit=e=>e.preventDefault();draw()}</script>`;
 
 // Files are replaced in place, so the site stays up during a rebuild. Leftovers are cleared at the end.
@@ -229,23 +230,35 @@ const run=()=>{const w=q.value.toLowerCase().split(/\\s+/).filter(Boolean);let k
 });
 
 const stats = analyse(programs, notices);
+const cal = calendar(notices), calYears = [...new Set(Object.values(cal.levels).flatMap(Object.keys))].sort().reverse();
+const and = a => a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0];
+const usual = l => ['call', 'result'].map(k => [k, cal.repeats(l, k)]).filter(([, r]) => r.length).map(([k, r]) => `${k === 'call' ? 'Entrance and admission notices' : 'Entrance results'} have come out in ${and(r.map(([m, y]) => `${m} (${and(y)})`))}.`).join(' ') || 'No month has repeated from year to year yet.';
+const calTable = (l, title) => `<h3>${title}</h3><p>${usual(l)}</p><table class="cal"><caption class="sr">${title}: months with entrance notices and results, by year</caption><thead><tr><th scope="col"><span class="sr">Year</span></th>${MONTHS.map(m => `<th scope="col"><abbr title="${m}">${m.slice(0, 3)}</abbr></th>`).join('')}</tr></thead><tbody>${calYears.map(y => `<tr><th scope="row">${y}</th>${MONTHS.map((m, i) => {
+  const c = cal.levels[l][y]?.[i];
+  return `<td>${['call', 'result'].map(k => c?.[k].length ? `<i class="${k}" title="${esc(`${m} ${y}: ${c[k].map(n => n.title).join('; ')}`)}"></i><span class="sr">${k === 'call' ? 'notice' : 'result'} </span>` : '').join('')}</td>`;
+}).join('')}</tr>`).join('')}</tbody></table>`;
 const [topLevel, topLevelSeats] = stats.seats_by_level[0];
 const months = [...stats.notices_by_month].sort((a, b) => b[1] - a[1]);
 const noticeYears = stats.notices_by_year.map(y => y[0]).reverse();
 page('/insights/', {
-  title: 'Insights', desc: 'Seats by program, when PUSAT publishes notices, and an AI assistant that answers questions about the data.',
-  body: `<section class="band title"><div class="wrap"><h1>PUSAT in numbers</h1><p>Where the seats are and when notices come out, from the data published on this site.</p></div></section>
+  title: 'Insights', desc: 'What you can apply for at PUSAT, when entrance notices and results come out, and how the programs compare.',
+  body: `<section class="band title"><div class="wrap"><h1>Choose your program</h1><p>What you can apply for, when to watch for notices, and how the programs compare.</p></div></section>
+<section class="band"><div class="wrap split">${finder}<div><h2>Compare two programs</h2><div class="pair"><div><label for="cmp-a">First program</label><select id="cmp-a">${programs.map(p => `<option>${p.code}</option>`).join('')}</select></div><div><label for="cmp-b">Second program</label><select id="cmp-b">${programs.map((p, i) => `<option${i === 1 ? ' selected' : ''}>${p.code}</option>`).join('')}</select></div></div><div id="cmp" aria-live="polite"></div></div></div></section>
+<section class="band tint"><div class="wrap"><h2>When to watch for entrance notices</h2><p>${esc(site.intake.text)} These are the months of past notices, not promised dates.</p>
+<p class="key"><span><i class="call"></i> Entrance or admission notice</span><span><i class="result"></i> Entrance or scholarship result</span></p>
+<div class="split even">${`<div>${calTable('First', "Bachelor's degrees and postgraduate diplomas")}</div><div>${calTable('Master', "Master's degrees")}</div>`}</div>
+<p class="note">From notices on this site. ${cal.unnamed ? `${cal.unnamed} entrance or admission notice${cal.unnamed === 1 ? ' does' : 's do'} not name a program in the title, so ${cal.unnamed === 1 ? 'it is' : 'they are'} left out. ` : ''}Records for 2022 begin in September.</p></div></section>
+<section class="band"><div class="wrap"><h2>${Math.round(topLevelSeats / stats.totalSeats * 100)}% of the ${stats.totalSeats} seats are in ${levelTitle[topLevel].toLowerCase()}</h2><div class="split"><div><h3>Seats by program</h3><div id="c-program"></div></div><div><h3>Seats by level</h3><div id="c-level"></div><p class="note">Approved quotas listed by the Faculty of Science and Technology.</p></div></div></div></section>
 <section class="band navy"><div class="wrap"><form id="ask" class="ask"><h2>Ask about the data</h2>
 <label for="question">Your question, in English or Nepali</label><div class="row"><input id="question" maxlength="300" autocomplete="off" placeholder="Which program has the most seats?"><button id="send" class="btn">Ask</button></div>
 <div id="examples"><button type="button">Which master's program has more seats?</button><button type="button">When are entrance notices usually published?</button><button type="button">बिआईटीमा कति सिट छन्?</button></div>
 <p id="ask-status" role="status"></p>
 <div id="reply" hidden aria-live="polite"><p id="answer"></p><div id="reply-chart" class="panel"><h3 id="reply-title"></h3><div id="c-reply"></div></div></div>
 <p class="fine">Answers are written by Claude, an AI model, and can be wrong. Confirm dates and fees with the office. Your question is sent to Anthropic to be answered, so leave out personal details.</p></form></div></section>
-<section class="band"><div class="wrap"><h2>${Math.round(topLevelSeats / stats.totalSeats * 100)}% of the ${stats.totalSeats} seats are in ${levelTitle[topLevel].toLowerCase()}</h2><div class="split"><div><h3>Seats by program</h3><div id="c-program"></div></div><div><h3>Seats by level</h3><div id="c-level"></div><p class="note">Approved quotas listed by the Faculty of Science and Technology.</p></div></div></div></section>
 <section class="band rule"><div class="wrap"><h2>${months[0][0]} and ${months[1][0]} have had the most notices</h2><div class="filter one"><div><label for="year">Year</label><select id="year"><option value="all">All years</option>${noticeYears.map(y => `<option>${y}</option>`).join('')}</select></div><p id="n-count" aria-live="polite"></p></div>
 <div class="split"><div><h3>Notices by month</h3><div id="c-month"></div></div><div><h3>Notices by type</h3><div id="c-type"></div><p class="note">Counts show when notices were posted on the website, not how many students applied or passed. Several were posted together on one day. 2022 and 2026 are part-years.</p></div></div></div></section>
-<script type="application/json" id="data">${JSON.stringify({ programs: programs.map(p => ({ code: p.code, level: p.level, seats: p.seats })), notices: notices.map(n => ({ date: n.date, type: n.type })) }).replace(/</g, '\\u003c')}</script>`,
-  script: '<script type="module" src="/insights.js"></script>',
+<script type="application/json" id="data">${JSON.stringify({ programs: programs.map(p => ({ code: p.code, slug: p.slug, name: p.name, level: p.level, seats: p.seats, length: `${p.length}, ${p.terms}`, credits: syllabus[p.slug].semesters.flatMap(m => m.courses).reduce((n, c) => n + (+c.credits || 0), 0), fee: p.fee, eligibility: p.eligibility, careers: p.careers })), notices: notices.map(n => ({ date: n.date, type: n.type })) }).replace(/</g, '\\u003c')}</script>`,
+  script: finderScript + '<script type="module" src="/insights.js?v=' + version('insights.js') + '"></script>',
 });
 
 page('/about/', {

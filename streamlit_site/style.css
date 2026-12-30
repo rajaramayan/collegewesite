@@ -228,6 +228,27 @@ header nav a{padding:12px 0}
 .bars tr:hover .tip,.bars tr:focus .tip{display:block}
 .bars tr:hover i,.bars tr:focus i{background:#3a57a8}
 
+/* Insights */
+.finder li small{display:block;color:#ccd3e8;font-size:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.cmp{table-layout:fixed}
+.cmp th,.cmp td{padding:10px 12px 10px 0;overflow-wrap:break-word}
+.cmp tr>:first-child{width:25%}
+.cmp th[scope=row]{font-weight:600;color:var(--soft)}
+.cmp th[scope=col]{font-size:20px}
+.cmp ul{margin:0;padding-left:18px}
+.cmp li+li{margin-top:6px}
+.cal{table-layout:fixed;font-size:14px}
+.cal th,.cal td{padding:8px 0;text-align:center;font-weight:400}
+.cal tr>:first-child{width:44px;text-align:left}
+.cal td{line-height:1}
+.cal abbr{text-decoration:none}
+.cal i,.key i{display:inline-block;width:12px;height:12px;margin:0 1px;background:var(--navy);border-radius:50%}
+.cal i.result,.key i.result{background:var(--red);border-radius:2px}
+.key{display:flex;flex-wrap:wrap;gap:4px 28px}
+.key i{margin-right:8px}
+@media(max-width:760px){.cal abbr{font-size:11px}.cmp{font-size:15px}}
+
 /* Chat */
 #chat-open{position:fixed;right:20px;bottom:var(--chat-gap,20px);z-index:6;padding:12px 22px;border:2px solid #fff;border-radius:999px;background:var(--red);color:#fff;font:inherit;font-weight:600;box-shadow:0 6px 20px #0c1a4059;cursor:pointer}
 #chat-open:hover{background:#8d0c20}
@@ -257,6 +278,7 @@ header nav a{padding:12px 0}
 .chat-voice button{padding:8px 11px;border:1px solid var(--navy);border-radius:4px;background:#fff;color:var(--navy);font:inherit;font-weight:600;cursor:pointer}
 .chat-voice button.on{background:var(--red);border-color:var(--red);color:#fff}
 .chat-voice [hidden]{display:none}.chat-voice [data-lang=any]{background:var(--navy);color:#fff}.chat-voice button:disabled{opacity:.75;cursor:default}
+#chat-state{padding:8px 0;color:var(--navy)}#chat-state::before{content:'';display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:50%;background:#8b93aa}#chat-state.live::before{background:var(--red);animation:live 1.2s infinite alternate}@keyframes live{to{opacity:.3}}@media(prefers-reduced-motion:reduce){#chat-state.live::before{animation:none}}
 #chat-heard{flex:0 0 100%;line-height:1.3;color:var(--soft)}
 .chat-note{margin:0;padding:6px 12px 10px;font-size:13px;line-height:1.35;color:var(--soft)}
 @media(max-width:760px){#chat{inset:0;width:auto;height:100dvh;border:0;border-radius:0}}

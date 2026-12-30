@@ -13,7 +13,7 @@
 <link rel="icon" href="../img/seal.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=550293cfb6">
 <style>@media screen{:root{--chat-gap:64px}html{height:100%;overflow:hidden}body{height:100%;overflow:hidden auto;scroll-padding-top:80px}}</style>
 <script src="../streamlit.js"></script>
 </head>
@@ -38,13 +38,13 @@
 <div><h3>Students</h3><ul><li><a href="../syllabus/index.html">Syllabus</a></li><li><a href="../notices/index.html">Notices and results</a></li><li><a href="../admissions/index.html">Admissions</a></li><li><a href="../insights/index.html">Insights and AI assistant</a></li><li><a href="../about/index.html#gallery">Photos</a></li></ul></div>
 <div><h3>University</h3><ul><li><a href="https://pufost.edu.np" target="_blank" rel="noopener">Faculty of Science and Technology</a></li><li><a href="https://purbanchaluniversity.edu.np" target="_blank" rel="noopener">Purbanchal University</a></li><li><a href="https://entrance.pufost.edu.np" target="_blank" rel="noopener">Entrance application portal</a></li></ul></div></div></footer>
 <script>{const m=document.getElementById('menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))}</script>
-<script type="module" src="../chat.js?v=d96776b898"></script>
+<script type="module" src="../chat.js?v=edd0198a07"></script>
 <script>{
-const P=[{"c":"BCA-IT","n":"Bachelor of Computer Application and Information Technology","s":"bca-it"},{"c":"BIT","n":"Bachelor of Information Technology","s":"bit"},{"c":"B.Tech in AI","n":"Bachelor of Technology in Artificial Intelligence","s":"btech-ai"},{"c":"PGDCA-IT","n":"Post Graduate Diploma in Computer Application and Information Technology","s":"pgdca-it"},{"c":"PGD-AI","n":"Post Graduate Diploma in Artificial Intelligence","s":"pgd-ai"},{"c":"PGD-CS","n":"Post Graduate Diploma in Cyber Security","s":"pgd-cs"},{"c":"MCA-IT","n":"Master of Computer Application and Information Technology","s":"mca-it"},{"c":"MIT","n":"Master of Information Technology","s":"mit"}];
+const P=[{"c":"BCA-IT","n":"Bachelor of Computer Application and Information Technology","s":"bca-it","f":"4 years, 60 seats"},{"c":"BIT","n":"Bachelor of Information Technology","s":"bit","f":"4 years, 60 seats"},{"c":"B.Tech in AI","n":"Bachelor of Technology in Artificial Intelligence","s":"btech-ai","f":"4 years, 48 seats"},{"c":"PGDCA-IT","n":"Post Graduate Diploma in Computer Application and Information Technology","s":"pgdca-it","f":"1 year, 20 seats"},{"c":"PGD-AI","n":"Post Graduate Diploma in Artificial Intelligence","s":"pgd-ai","f":"1 year, 30 seats"},{"c":"PGD-CS","n":"Post Graduate Diploma in Cyber Security","s":"pgd-cs","f":"1 year, 30 seats"},{"c":"MCA-IT","n":"Master of Computer Application and Information Technology","s":"mca-it","f":"2 years, 33 seats"},{"c":"MIT","n":"Master of Information Technology","s":"mit","f":"2 years, 30 seats"}];
 const M={any:['bca-it','bit'],sci:['bca-it','bit','btech-ai'],grad:['pgdca-it','pgd-ai','pgd-cs'],itgrad:['mca-it','mit','pgdca-it','pgd-ai','pgd-cs']};
 const N={any:'You also need GPA 2.0 or 45%. BIT asks for Mathematics or Computer Science at Intermediate level.',sci:'You also need GPA 2.0 or 45%. B.Tech in AI requires Biology, Mathematics or Computer Science too.',grad:'You also need 40% or GPA 2.0. If your degree had at least 40% computing subjects, look at the IT option.',itgrad:'The master\u2019s degrees need 2.0 CGPA or 50%. The diplomas need 40% or GPA 2.0.'};
 const s=document.getElementById('have'),o=document.getElementById('found');
-const draw=()=>{o.innerHTML='<ul>'+M[s.value].map(k=>P.find(p=>p.s===k)).map(p=>'<li><a href="../programs/'+p.s+'/index.html"><strong>'+p.c+'</strong> '+p.n+'</a></li>').join('')+'</ul><p>'+N[s.value]+'</p>'};
+const draw=()=>{o.innerHTML='<ul>'+M[s.value].map(k=>P.find(p=>p.s===k)).map(p=>'<li><a href="../programs/'+p.s+'/index.html"><strong>'+p.c+'</strong> '+p.n+'</a><small>'+p.f+'</small></li>').join('')+'</ul><p>'+N[s.value]+'</p>'};
 s.onchange=draw;document.getElementById('finder').onsubmit=e=>e.preventDefault();draw()}</script>
 </body>
 </html>
