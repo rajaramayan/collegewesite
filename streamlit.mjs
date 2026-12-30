@@ -14,7 +14,8 @@ cpSync(dist, out, { recursive: true, filter: f => !SKIP.includes(relative(dist, 
 writeFileSync(join(out, 'streamlit.js'), readFileSync(join(root, 'streamlit-bridge.js')));
 
 // Streamlit's frame has scrolling switched off, so the body scrolls instead and shows its own scroll bar.
-const SCROLL = '<style>@media screen{html{height:100%;overflow:hidden}body{height:100%;overflow:hidden auto;scroll-padding-top:80px}}</style>';
+// The chat button sits above Streamlit's own button in the same corner.
+const SCROLL = '<style>@media screen{:root{--chat-gap:64px}html{height:100%;overflow:hidden}body{height:100%;overflow:hidden auto;scroll-padding-top:80px}}</style>';
 
 let pages = 0;
 (function walk(dir) {

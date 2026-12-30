@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync as write, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { analyse } from './analytics.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -42,6 +43,16 @@ const SEM = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Sevent
 const course = c => `<li>${c.file ? `<a href="${c.file}">${esc(c.title)}</a>` : `<span>${esc(c.title)}</span>`}${c.credits ? `<small>${c.code ? esc(c.code) + ', ' : ''}${c.credits} credits</small>` : ''}</li>`;
 const outline = p => { const y = syllabus[p.slug]; return `${y.note ? `<p class="note">${esc(y.note)}</p>` : ''}<div class="terms">${y.semesters.map(m => `<section><h4>${SEM[m.n]} semester</h4><ul>${m.courses.map(course).join('')}</ul>${m.file ? `<p><a href="${m.file}">${p.level === 'Postgraduate diploma' ? 'Full syllabus' : 'Syllabus for this year'} (Word)<span class="sr">, ${p.code} ${SEM[m.n].toLowerCase()} semester</span></a></p>` : ''}</section>`).join('')}</div>${y.electives ? `<h4 class="tracks">Specialisations and electives</h4><div class="terms">${y.electives.map(e => `<section><h5>${esc(e.track)}</h5><ul>${e.courses.map(course).join('')}</ul></section>`).join('')}</div>` : ''}`; };
 const allCourses = Object.values(syllabus).flatMap(y => y.semesters.flatMap(m => m.courses)).filter(c => c.code).length;
+
+// What the chat button may answer from. The hash makes browsers fetch it again after a change.
+const chatData = `export default ${JSON.stringify({
+  site: { phones: site.phones, tel: tel(site.phones[0]), email: site.email, address: site.address, hours: site.hours, director: site.director, apply: site.apply, intake: { text: site.intake.text } },
+  formFee: "For the 2083 intake, the entrance form fee was Rs. 1,500, or Rs. 3,000 late, for bachelor's and diploma programs.",
+  examples: ['How many seats are in BIT?', 'Eligibility for BCA-IT', 'Latest notices', 'Phone number'],
+  faq: json('chat.json'), notices,
+  programs: programs.map(({ slug, code, name, level, length, terms, seats, fee, about, careers, eligibility }) => ({ slug, code, name, level, length, terms, seats, fee, about, careers, eligibility, semesters: syllabus[slug].semesters.map(m => ({ n: m.n, courses: [...m.courses] })) })),
+})};\n`;
+const chatVersion = createHash('sha256').update(chatData).update(readFileSync(join(root, 'static', 'chat.js'))).digest('hex').slice(0, 10);
 
 const PHOTOS = [
   ['electronics', 532, 292, 'Students testing a circuit in the electronics lab', 'Electronics lab'],
@@ -100,6 +111,7 @@ ${site.preview ? '<p class="preview">Preview of a proposed website. Not yet the 
 <div><h3>Students</h3><ul><li><a href="/syllabus/">Syllabus</a></li><li><a href="/notices/">Notices and results</a></li><li><a href="/admissions/">Admissions</a></li><li><a href="/insights/">Insights and AI assistant</a></li><li><a href="/about/#gallery">Photos</a></li></ul></div>
 <div><h3>University</h3><ul><li><a href="https://pufost.edu.np">Faculty of Science and Technology</a></li><li><a href="https://purbanchaluniversity.edu.np">Purbanchal University</a></li><li><a href="${site.apply}">Entrance application portal</a></li></ul></div></div></footer>
 <script>{const m=document.getElementById('menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))}</script>
+<script type="module" src="/chat.js?v=${chatVersion}"></script>
 ${script}
 </body>
 </html>`;
@@ -123,6 +135,7 @@ const walk = d => readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirec
 mkdirSync(dist, { recursive: true });
 const made = new Set(walk(join(root, 'static')).map(f => relative(join(root, 'static'), f)));
 cpSync(join(root, 'static'), dist, { recursive: true });
+writeFileSync(join(dist, 'chat-data.js'), chatData);
 
 page('/', {
   desc: 'PUSAT is the constituent school of science and technology of Purbanchal University in Biratnagar, Nepal, teaching BCA-IT, BIT, B.Tech in AI, postgraduate diplomas, MCA-IT and MIT.',

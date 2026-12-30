@@ -1,0 +1,9 @@
+[
+ {"words": "scholarship scholarships", "text": "10% of places carry scholarships: 5% on merit and 5% for reserved groups. Mark your reserved group on the entrance form and attach its supporting documents.", "ne": "१०% सिटमा छात्रवृत्ति छ: ५% योग्यताका आधारमा र ५% आरक्षित समूहका लागि।", "link": ["Admissions", "/admissions/"]},
+ {"words": "document documents certificate certificates photo", "text": "You need scanned originals of all academic certificates and a passport-size photo. Foreign qualifications also need an equivalence certificate.", "link": ["Admissions", "/admissions/"]},
+ {"words": "pay payment esewa khalti connectips", "text": "You pay the entrance form fee online. eSewa, Khalti and connectIPS are accepted.", "link": ["Admissions", "/admissions/"]},
+ {"words": "model practise practice sample", "text": "Model questions for the entrance exam are on this site.", "links": [["Mathematics", "/docs/model-questions-1.jpg"], ["Mathematics and computing", "/docs/model-questions-2.jpg"]]},
+ {"words": "lab labs laboratory library facility facilities internet campus", "text": "On campus there are computer labs with smart boards, electronics labs, a library, optical fibre internet and seminar rooms.", "link": ["About PUSAT", "/about/"]},
+ {"words": "history established founded since old", "text": "PUSAT was established in 2056 B.S. (1999 A.D.). It is a constituent school, run by Purbanchal University itself.", "link": ["About PUSAT", "/about/"]},
+ {"words": "robot robotics yantra project projects research", "text": "Every bachelor's program has project work in most semesters. PUSAT teams came first at the national robotics competition Yantra 3.0 in 2071 and second at Yantra 4.0 in 2072.", "link": ["Projects and research", "/about/"]}
+]
