@@ -6,12 +6,12 @@
 const PROGRAMS = [
   ['pgdca-it', /\bpgdca(it)?\b|पिजिडिसिए|पीजीडीसीए/], ['pgd-ai', /\bpgd ?ai\b|diploma.*(\bai\b|artificial)|(\bai\b|artificial).*diploma/], ['pgd-cs', /\bpgd ?cs\b|cyber/],
   ['btech-ai', /\bb ?tech\b|बिटेक|बीटेक|bachelor.*(\bai\b|artificial)|(\bai\b|artificial).*bachelor/],
-  ['bca-it', /\b(bca(it)?|bcit|bc)\b|बिसिए|बीसीए|बिसीए/], ['bit', /\bbit\b|\b(beat|bid|be it)(?= (ma|me|mein|main|may)\b)|\b(in|for) (beat|bid)\b|(^| )(बिट|बीट|बिटमा|बिटको)( |$)|बिआईटी|बीआईटी|बिआइटी/], ['mca-it', /\b(mca(it)?|mcit)\b|एमसिए|एमसीए/], ['mit', /\bmit\b|एमआईटी|एमआइटी/],
+  ['bca-it', /\b(bca(it)?|bcit|bc)(ma|ko)?\b|बिसिए|बीसीए|बिसीए/], ['bit', /\bbit(ma|ko)?\b|\b(beat|bid|be it)(?= (ma|makati|makoti|me|mein|main|may)\b)|\b(in|for) (beat|bid)\b|(^| )(बिट|बीट|बिटमा|बिटको)( |$)|बिआईटी|बीआईटी|बिआइटी/], ['mca-it', /\b(mca(it)?|mcit)(ma|ko)?\b|एमसिए|एमसीए/], ['mit', /\bmit(ma|ko)?\b|एमआईटी|एमआइटी/],
 ];
 const LEVELS = [['Postgraduate diploma', /\bpgd\b|post ?graduate|diplomas?\b|डिप्लोमा/], ['Bachelor', /\bbachelors?\b|बैचलर|ब्याचलर|\bundergraduate\b|स्नातक(?!ोत्तर)/], ['Master', /\bmasters?\b|स्नातकोत्तर|मास्टर/]];
 const ORDINALS = [/\b(1|1st|first|i|one)\b|पहिलो|पहला|पहले|प्रथम|फर्स्ट/, /\b(2|2nd|second|ii|two)\b|दोस्रो|दूसरा|दूसरे|द्वितीय|सेकंड/, /\b(3|3rd|third|iii|three)\b|तेस्रो|तीसरा|तीसरे|तृतीय|थर्ड/, /\b(4|4th|fourth|iv|four)\b|चौथो|चौथा|चौथे|चतुर्थ/, /\b(5|5th|fifth|v|five)\b|पाँचौ|पाँचवें|पांचवें|पांचवा|पञ्चम/, /\b(6|6th|sixth|vi|six)\b|छैटौ|छठौ|छठा|छठे/, /\b(7|7th|seventh|vii|seven)\b|सातौ|सातव/, /\b(8|8th|eighth|viii|eight)\b|आठौ|आठव/];
 const ASK = {
-  seats: /\b(seats?|quota|capacity|intake size|how many students)\b|सिट|सीट|(कितन\p{M}*|कति[\p{L}\p{M}]*|मेनी|मैनी) (?:जना |वटा )?(छात्र|स्टूडेंट|विद्यार्थी)/u,
+  seats: /\b(seats?|quota|capacity|intake size|how many students)\b|सिट|सीट|शीट|शिट|(कितन\p{M}*|कति[\p{L}\p{M}]*|मेनी|मैनी) (?:जना |वटा )?(छात्र|स्टूडेंट|विद्यार्थी)/u,
   eligibility: /\b(eligib\w*|qualif\w*|require\w*|criteria|minimum|gpa|cgpa|percent\w*|who can|can i (apply|join|study)|yogyata)\b|योग्यता|एलिजिबिलिटी|कौन .*सकत/,
   length: /\b(how long|duration|length|how many (years|semesters)|barsa)\b|अवधि|हाउ लॉन्ग|हाउ लांग|ड्यूरेशन|(मेनी|मैनी) (ईयर|इयर|यर्स)|कति वर्ष|कितने (साल|वर्ष)/,
   careers: /\b(careers?|jobs?|scope|future|salary)\b|रोजगार|जॉब|जागिर|नौकरी|करियर/,
@@ -34,9 +34,9 @@ const STOP = new Set('a an the of in on for to is are was do does did i my me we
 // Spelled-out program names, with the endings Nepali adds ("बीसीएमा") and the short or long vowels a listener may choose.
 const START = '(?<![\\p{L}\\p{M}])', IT = '( ?(आ[ईइ]|ऐ) ?[टत][िी])';
 const LETTERS = [
-  [START + '[पब][िी] ?ज[िी] ?[डद][िी] ?[सश][िी] ?[एऐ]' + IT + '?', 'pgdca'], [START + '[पब][िी] ?ज[िी] ?[डद][िी]', 'pgd'],
-  [START + '[बव][िी] ?[सश][िी] ?[एऐ](?!क)' + IT + '?|' + START + '[बव][िी] ?[सश][िी]' + IT, 'bca'], [START + '[बव][िी]' + IT, 'bit'],
-  [START + '(एम|यम) ?[सश][िी] ?[एऐ](?!क)' + IT + '?|' + START + '(एम|यम) ?[सश][िी]' + IT, 'mca'], [START + '(एम|यम)' + IT, 'mit'],
+  [START + '[पब][िी] ?ज[िी] ?[डद][िी] ?[सश][िी] ?[एऐ]स', 'pgd cs'], [START + '[पब][िी] ?ज[िी] ?[डद][िी] ?[सश][िी] ?[एऐ]' + IT + '?', 'pgdca'], [START + '[पब][िी] ?ज[िी] ?[डद][िी]', 'pgd'],
+  [START + '[बव][िी] ?[सश][िी] ?[एऐ](?![कस])' + IT + '?|' + START + '[बव][िी] ?[सश][िी]' + IT, 'bca'], [START + '[बव][िी]' + IT, 'bit'],
+  [START + '(एम|यम) ?[सश][िी] ?[एऐ](?![कस])' + IT + '?|' + START + '(एम|यम) ?[सश][िी]' + IT, 'mca'], [START + '(एम|यम)' + IT, 'mit'],
   [START + '[बव][िी] ?टेक', 'btech'], [START + '(साइबर|साईबर)', 'cyber'], [START + '(आर्टिफिशियल|आर्टिफिसियल|एआ[ईइ]|ए आ[ईइ])', 'ai'],
   ['\\bp ?g ?d ?c ?a\\b', 'pgdca'], ['\\bb c a\\b', 'bca'], ['\\bb i ?t\\b', 'bit'], ['\\bm c a\\b', 'mca'], ['\\bm i ?t\\b', 'mit'], ['\\bb tech\\b', 'btech'],
 ].map(([p, to]) => [new RegExp(p, 'gu'), ` ${to} `]);
@@ -52,10 +52,10 @@ const SEM = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'sevent
 /* The language of the answer. Hindi and Nepali share an alphabet, so count the words only one of them uses. */
 const count = (s, r) => (s.match(r) || []).length;
 const HINDI = /(?<=^| )(है|हैं|हूँ|हूं|था|क्या|कितन\p{M}*|कैसे|कब|की|का|में|से|कौन|कौन\p{M}+|बता\p{L}*\p{M}*|चाहिए|दिखा\p{L}*\p{M}*|मुझे|और|लिए|करें|करना|फीस|नतीजा|नौकरी|साल|दाखिला|महीने|ताज\p{M}*|आप|आपका)(?= |$)/gu;
-const NEPALI = /(?<=^| )(छ|छन्|छैन\p{M}*|कति[\p{L}\p{M}]*|कसरी|कहिले|कुन|कती|कोटी|माकोटी|मकोटी|ओटा|वटा|अनि|छन|हो|हुन्|मलाई|देखाउ\p{L}*\p{M}*|देखाउनुहोस्|भन्नुहोस्|चाहिन्छ|सक्छु|गर्न|गर्ने|हुन्छ|सिट|सिटको|लागि|नतिजा|बिदा|भर्ना|फाराम|जागिर|ठेगाना|सम्पर्क|पछिल्ला|महिना)(?= |$)|(?<!डिप्लो)(?<=[\p{L}\p{M}])(मा|हरू|हरु|लाई|्छ|(?<!उस|इस|किस|जिस|आप|मुझ|तुम|हम|सब|उन|इन)को)(?= |$)/gu;
+const NEPALI = /(?<=^| )(छ|छन्|छैन\p{M}*|कति[\p{L}\p{M}]*|कसरी|कहिले|कुन|कती|कटी|कटि|काटी|कत्ति|मां|माँ|छह|छः|चन|छान|छां|वाटा|बटा|हरु|हरू|कोटी|माकोटी|मकोटी|ओटा|वटा|अनि|छन|हो|हुन्|मलाई|देखाउ\p{L}*\p{M}*|देखाउनुहोस्|भन्नुहोस्|चाहिन्छ|सक्छु|गर्न|गर्ने|हुन्छ|सिट|सिटको|लागि|नतिजा|बिदा|भर्ना|फाराम|जागिर|ठेगाना|सम्पर्क|पछिल्ला|महिना)(?= |$)|(?<!डिप्लो)(?<=[\p{L}\p{M}])(मा|हरू|हरु|लाई|्छ|(?<!उस|इस|किस|जिस|आप|मुझ|तुम|हम|सब|उन|इन)को)(?= |$)/gu;
 // English as a Hindi or Nepali listener spells it.
 const ENGLISH = /(?<=^| )(हाउ|मेनी|मैनी|मच|व्हाट|वॉट|वाट|इज|आर|देयर|फॉर|फोर|द|हू|व्हेन|वेन|व्हेयर|वेयर|डज|डू|यू|शो|टेल|प्लीज|हैव|ऑफ|कैन)(?= |$)/g;
-const ROMAN = [['hi', /\b(kitn[aei]y?|kidney(?= seats?)|kya|hai|hain|kaise|mein|batao|bataiye|dikhao|dikhaiye|chahiye|kaun|kab|kahan)\b/], ['ne', /\b(kati|koti|ma ?koti|chha|cha|chhan|chan|kasari|kahile|hunchha|malai|dekhau\w*|bhannus|kaha)\b/]];
+const ROMAN = [['hi', /\b(kitn[aei]y?|kidney(?= seats?)|kya|hai|hain|kaise|mein|batao|bataiye|dikhao|dikhaiye|chahiye|kaun|kab|kahan)\b/], ['ne', /\b(kati|koti|ma ?koti|ma ?kati|haru|ma kathy|ma katy|ma cutty|chha|cha|chhan|chan|kasari|kahile|hunchha|malai|dekhau\w*|bhannus|kaha)\b/]];
 /** 'en', 'hi' or 'ne'. `hint` settles short questions that could be either Hindi or Nepali. */
 export function language(question, hint) {
   const q = plain(question);
@@ -65,6 +65,10 @@ export function language(question, hint) {
   if (en > hi && en > ne) return 'en';
   return hi > ne ? 'hi' : ne > hi ? 'ne' : hint || 'ne';
 }
+// Nepali numbers in words, because a Hindi voice would read the digits in Hindi.
+const NUMBERS = 'शून्य एक दुई तीन चार पाँच छ सात आठ नौ दस एघार बाह्र तेह्र चौध पन्ध्र सोह्र सत्र अठार उन्नाइस बीस एक्काइस बाइस तेइस चौबीस पच्चीस छब्बीस सत्ताइस अट्ठाइस उनन्तीस तीस एकतीस बत्तीस तेत्तीस चौँतीस पैँतीस छत्तीस सैँतीस अठतीस उनन्चालीस चालीस एकचालीस बयालीस त्रिचालीस चवालीस पैँतालीस छयालीस सतचालीस अठचालीस उनन्चास पचास एकाउन्न बाउन्न त्रिपन्न चउन्न पचपन्न छपन्न सन्ताउन्न अन्ठाउन्न उनन्साठी साठी एकसट्ठी बयसट्ठी त्रिसट्ठी चौसट्ठी पैँसट्ठी छयसट्ठी सतसट्ठी अठसट्ठी उनन्सत्तरी सत्तरी एकहत्तर बहत्तर त्रिहत्तर चौहत्तर पचहत्तर छयहत्तर सतहत्तर अठहत्तर उनासी असी एकासी बयासी त्रियासी चौरासी पचासी छयासी सतासी अठासी उनान्नब्बे नब्बे एकानब्बे बयानब्बे त्रियानब्बे चौरानब्बे पन्चानब्बे छयानब्बे सन्तानब्बे अन्ठानब्बे उनान्सय'.split(' ');
+const inNepali = n => n < 100 ? NUMBERS[n] : n < 1000 ? `${NUMBERS[Math.floor(n / 100)]} सय${n % 100 ? ' ' + NUMBERS[n % 100] : ''}` : n < 100000 ? `${NUMBERS[Math.floor(n / 1000)]} हजार${n % 1000 ? ' ' + inNepali(n % 1000) : ''}` : String(n);
+export const nepaliNumbers = s => s.replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d)).replace(/\d+(,\d+)*/g, n => inNepali(Number(n.replace(/,/g, ''))));
 export const HELLO = {
   en: { text: 'Hello! Ask me about programs, seats, syllabus, admissions or notices.', chips: ['How many seats are in BIT?', 'Eligibility for BCA-IT', 'Latest notices', 'Show a chart of programs'] },
   hi: { text: 'नमस्ते! कार्यक्रम, सीट, सिलेबस, दाखिले या नोटिस के बारे में पूछिए।', chips: ['BIT में कितनी सीटें हैं?', 'BCA-IT के लिए योग्यता', 'ताज़ा नोटिस', 'सीटों का चार्ट दिखाइए'] },
@@ -169,7 +173,7 @@ export function reply(question, data, seen = {}, spoken) {
   const lines = f => ({ items: list.map(p => ({ t: `${p.code}: ${f(p)}`, h: `/programs/${p.slug}/` })) });
   if (is.seats) {
     const sum = list.reduce((n, p) => n + p.seats, 0);
-    const about = !named && q.match(/^(.+?) ?(?:में|मा)(?= |$)/u)?.[1] || !named && q.match(/\b(?:in|for|of) (?!all\b|total|pusat|the\b|each|every|programs?\b|a year|this|your|there)(\w+)/)?.[1];
+    const about = !named && q.match(/^(.+?) ?(?:में|मा|मां|माँ)(?= |$)/u)?.[1] || !named && q.match(/\b(?:in|for|of) (?!all\b|total|pusat|the\b|each|every|programs?\b|a year|this|your|there)(\w+)/)?.[1];
     if (about && !/^(अनि |और |र )*(कुल|जम्|जम्मा|सभी|सबै|सब|यहाँ|यहां|कॉलेज|कलेज|क्याम्पस|पु[\p{L}\p{M}]*|pusat|college|कार्यक्रम|प्रोग्राम|हर [\p{L}\p{M}]+|साल|वर्ष)$/u.test(about)) return say(L(`I did not catch the program name. All ${list.length} programs together have ${sum} seats a year:`, `कार्यक्रम का नाम समझ नहीं आया। सभी ${list.length} कार्यक्रमों में कुल ${sum} सीटें हैं:`, `कार्यक्रमको नाम बुझिएन। सबै ${list.length} कार्यक्रममा जम्मा ${sum} सिट छन्:`), { chart: seatChart(list), none: true });
     if (one) return say(L(`${one.code} has ${one.seats} seats a year. Confirm with the office before applying.`, `${one.code} में हर साल ${one.seats} सीटें हैं। आवेदन से पहले कार्यालय से पक्का कर लें।`, `${one.code} मा वार्षिक ${one.seats} सिट छन्। भर्ना अघि कार्यालयमा पक्का गर्नुहोस्।`), { links: pages(list) });
     return say(L(`There are ${sum} seats a year${level ? ` at ${level.toLowerCase()} level` : found.length ? ' in these programs' : ' in all'}:`, `${level ? name(level) + ' स्तर पर ' : found.length ? 'इन कार्यक्रमों में ' : ''}हर साल कुल ${sum} सीटें हैं:`, `${level ? name(level) + ' तहमा ' : found.length ? 'यी कार्यक्रममा ' : ''}वार्षिक जम्मा ${sum} सिट छन्:`), { chart: seatChart(list), links: [{ t: 'Programs', h: '/programs/' }] });
@@ -309,7 +313,7 @@ if (typeof document !== 'undefined') {
     const v = want.map(l => all.find(x => x.lang.toLowerCase().startsWith(l))).find(Boolean);
     heard.textContent = '';
     if (!say || (!v && want[0] !== 'en')) return void setTimeout(next, 2500); // no voice for this language: leave time to read
-    const u = utterance = new SpeechSynthesisUtterance(text);
+    const u = utterance = new SpeechSynthesisUtterance(a.lang === 'ne' ? nepaliNumbers(text) : text);
     if (v) u.voice = v;
     u.lang = v?.lang || 'en-US'; u.onend = u.onerror = () => { idle(); next(); };
     say.speak(u); idle();
