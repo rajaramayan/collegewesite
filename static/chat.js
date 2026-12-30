@@ -27,6 +27,7 @@ const ASK = {
   address: /\b(address|where|location|located|map|kaha|directions?)\b|ठेगाना|कहाँ|कहां|(^| )पता( |$)/,
   hours: /\b(hours|timing|open(ing)?|close[sd]?|office time)\b|समय/,
   director: /\b(director|principal|head of|campus chief)\b|निर्देशक|निदेशक|डायरेक्टर|प्रमुख/,
+  chart: /\b(charts?|graphs?(?! theory)|plot|diagram|visually|visual|visuali[sz]e|(?<!data )analytics|compare|comparison)\b|चार्ट|ग्राफ/,
   programs: /\b(programs?|programmes?|degrees?|faculties|what can i study|courses? (do you )?offer\w*|offer\w*)\b|कार्यक्रम|प्रोग्राम|कोर्स/,
 };
 const STOP = new Set('a an the of in on for to is are was do does did i my me we you your it its this that and or at from with by about please tell show give list what which who when where how many much can could have has there any all pusat college school want know need find get see be will if not no yes ma ko ka ki cha chha kati'.split(' '));
@@ -37,6 +38,7 @@ const words = s => clean(s).split(' ').filter(w => (w.length > 1 || w === 'c') &
 const same = (a, b) => a === b || (a.length > 3 && b.length > 3 && (a.startsWith(b) || b.startsWith(a)));
 
 const DAY = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const SEM = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
 
 // Hindi and Nepali share an alphabet. The short Nepali answers are only for questions that are not clearly Hindi.
@@ -66,6 +68,25 @@ export function reply(question, data, seen = {}) {
   if (/^(hi|hello|hey|namaste|namaskar|good (morning|afternoon|evening)|नमस्ते|नमस्कार)\b/.test(q) || /^(नमस्ते|नमस्कार)/.test(q)) if (w.length <= 3 && !about) return say(ne ? 'नमस्ते! PUSAT का कार्यक्रम, सिट, भर्ना वा सूचनाबारे सोध्नुहोस्।' : 'Hello! Ask me about programs, seats, syllabus, admissions or notices.', { chips: data.examples });
   if (/\b(thanks?|thank you|dhanyabad)\b|धन्यवाद/.test(q) && w.length <= 3) return say(ne ? 'स्वागत छ!' : 'You are welcome!');
   if (/\b(who|what) are you\b|\b(robot|chat ?bot|human)\b.*\byou\b|\bare you\b/.test(q)) return say('I am an automatic helper, not a person. I find answers in the information published on this website.', { chips: data.examples });
+
+  /* Charts. The numbers are counted here from the same data as the pages. */
+  const tally = f => [...data.notices.reduce((m, n) => m.set(f(n), (m.get(f(n)) || 0) + 1), new Map())];
+  const seatRows = ps => ps.map(p => [p.code, p.seats]).sort((a, b) => b[1] - a[1]);
+  const seatChart = ps => ({ title: 'Seats a year', label: 'Program', rows: seatRows(ps) });
+  const insights = { t: 'More charts', h: '/insights/' };
+  if (is.chart && !is.syllabus) {
+    if (is.notice || is.result) {
+      const [rows, by] = /\bmonth/.test(q) ? [MONTHS.map((m, i) => [m, data.notices.filter(n => +n.date.slice(5, 7) === i + 1).length]), 'month'] : /\byear/.test(q) ? [tally(n => n.date.slice(0, 4)).sort(), 'year'] : [tally(n => n.type).sort((a, b) => b[1] - a[1]), 'type'];
+      const top = [...rows].sort((a, b) => b[1] - a[1])[0];
+      return say(`${data.notices.length} notices by ${by}. The most, ${top[1]}, are ${by === 'month' ? 'in' : by === 'year' ? 'from' : 'of type'} ${top[0]}.`, { chart: { title: `Notices by ${by}`, label: by, rows }, links: [insights] });
+    }
+    if (/\blevels?\b/.test(q)) {
+      const rows = LEVELS.map(([l]) => [l, data.programs.filter(p => p.level === l).reduce((n, p) => n + p.seats, 0)]).sort((a, b) => b[1] - a[1]);
+      return say(`Of ${rows.reduce((n, r) => n + r[1], 0)} seats a year, ${rows[0][1]} are at ${rows[0][0].toLowerCase()} level.`, { chart: { title: 'Seats by level', label: 'Level', rows }, links: [insights] });
+    }
+    const rows = seatRows(list), most = rows.filter(r => r[1] === rows[0][1]).map(r => r[0]).join(' and ');
+    if (rows.length > 1) return say(`${named ? 'These' : 'PUSAT offers'} ${rows.length} programs${named ? ' have' : ', with'} ${rows.reduce((n, r) => n + r[1], 0)} seats a year. ${rows.every(r => r[1] === rows[0][1]) ? 'Each has the same number.' : `${most} ${most.includes(' and ') ? 'have' : 'has'} the most, ${rows[0][1]}${most.includes(' and ') ? ' each' : ''}.`}`, { chart: seatChart(list), links: [{ t: 'Programs', h: '/programs/' }, insights] });
+  }
 
   /* Notices. Results are only ever linked, never read out. */
   const noticeList = (type, extra = []) => {
@@ -99,7 +120,7 @@ export function reply(question, data, seen = {}) {
   if (is.seats) {
     const sum = list.reduce((n, p) => n + p.seats, 0);
     if (one) return say(ne ? `${one.code} मा ${one.seats} सिट छन्। भर्ना अघि कार्यालयमा पक्का गर्नुहोस्।` : `${one.code} has ${one.seats} seats a year. Confirm with the office before applying.`, { links: pages(list) });
-    return say(ne ? `जम्मा ${sum} सिट छन्:` : `There are ${sum} seats a year${level ? ` at ${level.toLowerCase()} level` : found.length ? ' in these programs' : ' in all'}:`, lines(p => `${p.seats} seats`));
+    return say(ne ? `जम्मा ${sum} सिट छन्:` : `There are ${sum} seats a year${level ? ` at ${level.toLowerCase()} level` : found.length ? ' in these programs' : ' in all'}:`, { chart: seatChart(list), links: [{ t: 'Programs', h: '/programs/' }] });
   }
   if (is.fee) {
     const paid = list.filter(p => p.fee), form = data.formFee;
@@ -142,7 +163,7 @@ export function reply(question, data, seen = {}) {
   if (is.address) return say(ne ? `ठेगाना: ${site.address}` : `PUSAT is at ${site.address}.`, { links: [{ t: 'Contact page', h: '/contact/' }] });
   if (is.phone) return say(ne ? `फोन: ${site.phones.join(', ')}` : `Phone: ${site.phones.join(', ')}. Email: ${site.email}.`, { links: [office, { t: 'Contact page', h: '/contact/' }] });
   if (one && w.length <= 4) return say(`${one.name} (${one.code}). ${one.about} It has ${one.seats} seats.`, { links: pages(list), chips: [`Eligibility for ${one.code}`, `${one.code} syllabus`] });
-  if (is.programs || named) return say(level ? `${level} programs at PUSAT:` : found.length ? 'These programs match:' : 'PUSAT teaches eight programs:', lines(p => p.name));
+  if (is.programs || named) return say(level ? `${level} programs at PUSAT:` : found.length ? 'These programs match:' : `PUSAT offers ${list.length} programs:`, { ...lines(p => p.name), chart: list.length > 1 ? seatChart(list) : undefined });
 
   /* Last try: words in notice titles */
   if (topic.length) {
@@ -180,9 +201,18 @@ if (typeof document !== 'undefined') {
   try { past = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch {}
   const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(past.slice(-12))); } catch {} };
   const mine = text => log.append(make('p', { className: 'chat-me', textContent: text }));
+  // A real table with a bar in each row, as on the Insights page.
+  function bars({ title, label, rows }) {
+    const most = Math.max(1, ...rows.map(r => r[1])), head = (t, scope) => { const h = make('th', { textContent: t }); h.scope = scope; return h; };
+    return make('table', { className: 'bars' }, make('caption', { textContent: title }), make('tr', { className: 'sr' }, head(label, 'col'), head('Number', 'col')), ...rows.map(([t, n]) => {
+      const bar = make('i'); bar.style.width = `${n / most * 100}%`;
+      return make('tr', {}, head(t, 'row'), make('td', {}, make('span', { className: 'track' }, bar), make('b', { textContent: n })));
+    }));
+  }
   function theirs(a) {
     const d = make('div', { className: 'chat-it' }, make('p', { textContent: a.text }));
     if (a.items?.length) d.append(make('ul', {}, ...a.items.map(i => make('li', {}, i.h ? anchor(i) : i.t, ...(i.note ? [make('small', { textContent: i.note })] : [])))));
+    if (a.chart) d.append(bars(a.chart));
     if (a.links?.length) d.append(make('p', { className: 'chat-links' }, ...a.links.map(anchor)));
     if (a.chips?.length) d.append(make('p', { className: 'chat-chips' }, ...a.chips.map(c => make('button', { type: 'button', textContent: c, onclick: () => ask(c) }))));
     log.append(d);
@@ -244,7 +274,7 @@ if (typeof document !== 'undefined') {
     try { sessionStorage.setItem(KEY + '-open', on ? 1 : ''); } catch {}
     if (!on) { hush(); heard.textContent = ''; return open.focus(); }
     if (!log.childElementCount) {
-      theirs({ text: 'Hello! Ask me about programs, seats, syllabus, admissions or notices. You can type, or press Speak to ask by voice.', chips: ['How many seats are in BIT?', 'Eligibility for BCA-IT', 'Latest notices', 'Phone number'] });
+      theirs({ text: 'Hello! Ask me about programs, seats, syllabus, admissions or notices. You can type, or press Speak to ask by voice.', chips: ['How many seats are in BIT?', 'Eligibility for BCA-IT', 'Latest notices', 'Show a chart of programs'] });
       for (const [q, a] of past) { mine(q); theirs(a); for (const [s, r] of PROGRAMS) if (r.test(clean(q))) seen.program = s; }
       log.scrollTop = log.scrollHeight;
     }

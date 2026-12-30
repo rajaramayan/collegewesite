@@ -39,6 +39,12 @@ const noticeRow = n => `<li data-type="${esc(n.type)}"><time datetime="${n.date}
 const programRow = p => `<li><a href="/programs/${p.slug}/"><strong>${p.code}</strong><span>${esc(p.name)}</span><em>${p.length ? p.length + ', ' : ''}${p.seats} seats</em></a></li>`;
 const programList = () => levels.map(l => `<section class="level"><h3>${levelTitle[l]}</h3><ul>${programs.filter(p => p.level === l).map(programRow).join('')}</ul></section>`).join('');
 
+// Programs grouped by level, on one scale, so bars can be compared across the three groups.
+const seatChart = () => {
+  const most = Math.max(...programs.map(p => p.seats)), sum = l => programs.filter(p => p.level === l).reduce((n, p) => n + p.seats, 0);
+  return `<div class="seats">${levels.map(l => `<section><h3>${levelTitle[l]}</h3><p>${sum(l)} seats</p><table class="bars"><caption class="sr">Seats a year, ${levelTitle[l]}</caption><tr class="sr"><th scope="col">Program</th><th scope="col">Seats</th></tr>${programs.filter(p => p.level === l).map(p => `<tr><th scope="row"><a href="/programs/${p.slug}/">${p.code}</a></th><td><span class="track"><i style="width:${p.seats / most * 100}%"></i></span><b>${p.seats}</b></td></tr>`).join('')}</table></section>`).join('')}</div>`;
+};
+
 const SEM = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth'];
 const course = c => `<li>${c.file ? `<a href="${c.file}">${esc(c.title)}</a>` : `<span>${esc(c.title)}</span>`}${c.credits ? `<small>${c.code ? esc(c.code) + ', ' : ''}${c.credits} credits</small>` : ''}</li>`;
 const outline = p => { const y = syllabus[p.slug]; return `${y.note ? `<p class="note">${esc(y.note)}</p>` : ''}<div class="terms">${y.semesters.map(m => `<section><h4>${SEM[m.n]} semester</h4><ul>${m.courses.map(course).join('')}</ul>${m.file ? `<p><a href="${m.file}">${p.level === 'Postgraduate diploma' ? 'Full syllabus' : 'Syllabus for this year'} (Word)<span class="sr">, ${p.code} ${SEM[m.n].toLowerCase()} semester</span></a></p>` : ''}</section>`).join('')}</div>${y.electives ? `<h4 class="tracks">Specialisations and electives</h4><div class="terms">${y.electives.map(e => `<section><h5>${esc(e.track)}</h5><ul>${e.courses.map(course).join('')}</ul></section>`).join('')}</div>` : ''}`; };
@@ -48,7 +54,7 @@ const allCourses = Object.values(syllabus).flatMap(y => y.semesters.flatMap(m =>
 const chatData = `export default ${JSON.stringify({
   site: { phones: site.phones, tel: tel(site.phones[0]), email: site.email, address: site.address, hours: site.hours, director: site.director, apply: site.apply, intake: { text: site.intake.text } },
   formFee: "For the 2083 intake, the entrance form fee was Rs. 1,500, or Rs. 3,000 late, for bachelor's and diploma programs.",
-  examples: ['How many seats are in BIT?', 'Eligibility for BCA-IT', 'Latest notices', 'Phone number'],
+  examples: ['How many seats are in BIT?', 'Eligibility for BCA-IT', 'Latest notices', 'Show a chart of programs'],
   faq: json('chat.json'), notices,
   programs: programs.map(({ slug, code, name, level, length, terms, seats, fee, about, careers, eligibility }) => ({ slug, code, name, level, length, terms, seats, fee, about, careers, eligibility, semesters: syllabus[slug].semesters.map(m => ({ n: m.n, courses: [...m.courses] })) })),
 })};\n`;
@@ -168,6 +174,7 @@ g('ctl').hidden=false;lab();setInterval(()=>{if(on&&!over&&!document.hidden)show
 page('/programs/', {
   title: 'Programs', desc: 'All eight PUSAT programs with length, seats and eligibility.',
   body: `<section class="band title"><div class="wrap"><h1>Programs</h1><p>Entry to every program is by the Purbanchal University entrance exam.</p></div></section>
+<section class="band tint"><div class="wrap"><h2>${programs.length} programs, ${programs.reduce((n, p) => n + p.seats, 0)} seats a year</h2>${seatChart()}</div></section>
 <section class="band"><div class="wrap split"><div>${programList()}<p class="note">Seat numbers are the approved quotas listed by the Faculty of Science and Technology. Confirm them with the office before applying.</p></div>${finder}</div></section>`,
   script: finderScript,
 });

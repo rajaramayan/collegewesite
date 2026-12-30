@@ -34,6 +34,7 @@ The "Ask PUSAT" button on every page (`static/chat.js`) answers from the site's 
 - Programs, courses, notices and contacts come from `content/*.json`, so answers follow the site when those change.
 - Other answers, such as scholarships and documents, are in `content/chat.json`. Update them when the matching page text in `build.mjs` changes. The entrance form fee is `formFee` in `build.mjs`.
 - If nothing matches, it gives the office's phone number.
+- It draws bar charts of seats (by program or level) and notices (by month, year or type), counted from the same data.
 - **Speak** takes a question by voice in English, Nepali or Hindi and reads the answer aloud. It uses the browser's free speech service, which may send the sound to the browser's maker. It works in Chrome, Edge and Safari, and is hidden in browsers without it, such as Firefox. Most answers are in English.
 
 ## Insights and the AI assistant

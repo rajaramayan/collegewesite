@@ -261,3 +261,18 @@ header nav a{padding:12px 0}
 .chat-note{margin:0;padding:6px 12px 10px;font-size:13px;line-height:1.35;color:var(--soft)}
 @media(max-width:760px){#chat{inset:0;width:auto;height:100dvh;border:0;border-radius:0}}
 @media print{#chat,#chat-open{display:none}}
+
+/* Seats chart on the Programs page, and charts in the chat */
+.seats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px}
+.seats h3{margin:0;color:var(--red)}
+.seats p{margin:0 0 8px;color:var(--soft)}
+.seats .bars{margin:0}
+.seats .bars tr{grid-template-columns:104px minmax(0,1fr)}
+.seats th a{color:var(--navy);font-weight:600}
+#chat .bars{margin-bottom:0}
+#chat .bars caption{text-align:left;font-weight:600;padding-bottom:4px}
+#chat .bars tr{grid-template-columns:96px minmax(0,1fr);min-height:28px}
+#chat .bars .track{padding:4px 0}
+#chat .bars i{height:14px}
+.chat-it:has(.bars){width:90%}
+@media(max-width:1000px){.seats{grid-template-columns:minmax(0,1fr)}}
