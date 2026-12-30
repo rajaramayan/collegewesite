@@ -1,5 +1,6 @@
 // The chat button on every page. It matches words against the site's own data (chat-data.js, written by
-// build.mjs) and shows what it finds. There is no AI, no key and nothing is sent anywhere.
+// build.mjs) and shows what it finds. There is no AI and no key, and typed questions are not sent anywhere.
+// Spoken questions use the browser's own speech service, which sends the sound to the browser's maker.
 
 /* Understanding the question */
 const PROGRAMS = [
@@ -8,37 +9,42 @@ const PROGRAMS = [
   ['bca-it', /\bbca\b|बिसिए|बीसीए|बिसीए/], ['bit', /\bbit\b|बिआईटी|बीआईटी|बिआइटी/], ['mca-it', /\bmca\b|एमसिए|एमसीए/], ['mit', /\bmit\b|एमआईटी|एमआइटी/],
 ];
 const LEVELS = [['Postgraduate diploma', /\bpgd\b|post ?graduate|diplomas?\b/], ['Bachelor', /\bbachelors?\b|\bundergraduate\b|स्नातक(?!ोत्तर)/], ['Master', /\bmasters?\b|स्नातकोत्तर/]];
-const ORDINALS = [/\b(1|1st|first|i|one)\b|पहिलो|प्रथम/, /\b(2|2nd|second|ii|two)\b|दोस्रो|द्वितीय/, /\b(3|3rd|third|iii|three)\b|तेस्रो|तृतीय/, /\b(4|4th|fourth|iv|four)\b|चौथो|चतुर्थ/, /\b(5|5th|fifth|v|five)\b|पाँचौ|पञ्चम/, /\b(6|6th|sixth|vi|six)\b|छैटौ|छठौ/, /\b(7|7th|seventh|vii|seven)\b|सातौ/, /\b(8|8th|eighth|viii|eight)\b|आठौ/];
+const ORDINALS = [/\b(1|1st|first|i|one)\b|पहिलो|पहला|पहले|प्रथम|फर्स्ट/, /\b(2|2nd|second|ii|two)\b|दोस्रो|दूसरा|दूसरे|द्वितीय|सेकंड/, /\b(3|3rd|third|iii|three)\b|तेस्रो|तीसरा|तीसरे|तृतीय|थर्ड/, /\b(4|4th|fourth|iv|four)\b|चौथो|चौथा|चौथे|चतुर्थ/, /\b(5|5th|fifth|v|five)\b|पाँचौ|पाँचवें|पांचवें|पांचवा|पञ्चम/, /\b(6|6th|sixth|vi|six)\b|छैटौ|छठौ|छठा|छठे/, /\b(7|7th|seventh|vii|seven)\b|सातौ|सातव/, /\b(8|8th|eighth|viii|eight)\b|आठौ|आठव/];
 const ASK = {
   seats: /\b(seats?|quota|capacity|intake size)\b|सिट|सीट/,
-  eligibility: /\b(eligib\w*|qualif\w*|require\w*|criteria|minimum|gpa|cgpa|percent\w*|who can|can i (apply|join|study)|yogyata)\b|योग्यता/,
-  length: /\b(how long|duration|length|how many (years|semesters)|barsa)\b|अवधि|कति वर्ष/,
-  careers: /\b(careers?|jobs?|scope|future|salary)\b|रोजगार|जागिर/,
-  fee: /\b(fees?|cost|price|tuition|shulka|sulka)\b|शुल्क|फि\b|फी\b/,
-  syllabus: /\b(syllabus|syllabi|courses?|subjects?|semesters?|sem|curriculum|credits?|pathyakram)\b|पाठ्यक्रम|विषय|सेमेस्टर/,
-  routine: /\b(routines?|exam (dates?|schedules?|timetable)|timetable)\b|रुटिन|तालिका/,
-  result: /\b(results?|merit list|natija)\b|नतिजा|रिजल्ट/,
-  notice: /\b(notices?|news|announcements?|holidays?|suchana|latest)\b|सूचना|बिदा/,
-  entrance: /\b(entrance|exam)\b|प्रवेश परीक्षा|परीक्षा/,
-  apply: /\b(apply|application|admissions?|enrol\w*|join|form|deadline|last date|bharna)\b|भर्ना|आवेदन|फारम|फाराम/,
-  phone: /\b(phones?|call|mobile|telephone|numbers?|contact)\b|फोन|सम्पर्क/,
-  email: /\b(e ?mail|mail)\b|इमेल|इमेल/,
-  address: /\b(address|where|location|located|map|kaha|directions?)\b|ठेगाना|कहाँ/,
+  eligibility: /\b(eligib\w*|qualif\w*|require\w*|criteria|minimum|gpa|cgpa|percent\w*|who can|can i (apply|join|study)|yogyata)\b|योग्यता|एलिजिबिलिटी|कौन .*सकत/,
+  length: /\b(how long|duration|length|how many (years|semesters)|barsa)\b|अवधि|कति वर्ष|कितने (साल|वर्ष)/,
+  careers: /\b(careers?|jobs?|scope|future|salary)\b|रोजगार|जागिर|नौकरी|करियर/,
+  fee: /\b(fees?|cost|price|tuition|shulka|sulka)\b|शुल्क|(^| )(फि|फी|फीस)( |$)/,
+  syllabus: /\b(syllabus|syllabi|courses?|subjects?|semesters?|sem|curriculum|credits?|pathyakram)\b|पाठ्यक्रम|विषय|सेमेस्टर|सिलेबस|सब्जेक्ट/,
+  routine: /\b(routines?|exam (dates?|schedules?|timetable)|timetable)\b|रुटिन|रूटीन|तालिका/,
+  result: /\b(results?|merit list|natija)\b|नतिजा|नतीजा|रिजल्ट|परिणाम/,
+  notice: /\b(notices?|news|announcements?|holidays?|suchana|latest)\b|सूचना|बिदा|छुट्टी|नोटिस/,
+  entrance: /\b(entrance|exam)\b|परीक्षा|एंट्रेंस|इन्ट्रान्स/,
+  apply: /\b(apply|application|admissions?|enrol\w*|join|form|deadline|last date|bharna)\b|भर्ना|आवेदन|फारम|फाराम|फॉर्म|एडमिशन|एड्मिसन|दाखिला|प्रवेश/,
+  phone: /\b(phones?|call|mobile|telephone|numbers?|contact)\b|फोन|सम्पर्क|संपर्क/,
+  email: /\b(e ?mail|mail)\b|इमेल|ईमेल/,
+  address: /\b(address|where|location|located|map|kaha|directions?)\b|ठेगाना|कहाँ|कहां|(^| )पता( |$)/,
   hours: /\b(hours|timing|open(ing)?|close[sd]?|office time)\b|समय/,
-  director: /\b(director|principal|head of|campus chief)\b|निर्देशक|प्रमुख/,
-  programs: /\b(programs?|programmes?|degrees?|faculties|what can i study|courses? (do you )?offer\w*|offer\w*)\b|कार्यक्रम/,
+  director: /\b(director|principal|head of|campus chief)\b|निर्देशक|निदेशक|डायरेक्टर|प्रमुख/,
+  programs: /\b(programs?|programmes?|degrees?|faculties|what can i study|courses? (do you )?offer\w*|offer\w*)\b|कार्यक्रम|प्रोग्राम|कोर्स/,
 };
 const STOP = new Set('a an the of in on for to is are was do does did i my me we you your it its this that and or at from with by about please tell show give list what which who when where how many much can could have has there any all pusat college school want know need find get see be will if not no yes ma ko ka ki cha chha kati'.split(' '));
-const clean = s => s.normalize('NFC').toLowerCase().replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d)).replace(/b\.\s?tech/g, 'btech').replace(/(?<=\b[a-z])\.(?=[a-z]\b)/g, '').replace(/[-–/]/g, ' ').replace(/[^\p{L}\p{M}\p{N}+ ]/gu, ' ').replace(/\s+/g, ' ').trim();
+const LETTERS = [[/\bb c a\b|बी ?सी ?ए(?!\p{L})|बि ?सि ?ए(?!\p{L})/gu, ' bca '], [/\bb i ?t\b|बी ?आ[ईइ] ?टी|बि ?आ[ईइ] ?टी/g, ' bit '], [/\bm c a\b|एम ?सी ?ए(?!\p{L})|एम ?सि ?ए(?!\p{L})/gu, ' mca '], [/\bm i ?t\b|एम ?आ[ईइ] ?टी/g, ' mit '], [/\bp ?g ?d ?c ?a\b|पी ?जी ?डी ?सी ?ए/g, ' pgdca '], [/\bb tech\b|बी ?टेक|बि ?टेक/g, ' btech '], [/साइबर/g, ' cyber '], [/आर्टिफिशियल|एआई/g, ' ai ']];
+const clean = s => LETTERS.reduce((t, [a, b]) => t.replace(a, b), plain(s)).replace(/\s+/g, ' ').trim();
+const plain = s => s.normalize('NFC').replace(/\u095e|\u092b\u093c/g, 'फ').toLowerCase().replace(/[०-९]/g, d => '०१२३४५६७८९'.indexOf(d)).replace(/b\.\s?tech/g, 'btech').replace(/(?<=\b[a-z])\.(?=[a-z]\b)/g, '').replace(/[-–/]/g, ' ').replace(/[^\p{L}\p{M}\p{N}+ ]/gu, ' ').replace(/\s+/g, ' ').trim();
 const words = s => clean(s).split(' ').filter(w => (w.length > 1 || w === 'c') && !STOP.has(w));
 const same = (a, b) => a === b || (a.length > 3 && b.length > 3 && (a.startsWith(b) || b.startsWith(a)));
 
 const DAY = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const SEM = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
 
+// Hindi and Nepali share an alphabet. The short Nepali answers are only for questions that are not clearly Hindi.
+const HINDI = /(^| )(है|हैं|क्या|कितन\p{M}*|कैसे|कब|की|के|में|कौन|बताइए|बताओ|चाहिए)( |$)/u;
+
 /** Answers from `data` only. `seen` remembers the last program, so "and the fee?" works. */
 export function reply(question, data, seen = {}) {
-  const q = clean(question), ne = /[\u0900-\u097f]/.test(question), site = data.site;
+  const q = clean(question), ne = /[\u0900-\u097f]/.test(question) && !HINDI.test(q), site = data.site;
   const is = Object.fromEntries(Object.entries(ASK).map(([k, r]) => [k, r.test(q)]));
   const w = words(question);
   const office = { t: `Call ${site.phones[0]}`, h: site.tel }, write = { t: site.email, h: 'mailto:' + site.email };
@@ -65,11 +71,11 @@ export function reply(question, data, seen = {}) {
   const noticeList = (type, extra = []) => {
     const skip = new Set(['result', 'results', 'routine', 'routines', 'notice', 'notices', 'news', 'latest', 'new', 'recent', 'last', 'today', 'exam', 'schedule', 'announcement', 'suchana', 'natija', 'date', 'dates', 'published', 'come', 'out', 'सूचना', 'नतिजा', ...extra]);
     let rows = data.notices.filter(n => !type || n.type === type || (type === 'Result' && /result/i.test(n.title)) || (type === 'Exam routine' && /routine|schedule/i.test(n.title)));
-    const want = w.filter(x => !skip.has(x) && !/^(semesters?|sem)$/.test(x));
+    const want = w.filter(x => !skip.has(x) && !/^(semesters?|sem)$/.test(x)).concat(/छुट्टी|बिदा/.test(q) ? 'holiday' : []);
     const hit = n => { const t = clean(n.title + ' ' + DAY(n.date)).split(' '); return want.filter(x => t.some(y => same(x, y))).length; };
     const best = Math.max(0, ...rows.map(hit));
     if (want.length && best) rows = rows.filter(n => hit(n) === best);
-    const missed = want.length > 0 && !best;
+    const missed = !best && want.some(x => /[a-z0-9]/.test(x)); // titles are in English, so Nepali and Hindi words rarely match
     return { missed, rows: rows.slice(0, 5).map(n => ({ t: `${DAY(n.date)}: ${n.title}`, h: n.files[0], note: n.files.length ? '' : 'No file attached. Ask the office.' })), total: rows.length };
   };
   const showNotices = (type, label) => {
@@ -84,8 +90,8 @@ export function reply(question, data, seen = {}) {
   /* Facts about the college */
   if (is.director) return say(`The Director is ${site.director}. To reach the office, call ${site.phones[0]}.`, { links: [office, write] });
   // Things people ask about that the site does not cover: "hostel facility" must not answer with the labs.
-  const absent = /\b(hostels?|bus|transport\w*|canteens?|food|sports?|parking|gym|loans?)\b|छात्रावास|होस्टल/.test(q);
-  const faq = !absent && data.faq.find(f => f.words.split(' ').some(k => w.includes(k)) || (/scholarship/.test(f.words) && /छात्रवृत्ति|chhatrabritti/.test(q)));
+  const absent = /\b(hostels?|bus|transport\w*|canteens?|food|sports?|parking|gym|loans?)\b|छात्रावास|होस्टल|हॉस्टल/.test(q);
+  const faq = !absent && data.faq.find(f => f.words.split(' ').some(k => w.includes(k)) || (/scholarship/.test(f.words) && /छात्रवृत्ति|स्कॉलरशिप|chhatrabritti/.test(q)));
   if (faq && !(named && about && !/scholarship/.test(faq.words))) return say(ne && faq.ne || faq.text, { links: (faq.links || [faq.link]).map(([t, h]) => ({ t, h })) });
 
   /* Facts about programs */
@@ -158,8 +164,12 @@ if (typeof document !== 'undefined') {
   const log = make('div', { id: 'chat-log', tabIndex: 0 }), input = make('input', { id: 'chat-q', maxLength: 200, autocomplete: 'off', placeholder: 'Type your question' });
   log.setAttribute('role', 'log'); log.setAttribute('aria-label', 'Conversation');
   const close = make('button', { type: 'button', textContent: 'Close' });
+  const mic = make('button', { type: 'button', id: 'chat-mic', textContent: 'Speak', title: 'Ask by voice. Your browser turns speech into text and may send the sound to its maker.' });
+  const lang = make('select', { id: 'chat-lang' }, ...[['en-IN', 'English'], ['ne-NP', 'नेपाली'], ['hi-IN', 'हिन्दी']].map(([value, textContent]) => make('option', { value, textContent })));
+  const voice = make('div', { className: 'chat-voice' }, mic, make('label', { htmlFor: 'chat-lang', textContent: 'in' }), lang), heard = make('span', { id: 'chat-heard' });
+  heard.setAttribute('role', 'status'); voice.append(heard);
   const form = make('form', {}, make('label', { htmlFor: 'chat-q', className: 'sr', textContent: 'Your question' }), input, make('button', { textContent: 'Send' }));
-  const box = make('section', { id: 'chat', hidden: true }, make('div', { className: 'chat-top' }, make('h2', { textContent: 'Ask PUSAT' }), close), log, form,
+  const box = make('section', { id: 'chat', hidden: true }, make('div', { className: 'chat-top' }, make('h2', { textContent: 'Ask PUSAT' }), close), log, form, voice,
     make('p', { className: 'chat-note', textContent: 'Automatic answers from this website. Confirm dates and fees with the office.' }));
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Ask PUSAT');
   const open = make('button', { id: 'chat-open', type: 'button', textContent: 'Ask PUSAT' });
@@ -178,21 +188,63 @@ if (typeof document !== 'undefined') {
     log.append(d);
     return d;
   }
-  async function ask(text) {
+  async function ask(text, aloud) {
     text = text.trim();
     if (!text) return;
+    hush();
     mine(text);
     let a;
     try { data ??= (await import('./chat-data.js' + new URL(import.meta.url).search)).default; a = reply(text, data, seen); past.push([text, a]); keep(); }
     catch (e) { console.error(e); a = { text: 'The answers could not be loaded. Check your connection and try again.' }; }
     log.scrollTop += theirs(a).previousSibling.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
+    if (aloud) speak(a);
   }
+
+  /* Voice. Hidden where the browser has no speech recognition, such as Firefox. */
+  const Hear = window.SpeechRecognition || window.webkitSpeechRecognition, say = window.speechSynthesis;
+  let ear;
+  const idle = () => { mic.textContent = say?.speaking || say?.pending ? 'Stop' : 'Speak'; mic.classList.toggle('on', Boolean(ear)); };
+  function hush() { say?.cancel(); const e = ear; ear = null; e?.abort(); idle(); }
+  function speak(a) {
+    if (!say) return;
+    const items = (a.items || []).slice(0, 4).map(i => i.t), text = [a.text, ...items].join('. ').replace(/https?:\S+/g, '');
+    const want = /[\u0900-\u097f]/.test(a.text) ? ['ne', 'hi'] : ['en'], all = say.getVoices();
+    const v = want.map(l => all.find(x => x.lang.toLowerCase().startsWith(l))).find(Boolean);
+    if (!v && want[0] === 'ne') return; // an English voice cannot read Nepali
+    const u = new SpeechSynthesisUtterance(text);
+    if (v) u.voice = v;
+    u.lang = v?.lang || 'en-US'; u.onend = u.onerror = idle; u.onstart = idle;
+    say.speak(u); idle();
+  }
+  const TROUBLE = { 'not-allowed': 'The microphone is blocked. Allow it from the icon beside the web address, then try again.', 'service-not-allowed': 'This browser does not allow voice here. Please type.', 'audio-capture': 'No microphone was found.', 'no-speech': 'I heard nothing. Please try again.', 'language-not-supported': 'This browser cannot hear that language. Choose another, or type.', network: 'The voice service could not be reached. Please type.' };
+  if (!Hear) voice.hidden = true;
+  mic.onclick = () => {
+    if (ear || say?.speaking || say?.pending) { hush(); heard.textContent = ''; return; }
+    const e = ear = new Hear();
+    let text = '', problem = '';
+    e.lang = lang.value; e.interimResults = true;
+    e.onresult = v => { text = [...v.results].map(x => x[0].transcript).join(' '); heard.textContent = text; };
+    e.onerror = v => { problem = TROUBLE[v.error] || 'Voice did not work. Please try again or type.'; };
+    e.onend = () => {
+      if (ear !== e) return; // stopped by the visitor
+      ear = null; idle();
+      heard.textContent = text ? '' : problem || TROUBLE['no-speech'];
+      if (text) ask(text, true);
+    };
+    try { e.start(); mic.textContent = 'Stop'; mic.classList.add('on'); heard.textContent = 'Listening. Your browser may send the sound to its maker to turn it into text.'; }
+    catch { ear = null; idle(); heard.textContent = 'Voice did not work. Please type.'; }
+  };
+  try { lang.value = localStorage.getItem(KEY + '-lang') || 'en-IN'; } catch {}
+  if (!lang.value) lang.value = 'en-IN';
+  lang.onchange = () => { try { localStorage.setItem(KEY + '-lang', lang.value); } catch {} };
+  say?.getVoices(); // the list loads on first request
+  addEventListener('pagehide', hush);
   async function show(on) {
     box.hidden = !on; open.setAttribute('aria-expanded', on);
     try { sessionStorage.setItem(KEY + '-open', on ? 1 : ''); } catch {}
-    if (!on) return open.focus();
+    if (!on) { hush(); heard.textContent = ''; return open.focus(); }
     if (!log.childElementCount) {
-      theirs({ text: 'Hello! Ask me about programs, seats, syllabus, admissions or notices. You can write in English, and simple questions in Nepali.', chips: ['How many seats are in BIT?', 'Eligibility for BCA-IT', 'Latest notices', 'Phone number'] });
+      theirs({ text: 'Hello! Ask me about programs, seats, syllabus, admissions or notices. You can type, or press Speak to ask by voice.', chips: ['How many seats are in BIT?', 'Eligibility for BCA-IT', 'Latest notices', 'Phone number'] });
       for (const [q, a] of past) { mine(q); theirs(a); for (const [s, r] of PROGRAMS) if (r.test(clean(q))) seen.program = s; }
       log.scrollTop = log.scrollHeight;
     }

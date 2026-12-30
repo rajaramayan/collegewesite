@@ -252,6 +252,12 @@ header nav a{padding:12px 0}
 #chat form{display:flex;gap:8px;padding:10px 12px 0;border-top:1px solid var(--line)}
 #chat-q{flex:1;padding:10px 12px;border:1px solid #8a91a8;border-radius:4px;font:inherit;color:inherit}
 #chat form button{padding:10px 16px;border:0;border-radius:4px;background:var(--red);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.chat-voice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px 0;font-size:15px}
+.chat-voice[hidden]{display:none}
+.chat-voice button{min-width:84px;padding:8px 14px;border:1px solid var(--navy);border-radius:4px;background:#fff;color:var(--navy);font:inherit;font-weight:600;cursor:pointer}
+.chat-voice button.on{background:var(--red);border-color:var(--red);color:#fff}
+.chat-voice #chat-lang{width:auto;padding:7px 6px;border:1px solid #8a91a8;border-radius:4px;background:#fff;color:inherit;font:inherit}
+#chat-heard{flex:0 0 100%;line-height:1.3;color:var(--soft)}
 .chat-note{margin:0;padding:6px 12px 10px;font-size:13px;line-height:1.35;color:var(--soft)}
 @media(max-width:760px){#chat{inset:0;width:auto;height:100dvh;border:0;border-radius:0}}
 @media print{#chat,#chat-open{display:none}}

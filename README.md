@@ -29,11 +29,12 @@ Staff add, edit and remove notices at `/admin/`, and the site rebuilds itself af
 
 ## Chat button
 
-The "Ask PUSAT" button on every page (`static/chat.js`) answers from the site's own content. It matches words, so it needs no AI, key or payment, and questions stay in the visitor's browser.
+The "Ask PUSAT" button on every page (`static/chat.js`) answers from the site's own content. It matches words, so it needs no AI, key or payment, and typed questions stay in the visitor's browser.
 
 - Programs, courses, notices and contacts come from `content/*.json`, so answers follow the site when those change.
 - Other answers, such as scholarships and documents, are in `content/chat.json`. Update them when the matching page text in `build.mjs` changes. The entrance form fee is `formFee` in `build.mjs`.
 - If nothing matches, it gives the office's phone number.
+- **Speak** takes a question by voice in English, Nepali or Hindi and reads the answer aloud. It uses the browser's free speech service, which may send the sound to the browser's maker. It works in Chrome, Edge and Safari, and is hidden in browsers without it, such as Firefox. Most answers are in English.
 
 ## Insights and the AI assistant
 
