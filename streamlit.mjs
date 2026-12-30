@@ -13,6 +13,9 @@ rmSync(out, { recursive: true, force: true });
 cpSync(dist, out, { recursive: true, filter: f => !SKIP.includes(relative(dist, f)) });
 writeFileSync(join(out, 'streamlit.js'), readFileSync(join(root, 'streamlit-bridge.js')));
 
+// Streamlit's frame has scrolling switched off, so the body scrolls instead and shows its own scroll bar.
+const SCROLL = '<style>@media screen{html{height:100%;overflow:hidden}body{height:100%;overflow:hidden auto;scroll-padding-top:80px}}</style>';
+
 let pages = 0;
 (function walk(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -26,7 +29,7 @@ let pages = 0;
       .replace(/srcset="([^"]+)"/g, (_, s) => `srcset="${s.split(', ').map(local).join(', ').replaceAll('index.html', '')}"`)
       .replace(/\b(href|src)="(\/[^"]*)"/g, (_, a, u) => `${a}="${local(u)}"${u.startsWith('/docs/') ? ' target="_blank" rel="noopener"' : ''}`)
       .replace(/<a href="https?:[^"]*"/g, m => `${m} target="_blank" rel="noopener"`)
-      .replace('</head>', `<script src="${up}streamlit.js"></script>\n</head>`);
+      .replace('</head>', `${SCROLL}\n<script src="${up}streamlit.js"></script>\n</head>`);
     writeFileSync(file, html);
     pages++;
   }

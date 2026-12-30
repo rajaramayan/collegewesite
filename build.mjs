@@ -108,6 +108,8 @@ ${script}
   writeFileSync(file, out);
 }
 
+const director = `<section class="band navy" id="director"><div class="wrap person"><img src="/img/director.webp" width="260" height="334" loading="lazy" alt="Portrait of ${esc(site.director)}"><div><h2>${esc(site.director)}</h2><p>Director</p><p>To reach the Director's office, call <a href="${tel(site.phones[0])}">${site.phones[0]}</a> or write to <a href="mailto:${site.email}">${site.email}</a>.</p></div></div></section>`;
+
 const finderScript = `<script>{
 const P=${JSON.stringify(programs.map(p => ({ c: p.code, n: p.name, s: p.slug })))};
 const M={any:['bca-it','bit'],sci:['bca-it','bit','btech-ai'],grad:['pgdca-it','pgd-ai','pgd-cs'],itgrad:['mca-it','mit','pgdca-it','pgd-ai','pgd-cs']};
@@ -140,6 +142,7 @@ ${intake}
 <details><summary>When can I apply?</summary><p>${esc(site.intake.text)}</p></details>
 <details><summary>Are there scholarships?</summary><p>10% of places carry scholarships: 5% on merit and 5% for reserved groups. See <a href="/admissions/">Admissions</a>.</p></details>
 <details><summary>Where do I find my result?</summary><p>Search the <a href="/notices/">notices page</a> by program and year. If a notice has no file, ask the office for a copy.</p></details></div></div></section>
+${director}
 <section class="band"><div class="wrap"><h2>From our graduates</h2><div class="split even"><figure class="quote"><blockquote>The school administration has always supported us and did their best to avail us the best learning resources, opportunities and experiences.</blockquote><figcaption><strong>Dr Janak Adhikari</strong>BIT, 2004 to 2008. Assistant Professor, Queen's University Belfast (2022)</figcaption></figure>
 <figure class="quote"><blockquote>The 4 years at PUSET (Now PUSAT) shaped my professional life and where I am right now in my career.</blockquote><figcaption><strong>Saroj Agrawal</strong>BIT graduate. Assistant Director, Ernst and Young LLP, Boston</figcaption></figure></div><p class="note">Quoted from the PUSAT prospectus, 2025.</p></div></section>`,
   script: finderScript + `<script>{const S=[...document.querySelectorAll('.slide')],g=i=>document.getElementById(i),h=g('hero'),p=g('play');let i=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches,over=false;
@@ -228,10 +231,10 @@ page('/about/', {
   body: `<section class="band title"><div class="wrap"><h1>About PUSAT</h1><p>The constituent school of science and technology of Purbanchal University.</p></div></section>
 <section class="band"><div class="wrap split"><div class="prose"><h2>A public school of computing in Biratnagar</h2><p>PUSAT was established in 2056 B.S. (1999 A.D.). As a constituent school, it is run by the university itself rather than affiliated to it.</p><p>It began with the Bachelor of Computer Application. It now also teaches information technology, artificial intelligence and cyber security, with programs from bachelor's to master's level.</p></div>
 <img src="/img/courtyard.webp" width="550" height="549" loading="lazy" alt="Students outside the PUSAT building, with the drive and trees in front"></div></section>
+${director}
 <section class="band tint"><div class="wrap split even"><div class="prose"><h2>On campus</h2>${ul(['Computer labs with smart boards', 'Electronics labs for circuit design and hardware work', 'A library of textbooks, reference works and recent publications', 'Optical fibre internet across the campus', 'Seminar rooms for workshops and guest lectures'])}<p class="note">Labs for AI, IoT, cloud computing and big data, and a research centre, were under construction when the 2025 prospectus was printed.</p></div>
 <div class="prose"><h2>Projects and research</h2><p>Every bachelor's program has project work in most semesters, then an internship and a final project.</p><p>Master's students write a thesis. Research at the college focuses on data mining, machine learning and deep learning.</p><p>PUSAT teams came first at the national robotics competition Yantra 3.0 in 2071 and second at Yantra 4.0 in 2072.</p></div></div></section>
-<section class="band" id="gallery"><div class="wrap"><h2>Photos</h2>${gallery}</div></section>
-<section class="band navy"><div class="wrap person"><img src="/img/director.webp" width="260" height="334" loading="lazy" alt="Portrait of ${esc(site.director)}"><div><h2>${esc(site.director)}</h2><p>Director</p><p>To reach the Director's office, call <a href="${tel(site.phones[0])}">${site.phones[0]}</a> or write to <a href="mailto:${site.email}">${site.email}</a>.</p></div></div></section>`,
+<section class="band" id="gallery"><div class="wrap"><h2>Photos</h2>${gallery}</div></section>`,
 });
 
 page('/contact/', {
