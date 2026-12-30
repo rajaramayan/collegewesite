@@ -2,6 +2,14 @@
  {
   "date": "2026-12-30",
   "type": "News",
+  "title": "Holiday",
+  "files": [
+   "/docs/2026-12-30-holiday-ea8ae3.pdf"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "type": "News",
   "title": "It is a holiday today",
   "files": [
    "/docs/2026-12-30-it-is-a-holiday-today-d1419c.pdf"
