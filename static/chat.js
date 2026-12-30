@@ -27,7 +27,7 @@ const ASK = {
   address: /\b(address|where|location|located|map|kaha|directions?)\b|ठेगाना|कहाँ|कहां|(^| )पता( |$)/,
   hours: /\b(hours|timing|open(ing)?|close[sd]?|office time)\b|समय/,
   director: /\b(director|principal|head of|campus chief)\b|निर्देशक|निदेशक|डायरेक्टर|प्रमुख/,
-  chart: /\b(charts?|graphs?(?! theory)|plot|diagram|visually|visual|visuali[sz]e|(?<!data )analytics|compare|comparison)\b|चार्ट|ग्राफ/,
+  chart: /\b(charts?|graphs?(?! theory)|plot|diagram|visually|visual|visuali[sz]e|(?<!data )visuali[sz]ations?|(?:chat|chats|cart|carts|graft) (?:by|of|for)|(?:show|draw|see|display)(?: me)?(?: the| a)? (?:chat|cart|graft)|(?<!data )analytics|compare|comparison)\b|चार्ट|ग्राफ/,
   programs: /\b(programs?|programmes?|degrees?|faculties|what can i study|courses? (do you )?offer\w*|offer\w*)\b|कार्यक्रम|प्रोग्राम|कोर्स/,
 };
 const STOP = new Set('a an the of in on for to is are was do does did i my me we you your it its this that and or at from with by about please tell show give list what which who when where how many much can could have has there any all pusat college school want know need find get see be will if not no yes ma ko ka ki cha chha kati'.split(' '));

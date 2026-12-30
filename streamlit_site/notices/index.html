@@ -32,7 +32,7 @@
 <div><h3>Students</h3><ul><li><a href="../syllabus/index.html">Syllabus</a></li><li><a href="../notices/index.html">Notices and results</a></li><li><a href="../admissions/index.html">Admissions</a></li><li><a href="../insights/index.html">Insights and AI assistant</a></li><li><a href="../about/index.html#gallery">Photos</a></li></ul></div>
 <div><h3>University</h3><ul><li><a href="https://pufost.edu.np" target="_blank" rel="noopener">Faculty of Science and Technology</a></li><li><a href="https://purbanchaluniversity.edu.np" target="_blank" rel="noopener">Purbanchal University</a></li><li><a href="https://entrance.pufost.edu.np" target="_blank" rel="noopener">Entrance application portal</a></li></ul></div></div></footer>
 <script>{const m=document.getElementById('menu'),n=document.getElementById('nav');m.onclick=()=>m.setAttribute('aria-expanded',n.classList.toggle('open'))}</script>
-<script type="module" src="../chat.js?v=50cc9fd78a"></script>
+<script type="module" src="../chat.js?v=b4c7685d66"></script>
 <script>{const q=document.getElementById('q'),t=document.getElementById('t'),c=document.getElementById('count'),L=[...document.querySelectorAll('#list>li')];
 const run=()=>{const w=q.value.toLowerCase().split(/\s+/).filter(Boolean);let k=0;for(const l of L){const s=l.textContent.toLowerCase();const ok=(!t.value||l.dataset.type===t.value)&&w.every(x=>s.includes(x));l.hidden=!ok;k+=ok}c.textContent=k?k+(k===1?' notice':' notices'):'No notices match. Try fewer words.'};q.oninput=t.onchange=run;run()}</script>
 </body>
