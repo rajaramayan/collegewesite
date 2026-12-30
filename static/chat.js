@@ -8,7 +8,7 @@ const PROGRAMS = [
   ['btech-ai', /\bb ?tech\b|बिटेक|बीटेक|bachelor.*(\bai\b|artificial)|(\bai\b|artificial).*bachelor/],
   ['bca-it', /\bbca\b|बिसिए|बीसीए|बिसीए/], ['bit', /\bbit\b|बिआईटी|बीआईटी|बिआइटी/], ['mca-it', /\bmca\b|एमसिए|एमसीए/], ['mit', /\bmit\b|एमआईटी|एमआइटी/],
 ];
-const LEVELS = [['Postgraduate diploma', /\bpgd\b|post ?graduate|diplomas?\b/], ['Bachelor', /\bbachelors?\b|\bundergraduate\b|स्नातक(?!ोत्तर)/], ['Master', /\bmasters?\b|स्नातकोत्तर/]];
+const LEVELS = [['Postgraduate diploma', /\bpgd\b|post ?graduate|diplomas?\b|डिप्लोमा/], ['Bachelor', /\bbachelors?\b|बैचलर|ब्याचलर|\bundergraduate\b|स्नातक(?!ोत्तर)/], ['Master', /\bmasters?\b|स्नातकोत्तर|मास्टर/]];
 const ORDINALS = [/\b(1|1st|first|i|one)\b|पहिलो|पहला|पहले|प्रथम|फर्स्ट/, /\b(2|2nd|second|ii|two)\b|दोस्रो|दूसरा|दूसरे|द्वितीय|सेकंड/, /\b(3|3rd|third|iii|three)\b|तेस्रो|तीसरा|तीसरे|तृतीय|थर्ड/, /\b(4|4th|fourth|iv|four)\b|चौथो|चौथा|चौथे|चतुर्थ/, /\b(5|5th|fifth|v|five)\b|पाँचौ|पाँचवें|पांचवें|पांचवा|पञ्चम/, /\b(6|6th|sixth|vi|six)\b|छैटौ|छठौ|छठा|छठे/, /\b(7|7th|seventh|vii|seven)\b|सातौ|सातव/, /\b(8|8th|eighth|viii|eight)\b|आठौ|आठव/];
 const ASK = {
   seats: /\b(seats?|quota|capacity|intake size)\b|सिट|सीट/,
@@ -41,17 +41,44 @@ const DAY = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: '
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const SEM = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
 
-// Hindi and Nepali share an alphabet. The short Nepali answers are only for questions that are not clearly Hindi.
-const HINDI = /(^| )(है|हैं|क्या|कितन\p{M}*|कैसे|कब|की|के|में|कौन|बताइए|बताओ|चाहिए)( |$)/u;
+/* The language of the answer. Hindi and Nepali share an alphabet, so count the words only one of them uses. */
+const count = (s, r) => (s.match(r) || []).length;
+const HINDI = /(?<=^| )(है|हैं|हूँ|हूं|था|क्या|कितन\p{M}*|कैसे|कब|की|का|में|से|कौन|कौन\p{M}+|बता\p{L}*\p{M}*|चाहिए|दिखा\p{L}*\p{M}*|मुझे|और|लिए|करें|करना|सीट\p{M}*|फीस|नतीजा|नौकरी|साल|दाखिला|महीने|ताज\p{M}*|आप|आपका)(?= |$)/gu;
+const NEPALI = /(?<=^| )(छ|छन्|छैन\p{M}*|कति|कसरी|कहिले|कुन|हो|हुन्|मलाई|देखाउ\p{L}*\p{M}*|देखाउनुहोस्|भन्नुहोस्|चाहिन्छ|सक्छु|गर्न|गर्ने|हुन्छ|सिट|सिटको|लागि|नतिजा|बिदा|भर्ना|फाराम|जागिर|ठेगाना|सम्पर्क|पछिल्ला|महिना)(?= |$)|(?<!डिप्लो)(?<=[\p{L}\p{M}])(मा|हरू|हरु|लाई)(?= |$)/gu;
+const ROMAN = [['hi', /\b(kitn[aei]|kya|hai|hain|kaise|mein|batao|bataiye|dikhao|dikhaiye|chahiye|kaun|kab|kahan)\b/], ['ne', /\b(kati|chha|cha|chhan|chan|kasari|kahile|hunchha|malai|dekhau\w*|bhannus|kaha)\b/]];
+/** 'en', 'hi' or 'ne'. `hint` settles short questions that could be either Hindi or Nepali. */
+export function language(question, hint) {
+  const q = plain(question);
+  if (!/[\u0900-\u097f]/.test(q)) return ROMAN.find(([, r]) => r.test(q))?.[0] || 'en';
+  const hi = count(q, HINDI), ne = count(q, NEPALI) + count(q, /(?<=^| )को(?= |$)/g) / 2;
+  return hi > ne ? 'hi' : ne > hi ? 'ne' : hint || 'ne';
+}
+export const HELLO = {
+  en: { text: 'Hello! Ask me about programs, seats, syllabus, admissions or notices.', chips: ['How many seats are in BIT?', 'Eligibility for BCA-IT', 'Latest notices', 'Show a chart of programs'] },
+  hi: { text: 'नमस्ते! कार्यक्रम, सीट, सिलेबस, दाखिले या नोटिस के बारे में पूछिए।', chips: ['BIT में कितनी सीटें हैं?', 'BCA-IT के लिए योग्यता', 'ताज़ा नोटिस', 'सीटों का चार्ट दिखाइए'] },
+  ne: { text: 'नमस्ते! कार्यक्रम, सिट, पाठ्यक्रम, भर्ना वा सूचनाबारे सोध्नुहोस्।', chips: ['BIT मा कति सिट छन्?', 'BCA-IT को योग्यता', 'पछिल्ला सूचना', 'सिटको चार्ट देखाउनुहोस्'] },
+};
+// Names of links, levels and notice types in Hindi and Nepali.
+const NAMES = {
+  Programs: ['कार्यक्रम', 'कार्यक्रमहरू'], 'More charts': ['और चार्ट', 'थप चार्ट'], 'All notices': ['सभी नोटिस', 'सबै सूचना'], Admissions: ['दाखिला', 'भर्ना'], Syllabus: ['सिलेबस', 'पाठ्यक्रम'],
+  'Search the syllabus': ['सिलेबस में खोजें', 'पाठ्यक्रममा खोज्नुहोस्'], 'How to apply': ['आवेदन कैसे करें', 'आवेदन कसरी गर्ने'], 'Entrance form': ['प्रवेश परीक्षा का फॉर्म', 'प्रवेश परीक्षाको फाराम'], 'Contact page': ['संपर्क पेज', 'सम्पर्क पृष्ठ'],
+  'About PUSAT': ['PUSAT के बारे में', 'PUSAT बारे'], Mathematics: ['गणित', 'गणित'], 'Mathematics and computing': ['गणित और कंप्यूटर', 'गणित र कम्प्युटर'],
+  Bachelor: ['स्नातक', 'स्नातक'], Master: ['स्नातकोत्तर', 'स्नातकोत्तर'], 'Postgraduate diploma': ['पोस्टग्रेजुएट डिप्लोमा', 'स्नातकोत्तर डिप्लोमा'],
+  Result: ['नतीजा', 'नतिजा'], 'Exam routine': ['परीक्षा रूटीन', 'परीक्षा तालिका'], Notice: ['नोटिस', 'सूचना'], Admission: ['दाखिला', 'भर्ना'],
+};
 
-/** Answers from `data` only. `seen` remembers the last program, so "and the fee?" works. */
-export function reply(question, data, seen = {}) {
-  const q = clean(question), ne = /[\u0900-\u097f]/.test(question) && !HINDI.test(q), site = data.site;
+/** Answers from `data` only. `seen` remembers the last program, so "and the fee?" works.
+    `spoken` is the language chosen for the microphone, when the question was spoken in Hindi or Nepali. */
+export function reply(question, data, seen = {}, spoken) {
+  const q = clean(question), site = data.site, lang = spoken || language(question, seen.lang);
+  if (lang !== 'en') seen.lang = lang;
+  const L = (en, hi, ne) => lang === 'hi' ? hi : lang === 'ne' ? ne : en;
+  const name = t => L(t, ...(NAMES[t] || [t, t])), examples = HELLO[lang].chips;
   const is = Object.fromEntries(Object.entries(ASK).map(([k, r]) => [k, r.test(q)]));
   const w = words(question);
-  const office = { t: `Call ${site.phones[0]}`, h: site.tel }, write = { t: site.email, h: 'mailto:' + site.email };
-  const say = (text, more = {}) => ({ text, ...more });
-  if (!w.length && !/\d/.test(q) && !Object.values(is).some(Boolean)) return say('Please type a question about PUSAT, such as "How many seats are in BIT?"', { chips: data.examples });
+  const office = { t: L(`Call ${site.phones[0]}`, `कॉल करें ${site.phones[0]}`, `फोन गर्नुहोस् ${site.phones[0]}`), h: site.tel }, write = { t: site.email, h: 'mailto:' + site.email };
+  const say = (text, more = {}) => ({ text, lang, ...more, ...(more.links && { links: more.links.map(l => ({ ...l, t: name(l.t) })) }) });
+  if (!w.length && !/\d/.test(q) && !Object.values(is).some(Boolean)) return say(L('Please type a question about PUSAT, such as "How many seats are in BIT?"', 'कृपया PUSAT के बारे में सवाल लिखें, जैसे "BIT में कितनी सीटें हैं?"', 'कृपया PUSAT बारे प्रश्न लेख्नुहोस्, जस्तै "BIT मा कति सिट छन्?"'), { chips: examples });
 
   let found = PROGRAMS.filter(([, r]) => r.test(q)).map(([s]) => s);
   if (found.includes('pgd-ai') && !/bachelor|btech/.test(q)) found = found.filter(s => s !== 'btech-ai');
@@ -65,26 +92,31 @@ export function reply(question, data, seen = {}) {
   const pages = ps => ps.map(p => ({ t: p.code, h: `/programs/${p.slug}/` }));
 
   /* Small talk */
-  if (/^(hi|hello|hey|namaste|namaskar|good (morning|afternoon|evening)|नमस्ते|नमस्कार)\b/.test(q) || /^(नमस्ते|नमस्कार)/.test(q)) if (w.length <= 3 && !about) return say(ne ? 'नमस्ते! PUSAT का कार्यक्रम, सिट, भर्ना वा सूचनाबारे सोध्नुहोस्।' : 'Hello! Ask me about programs, seats, syllabus, admissions or notices.', { chips: data.examples });
-  if (/\b(thanks?|thank you|dhanyabad)\b|धन्यवाद/.test(q) && w.length <= 3) return say(ne ? 'स्वागत छ!' : 'You are welcome!');
-  if (/\b(who|what) are you\b|\b(robot|chat ?bot|human)\b.*\byou\b|\bare you\b/.test(q)) return say('I am an automatic helper, not a person. I find answers in the information published on this website.', { chips: data.examples });
+  if (/^(hi|hello|hey|namaste|namaskar|good (morning|afternoon|evening)|नमस्ते|नमस्कार)\b/.test(q) || /^(नमस्ते|नमस्कार)/.test(q)) if (w.length <= (lang === 'en' ? 3 : 5) && !about) return say(HELLO[lang].text, { chips: examples });
+  if (/\b(thanks?|thank you|dhanyabad)\b|धन्यवाद/.test(q) && w.length <= 3) return say(L('You are welcome!', 'आपका स्वागत है!', 'स्वागत छ!'));
+  if (/\b(who|what) are you\b|\b(robot|chat ?bot|human)\b.*\byou\b|\bare you\b|(आप|तुम) कौन|तपाईं को हो|तपाई को हो/.test(q)) return say(L('I am an automatic helper, not a person. I find answers in the information published on this website.', 'मैं एक स्वचालित सहायक हूँ, इंसान नहीं। मैं इसी वेबसाइट की जानकारी से जवाब देता हूँ।', 'म स्वचालित सहायक हुँ, मानिस होइन। म यही वेबसाइटको जानकारीबाट जवाफ दिन्छु।'), { chips: examples });
 
   /* Charts. The numbers are counted here from the same data as the pages. */
   const tally = f => [...data.notices.reduce((m, n) => m.set(f(n), (m.get(f(n)) || 0) + 1), new Map())];
   const seatRows = ps => ps.map(p => [p.code, p.seats]).sort((a, b) => b[1] - a[1]);
-  const seatChart = ps => ({ title: 'Seats a year', label: 'Program', rows: seatRows(ps) });
+  const seatChart = ps => ({ title: L('Seats a year', 'हर साल की सीटें', 'वार्षिक सिट'), label: L('Program', 'कार्यक्रम', 'कार्यक्रम'), rows: seatRows(ps) });
   const insights = { t: 'More charts', h: '/insights/' };
   if (is.chart && !is.syllabus) {
     if (is.notice || is.result) {
-      const [rows, by] = /\bmonth/.test(q) ? [MONTHS.map((m, i) => [m, data.notices.filter(n => +n.date.slice(5, 7) === i + 1).length]), 'month'] : /\byear/.test(q) ? [tally(n => n.date.slice(0, 4)).sort(), 'year'] : [tally(n => n.type).sort((a, b) => b[1] - a[1]), 'type'];
-      const top = [...rows].sort((a, b) => b[1] - a[1])[0];
-      return say(`${data.notices.length} notices by ${by}. The most, ${top[1]}, are ${by === 'month' ? 'in' : by === 'year' ? 'from' : 'of type'} ${top[0]}.`, { chart: { title: `Notices by ${by}`, label: by, rows }, links: [insights] });
+      const month = m => lang === 'en' ? m : new Date(Date.UTC(2020, MONTHS.indexOf(m), 1)).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'ne-NP', { month: 'long', timeZone: 'UTC' });
+      const [raw, by] = /\bmonth|महीन|महिना/.test(q) ? [MONTHS.map((m, i) => [m, data.notices.filter(n => +n.date.slice(5, 7) === i + 1).length]), 'month'] : /\byear|साल|वर्ष/.test(q) ? [tally(n => n.date.slice(0, 4)).sort(), 'year'] : [tally(n => n.type).sort((a, b) => b[1] - a[1]), 'type'];
+      const rows = raw.map(([t, n]) => [by === 'month' ? month(t) : name(t), n]), top = [...rows].sort((a, b) => b[1] - a[1])[0];
+      const BY = { month: ['महीने', 'महिना'], year: ['साल', 'वर्ष'], type: ['प्रकार', 'प्रकार'] }[by];
+      return say(L(`${data.notices.length} notices by ${by}. The most, ${top[1]}, are ${by === 'month' ? 'in' : by === 'year' ? 'from' : 'of type'} ${top[0]}.`, `कुल ${data.notices.length} नोटिस। सबसे ज़्यादा: ${top[0]} (${top[1]})।`, `जम्मा ${data.notices.length} सूचना। सबैभन्दा धेरै: ${top[0]} (${top[1]})।`), { chart: { title: L(`Notices by ${by}`, `${BY[0]} के हिसाब से नोटिस`, `${BY[1]} अनुसार सूचना`), label: L(by, ...BY), rows }, links: [insights] });
     }
-    if (/\blevels?\b/.test(q)) {
+    if (/\blevels?\b|स्तर|तह/.test(q)) {
       const rows = LEVELS.map(([l]) => [l, data.programs.filter(p => p.level === l).reduce((n, p) => n + p.seats, 0)]).sort((a, b) => b[1] - a[1]);
-      return say(`Of ${rows.reduce((n, r) => n + r[1], 0)} seats a year, ${rows[0][1]} are at ${rows[0][0].toLowerCase()} level.`, { chart: { title: 'Seats by level', label: 'Level', rows }, links: [insights] });
+      const all = rows.reduce((n, r) => n + r[1], 0), [first, k] = rows[0];
+      return say(L(`Of ${all} seats a year, ${k} are at ${first.toLowerCase()} level.`, `हर साल की ${all} सीटों में से ${k} ${name(first)} स्तर पर हैं।`, `वार्षिक ${all} सिटमध्ये ${k} ${name(first)} तहमा छन्।`), { chart: { title: L('Seats by level', 'स्तर के हिसाब से सीटें', 'तह अनुसार सिट'), label: L('Level', 'स्तर', 'तह'), rows: rows.map(([l, n]) => [name(l), n]) }, links: [insights] });
     }
     const rows = seatRows(list), most = rows.filter(r => r[1] === rows[0][1]).map(r => r[0]).join(' and ');
+    const total = rows.reduce((n, r) => n + r[1], 0), leaders = rows.filter(r => r[1] === rows[0][1]).map(r => r[0]);
+    if (rows.length > 1 && lang !== 'en') return say(L('', `${rows.length} कार्यक्रम, हर साल कुल ${total} सीटें। सबसे ज़्यादा: ${leaders.join(', ')} (${rows[0][1]})।`, `${rows.length} कार्यक्रम, वार्षिक जम्मा ${total} सिट। सबैभन्दा धेरै: ${leaders.join(', ')} (${rows[0][1]})।`), { chart: seatChart(list), links: [{ t: 'Programs', h: '/programs/' }, insights] });
     if (rows.length > 1) return say(`${named ? 'These' : 'PUSAT offers'} ${rows.length} programs${named ? ' have' : ', with'} ${rows.reduce((n, r) => n + r[1], 0)} seats a year. ${rows.every(r => r[1] === rows[0][1]) ? 'Each has the same number.' : `${most} ${most.includes(' and ') ? 'have' : 'has'} the most, ${rows[0][1]}${most.includes(' and ') ? ' each' : ''}.`}`, { chart: seatChart(list), links: [{ t: 'Programs', h: '/programs/' }, insights] });
   }
 
@@ -97,40 +129,44 @@ export function reply(question, data, seen = {}) {
     const best = Math.max(0, ...rows.map(hit));
     if (want.length && best) rows = rows.filter(n => hit(n) === best);
     const missed = !best && want.some(x => /[a-z0-9]/.test(x)); // titles are in English, so Nepali and Hindi words rarely match
-    return { missed, rows: rows.slice(0, 5).map(n => ({ t: `${DAY(n.date)}: ${n.title}`, h: n.files[0], note: n.files.length ? '' : 'No file attached. Ask the office.' })), total: rows.length };
+    return { missed, rows: rows.slice(0, 5).map(n => ({ t: `${DAY(n.date)}: ${n.title}`, h: n.files[0], note: n.files.length ? '' : L('No file attached. Ask the office.', 'कोई फ़ाइल नहीं है। कार्यालय से पूछें।', 'फाइल छैन। कार्यालयमा सोध्नुहोस्।') })), total: rows.length };
   };
   const showNotices = (type, label) => {
     const r = noticeList(type), all = { t: 'All notices', h: '/notices/' };
-    if (!r.rows.length) return say(`I found no ${label} on the notices page.`, { links: [all, office] });
-    return say(r.missed ? `I found no ${label} matching those words. These are the latest:` : ne ? 'यी सूचना भेटिए:' : r.rows.length === 1 ? `I found this ${label === 'notices' ? 'notice' : 'one'}:` : `Newest first, ${r.total > 5 ? `5 of ${r.total}` : r.total} ${label}:`, { items: r.rows, links: [all] });
+    if (!r.rows.length) return say(L(`I found no ${label} on the notices page.`, 'नोटिस पेज पर ऐसा कुछ नहीं मिला।', 'सूचना पृष्ठमा त्यस्तो केही भेटिएन।'), { links: [all, office] });
+    return say(r.missed ? L(`I found no ${label} matching those words. These are the latest:`, 'इन शब्दों से कुछ नहीं मिला। सबसे नए ये हैं:', 'यी शब्दसँग मिल्ने केही भेटिएन। पछिल्ला यी हुन्:') : lang !== 'en' ? L('', 'ये नोटिस मिले:', 'यी सूचना भेटिए:') : r.rows.length === 1 ? `I found this ${label === 'notices' ? 'notice' : 'one'}:` : `Newest first, ${r.total > 5 ? `5 of ${r.total}` : r.total} ${label}:`, { items: r.rows, links: [all] });
   };
   if (is.result) return showNotices('Result', 'results');
   if (is.routine) return showNotices('Exam routine', 'exam routines');
   if (is.notice) return showNotices('', 'notices');
 
   /* Facts about the college */
-  if (is.director) return say(`The Director is ${site.director}. To reach the office, call ${site.phones[0]}.`, { links: [office, write] });
+  if (is.director) return say(L(`The Director is ${site.director}. To reach the office, call ${site.phones[0]}.`, `निदेशक: ${site.director}। कार्यालय का फोन: ${site.phones[0]}।`, `निर्देशक: ${site.director}। कार्यालयको फोन: ${site.phones[0]}।`), { links: [office, write] });
   // Things people ask about that the site does not cover: "hostel facility" must not answer with the labs.
   const absent = /\b(hostels?|bus|transport\w*|canteens?|food|sports?|parking|gym|loans?)\b|छात्रावास|होस्टल|हॉस्टल/.test(q);
-  const faq = !absent && data.faq.find(f => f.words.split(' ').some(k => w.includes(k)) || (/scholarship/.test(f.words) && /छात्रवृत्ति|स्कॉलरशिप|chhatrabritti/.test(q)));
-  if (faq && !(named && about && !/scholarship/.test(faq.words))) return say(ne && faq.ne || faq.text, { links: (faq.links || [faq.link]).map(([t, h]) => ({ t, h })) });
+  const faq = !absent && data.faq.find(f => f.words.split(' ').some(k => w.includes(k)) || (f.also && new RegExp(f.also).test(q)));
+  if (faq && !(named && about && !/scholarship/.test(faq.words))) return say(L(faq.text, faq.hi || faq.text, faq.ne || faq.text), { links: (faq.links || [faq.link]).map(([t, h]) => ({ t, h })) });
 
   /* Facts about programs */
+  const fit = c => L(`Eligibility for ${c}`, `${c} के लिए योग्यता`, `${c} को योग्यता`), study = c => L(`${c} syllabus`, `${c} का सिलेबस`, `${c} को पाठ्यक्रम`);
+  const term = (c, n) => L(`${c} semester ${n}`, `${c} का सेमेस्टर ${n}`, `${c} को सेमेस्टर ${n}`), points = n => L(`${n} credits`, `${n} क्रेडिट`, `${n} क्रेडिट`);
+  const whichOne = L('Which program do you mean?', 'कौन सा कार्यक्रम?', 'कुन कार्यक्रम?');
   const lines = f => ({ items: list.map(p => ({ t: `${p.code}: ${f(p)}`, h: `/programs/${p.slug}/` })) });
   if (is.seats) {
     const sum = list.reduce((n, p) => n + p.seats, 0);
-    if (one) return say(ne ? `${one.code} मा ${one.seats} सिट छन्। भर्ना अघि कार्यालयमा पक्का गर्नुहोस्।` : `${one.code} has ${one.seats} seats a year. Confirm with the office before applying.`, { links: pages(list) });
-    return say(ne ? `जम्मा ${sum} सिट छन्:` : `There are ${sum} seats a year${level ? ` at ${level.toLowerCase()} level` : found.length ? ' in these programs' : ' in all'}:`, { chart: seatChart(list), links: [{ t: 'Programs', h: '/programs/' }] });
+    if (one) return say(L(`${one.code} has ${one.seats} seats a year. Confirm with the office before applying.`, `${one.code} में हर साल ${one.seats} सीटें हैं। आवेदन से पहले कार्यालय से पक्का कर लें।`, `${one.code} मा वार्षिक ${one.seats} सिट छन्। भर्ना अघि कार्यालयमा पक्का गर्नुहोस्।`), { links: pages(list) });
+    return say(L(`There are ${sum} seats a year${level ? ` at ${level.toLowerCase()} level` : found.length ? ' in these programs' : ' in all'}:`, `${level ? name(level) + ' स्तर पर ' : found.length ? 'इन कार्यक्रमों में ' : ''}हर साल कुल ${sum} सीटें हैं:`, `${level ? name(level) + ' तहमा ' : found.length ? 'यी कार्यक्रममा ' : ''}वार्षिक जम्मा ${sum} सिट छन्:`), { chart: seatChart(list), links: [{ t: 'Programs', h: '/programs/' }] });
   }
   if (is.fee) {
-    const paid = list.filter(p => p.fee), form = data.formFee;
-    const bits = named && paid.length ? paid.map(p => `The first-semester fee for ${p.code} was ${p.fee} in 2081/082.`) : named ? [`The website does not list a semester fee for ${list.map(p => p.code).join(', ')}.`] : ['The website lists a first-semester fee only for MCA-IT and MIT.'];
-    return say(`${bits.join(' ')} ${form} Ask the office for current fees.`, { links: [{ t: 'Admissions', h: '/admissions/' }, office] });
+    const paid = list.filter(p => p.fee), form = L(data.formFee, data.formFeeHi, data.formFeeNe);
+    const bits = named && paid.length ? paid.map(p => L(`The first-semester fee for ${p.code} was ${p.fee} in 2081/082.`, `2081/082 में ${p.code} के पहले सेमेस्टर की फीस ${p.fee} थी।`, `२०८१/०८२ मा ${p.code} को पहिलो सेमेस्टरको शुल्क ${p.fee} थियो।`)) : named ? [L(`The website does not list a semester fee for ${list.map(p => p.code).join(', ')}.`, `वेबसाइट पर ${list.map(p => p.code).join(', ')} की सेमेस्टर फीस नहीं दी गई है।`, `वेबसाइटमा ${list.map(p => p.code).join(', ')} को सेमेस्टर शुल्क दिइएको छैन।`)] : [L('The website lists a first-semester fee only for MCA-IT and MIT.', 'वेबसाइट पर पहले सेमेस्टर की फीस केवल MCA-IT और MIT की दी गई है।', 'वेबसाइटमा पहिलो सेमेस्टरको शुल्क MCA-IT र MIT को मात्र दिइएको छ।')];
+    return say(`${bits.join(' ')} ${form} ${L('Ask the office for current fees.', 'अभी की फीस कार्यालय से पूछें।', 'हालको शुल्क कार्यालयमा सोध्नुहोस्।')}`, { links: [{ t: 'Admissions', h: '/admissions/' }, office] });
   }
-  if (is.length) return one ? say(ne ? `${one.code} ${one.length.replace(' years', '').replace(' year', '')} वर्षको हो (${one.terms.replace(' semesters', '')} सेमेस्टर)।` : `${one.code} takes ${one.length}, in ${one.terms}.`, { links: pages(list) }) : say('How long each program takes:', lines(p => `${p.length}, ${p.terms}`));
-  if (is.careers && named) return one ? say(one.careers ? `${one.code} can lead to jobs such as:` : `The website does not list careers for ${one.code}.`, { items: (one.careers || []).map(t => ({ t })), links: pages(list) }) : say('Open a program to see where it can lead.', { links: pages(list) });
+  const time = p => L(`${p.length}, ${p.terms}`, `${parseInt(p.length)} साल, ${parseInt(p.terms)} सेमेस्टर`, `${parseInt(p.length)} वर्ष, ${parseInt(p.terms)} सेमेस्टर`);
+  if (is.length) return one ? say(L(`${one.code} takes ${one.length}, in ${one.terms}.`, `${one.code} की अवधि: ${time(one)}।`, `${one.code} को अवधि: ${time(one)}।`), { links: pages(list) }) : say(L('How long each program takes:', 'हर कार्यक्रम की अवधि:', 'हरेक कार्यक्रमको अवधि:'), lines(time));
+  if (is.careers && named) return one ? say(one.careers ? L(`${one.code} can lead to jobs such as:`, `${one.code} के बाद ऐसी नौकरियाँ मिल सकती हैं:`, `${one.code} पछि यस्ता जागिर पाउन सकिन्छ:`) : L(`The website does not list careers for ${one.code}.`, `वेबसाइट पर ${one.code} के करियर की जानकारी नहीं है।`, `वेबसाइटमा ${one.code} को करियरबारे जानकारी छैन।`), { items: (one.careers || []).map(t => ({ t })), links: pages(list) }) : say(L('Open a program to see where it can lead.', 'करियर देखने के लिए कार्यक्रम खोलें।', 'करियर हेर्न कार्यक्रम खोल्नुहोस्।'), { links: pages(list) });
   const eligible = is.eligibility || (is.apply && named && /\bcan i\b|\bwho\b/.test(q));
-  if (eligible) return one ? say(`To apply for ${one.code} you need:`, { items: one.eligibility.map(t => ({ t })), links: pages(list) }) : say('Each program has its own rules. Which one do you mean?', { chips: list.map(p => `Eligibility for ${p.code}`) });
+  if (eligible) return one ? say(L(`To apply for ${one.code} you need:`, `${one.code} में आवेदन के लिए योग्यता (आधिकारिक शर्तें अंग्रेज़ी में):`, `${one.code} मा आवेदनका लागि योग्यता (आधिकारिक सर्त अंग्रेजीमा):`), { items: one.eligibility.map(t => ({ t })), links: pages(list) }) : say(L('Each program has its own rules. Which one do you mean?', 'हर कार्यक्रम के नियम अलग हैं। कौन सा कार्यक्रम?', 'हरेक कार्यक्रमका नियम फरक छन्। कुन कार्यक्रम?'), { chips: list.map(p => fit(p.code)) });
 
   /* Courses */
   const sems = /\b(sem|semesters?|years?)\b|सेमेस्टर|वर्ष/.test(q) ? ORDINALS.flatMap((r, i) => r.test(q) ? [i + 1] : []) : [];
@@ -139,38 +175,38 @@ export function reply(question, data, seen = {}) {
   if (want.length && one) {
     const rows = one.semesters.filter(s => want.includes(s.n)).flatMap(s => s.courses.map(c => ({ ...c, n: s.n })));
     const label = want.map(n => SEM[n]).filter(Boolean).join(' and ');
-    return rows.length ? say(`${one.code}, ${label} semester:`, { items: rows.map(c => ({ t: c.title + (c.credits ? ` (${c.credits} credits)` : ''), h: c.file })), links: [{ t: `${one.code} syllabus`, h: `/programs/${one.slug}/#syllabus` }] })
-      : say(`${one.code} has ${one.terms}, so I found no courses for that.`, { links: [{ t: `${one.code} syllabus`, h: `/programs/${one.slug}/#syllabus` }] });
+    return rows.length ? say(L(`${one.code}, ${label} semester:`, `${one.code}, सेमेस्टर ${want.join(', ')}:`, `${one.code}, सेमेस्टर ${want.join(', ')}:`), { items: rows.map(c => ({ t: c.title + (c.credits ? ` (${points(c.credits)})` : ''), h: c.file })), links: [{ t: study(one.code), h: `/programs/${one.slug}/#syllabus` }] })
+      : say(L(`${one.code} has ${one.terms}, so I found no courses for that.`, `${one.code} में ${parseInt(one.terms)} सेमेस्टर हैं, इसलिए इसका कोई विषय नहीं मिला।`, `${one.code} मा ${parseInt(one.terms)} सेमेस्टर छन्, त्यसैले यसको विषय भेटिएन।`), { links: [{ t: study(one.code), h: `/programs/${one.slug}/#syllabus` }] });
   }
-  if (want.length && !one) return say('Which program do you mean?', { chips: list.map(p => `${p.code} ${byYear ? `year ${sems[0]}` : `semester ${want[0]}`}`) });
+  if (want.length && !one) return say(whichOne, { chips: list.filter(p => p.semesters.length >= want[0]).map(p => byYear ? L(`${p.code} year ${sems[0]}`, `${p.code} का वर्ष ${sems[0]}`, `${p.code} को वर्ष ${sems[0]}`) : term(p.code, want[0])) });
 
   const generic = /^(syllabus|syllabi|courses?|subjects?|semesters?|sem|curriculum|credits?|programs?|programmes?|bca|bit|btech|pgdca|pgd|mca|mit|cs|ai|teach|taught|study|learn|offer\w*|degrees?|bachelors?|masters?|diplomas?|class|classes|first|second|third|download|file|files|open)$/;
-  const topic = w.filter(x => !generic.test(x) && !(found.length && /^(artificial|intelligence|cyber|security)$/.test(x)));
+  const topic = w.filter(x => !/[\u0900-\u097f]/.test(x) && !/^(kitn[aei]|hai|hain|kya|batao|dikhao|chha|chhan|chan|kaise|kasari|mein|me)$/.test(x) && !generic.test(x) && !(found.length && /^(artificial|intelligence|cyber|security)$/.test(x)));
   const courses = topic.length ? list.flatMap(p => p.semesters.flatMap(s => s.courses.map(c => ({ ...c, n: s.n, p })))) : [];
   const score = c => { const t = clean(`${c.title} ${c.code || ''}`).split(' '); return topic.filter(x => t.some(y => same(x, y))).length; };
   const top = Math.max(0, ...courses.map(score));
   if (top && (top === topic.length || (top >= 2 && top * 2 > topic.length) || (is.syllabus && top * 2 >= topic.length))) {
     const rows = courses.filter(c => score(c) === top);
-    return say(rows.length > 8 ? `I found ${rows.length} courses. The first 8:` : rows.length === 1 ? 'I found this course:' : `I found ${rows.length} courses:`, { items: rows.slice(0, 8).map(c => ({ t: `${c.title}, ${c.p.code} semester ${c.n}${c.credits ? `, ${c.credits} credits` : ''}`, h: c.file || `/programs/${c.p.slug}/#syllabus` })), links: [{ t: 'Search the syllabus', h: '/syllabus/' }] });
+    return say(lang !== 'en' ? L('', `${rows.length} विषय मिले:`, `${rows.length} विषय भेटिए:`) : rows.length > 8 ? `I found ${rows.length} courses. The first 8:` : rows.length === 1 ? 'I found this course:' : `I found ${rows.length} courses:`, { items: rows.slice(0, 8).map(c => ({ t: `${c.title}, ${L(`${c.p.code} semester ${c.n}`, `${c.p.code} सेमेस्टर ${c.n}`, `${c.p.code} सेमेस्टर ${c.n}`)}${c.credits ? `, ${points(c.credits)}` : ''}`, h: c.file || `/programs/${c.p.slug}/#syllabus` })), links: [{ t: 'Search the syllabus', h: '/syllabus/' }] });
   }
-  if (is.syllabus && one && !topic.length) return say(`${one.code} has ${one.terms}. Choose one:`, { chips: one.semesters.map(s => `${one.code} semester ${s.n}`), links: [{ t: `${one.code} syllabus`, h: `/programs/${one.slug}/#syllabus` }] });
-  if (is.syllabus && !topic.length && !is.programs) return say('Which program do you mean?', { chips: list.map(p => `${p.code} syllabus`), links: [{ t: 'Syllabus', h: '/syllabus/' }] });
+  if (is.syllabus && one && !topic.length) return say(L(`${one.code} has ${one.terms}. Choose one:`, `${one.code} में ${parseInt(one.terms)} सेमेस्टर हैं। एक चुनें:`, `${one.code} मा ${parseInt(one.terms)} सेमेस्टर छन्। एउटा छान्नुहोस्:`), { chips: one.semesters.map(s => term(one.code, s.n)), links: [{ t: study(one.code), h: `/programs/${one.slug}/#syllabus` }] });
+  if (is.syllabus && !topic.length && !is.programs) return say(whichOne, { chips: list.map(p => study(p.code)), links: [{ t: 'Syllabus', h: '/syllabus/' }] });
 
   /* Applying, then contact details */
-  if (is.apply || (is.entrance && !is.phone)) return say(`${site.intake.text} Entry to every program is by the Purbanchal University entrance exam, then the merit list.`, { links: [{ t: 'How to apply', h: '/admissions/' }, { t: 'Entrance form', h: site.apply }] });
-  if (is.hours) return say(`Office hours: ${site.hours}`, { links: [office] });
-  if (is.email) return say(ne ? `इमेल: ${site.email}` : `Email: ${site.email}`, { links: [write] });
-  if (is.address) return say(ne ? `ठेगाना: ${site.address}` : `PUSAT is at ${site.address}.`, { links: [{ t: 'Contact page', h: '/contact/' }] });
-  if (is.phone) return say(ne ? `फोन: ${site.phones.join(', ')}` : `Phone: ${site.phones.join(', ')}. Email: ${site.email}.`, { links: [office, { t: 'Contact page', h: '/contact/' }] });
-  if (one && w.length <= 4) return say(`${one.name} (${one.code}). ${one.about} It has ${one.seats} seats.`, { links: pages(list), chips: [`Eligibility for ${one.code}`, `${one.code} syllabus`] });
-  if (is.programs || named) return say(level ? `${level} programs at PUSAT:` : found.length ? 'These programs match:' : `PUSAT offers ${list.length} programs:`, { ...lines(p => p.name), chart: list.length > 1 ? seatChart(list) : undefined });
+  if (is.apply || (is.entrance && !is.phone)) return say(L(`${site.intake.text} Entry to every program is by the Purbanchal University entrance exam, then the merit list.`, `${site.intake.hi || site.intake.text} हर कार्यक्रम में दाखिला पूर्वाञ्चल विश्वविद्यालय की प्रवेश परीक्षा और फिर मेरिट लिस्ट से होता है।`, `${site.intake.ne || site.intake.text} हरेक कार्यक्रममा भर्ना पूर्वाञ्चल विश्वविद्यालयको प्रवेश परीक्षा र त्यसपछि योग्यता सूचीबाट हुन्छ।`), { links: [{ t: 'How to apply', h: '/admissions/' }, { t: 'Entrance form', h: site.apply }] });
+  if (is.hours) return say(L(`Office hours: ${site.hours}`, `कार्यालय का समय: ${site.hoursHi || site.hours}`, `कार्यालय समय: ${site.hoursNe || site.hours}`), { links: [office] });
+  if (is.email) return say(L(`Email: ${site.email}`, `ईमेल: ${site.email}`, `इमेल: ${site.email}`), { links: [write] });
+  if (is.address) return say(L(`PUSAT is at ${site.address}.`, `पता: ${site.address}`, `ठेगाना: ${site.address}`), { links: [{ t: 'Contact page', h: '/contact/' }] });
+  if (is.phone) return say(L(`Phone: ${site.phones.join(', ')}. Email: ${site.email}.`, `फोन: ${site.phones.join(', ')}। ईमेल: ${site.email}`, `फोन: ${site.phones.join(', ')}। इमेल: ${site.email}`), { links: [office, { t: 'Contact page', h: '/contact/' }] });
+  if (one && w.length <= (lang === 'en' ? 4 : 6)) return say(L(`${one.name} (${one.code}). ${one.about} It has ${one.seats} seats.`, `${one.name} (${one.code}): ${name(one.level)} स्तर, ${time(one)}, हर साल ${one.seats} सीटें।`, `${one.name} (${one.code}): ${name(one.level)} तह, ${time(one)}, वार्षिक ${one.seats} सिट।`), { links: pages(list), chips: [fit(one.code), study(one.code)] });
+  if (is.programs || named) return say(L(level ? `${level} programs at PUSAT:` : found.length ? 'These programs match:' : `PUSAT offers ${list.length} programs:`, `PUSAT में ${level ? name(level) + ' स्तर के ' : ''}${list.length} कार्यक्रम${found.length ? ' मिले' : ' हैं'}:`, `PUSAT मा ${level ? name(level) + ' तहका ' : ''}${list.length} कार्यक्रम${found.length ? ' भेटिए' : ' छन्'}:`), { ...lines(p => p.name), chart: list.length > 1 ? seatChart(list) : undefined });
 
   /* Last try: words in notice titles */
   if (topic.length) {
     const r = data.notices.map(n => [topic.filter(x => clean(n.title).split(' ').some(y => same(x, y))).length, n]).filter(([k]) => k === topic.length);
-    if (r.length) return say('I found this on the notices page:', { items: r.slice(0, 5).map(([, n]) => ({ t: `${DAY(n.date)}: ${n.title}`, h: n.files[0] })), links: [{ t: 'All notices', h: '/notices/' }] });
+    if (r.length) return say(L('I found this on the notices page:', 'नोटिस पेज पर यह मिला:', 'सूचना पृष्ठमा यो भेटियो:'), { items: r.slice(0, 5).map(([, n]) => ({ t: `${DAY(n.date)}: ${n.title}`, h: n.files[0] })), links: [{ t: 'All notices', h: '/notices/' }] });
   }
-  return say(ne ? `यो वेबसाइटमा यसको जवाफ भेटिएन। कृपया कार्यालयमा सोध्नुहोस्: ${site.phones[0]}।` : `I could not find that on this website. Try other words, or ask the office on ${site.phones[0]}.`, { links: [office, write], chips: data.examples });
+  return say(L(`I could not find that on this website. Try other words, or ask the office on ${site.phones[0]}.`, `इस वेबसाइट पर इसका जवाब नहीं मिला। दूसरे शब्दों में पूछें, या कार्यालय से पूछें: ${site.phones[0]}।`, `यो वेबसाइटमा यसको जवाफ भेटिएन। अर्को शब्दमा सोध्नुहोस्, वा कार्यालयमा सोध्नुहोस्: ${site.phones[0]}।`), { links: [office, write], chips: examples });
 }
 
 /* The chat window */
@@ -215,6 +251,7 @@ if (typeof document !== 'undefined') {
     if (a.chart) d.append(bars(a.chart));
     if (a.links?.length) d.append(make('p', { className: 'chat-links' }, ...a.links.map(anchor)));
     if (a.chips?.length) d.append(make('p', { className: 'chat-chips' }, ...a.chips.map(c => make('button', { type: 'button', textContent: c, onclick: () => ask(c) }))));
+    if (a.lang) d.lang = a.lang;
     log.append(d);
     return d;
   }
@@ -224,7 +261,7 @@ if (typeof document !== 'undefined') {
     hush();
     mine(text);
     let a;
-    try { data ??= (await import('./chat-data.js' + new URL(import.meta.url).search)).default; a = reply(text, data, seen); past.push([text, a]); keep(); }
+    try { data ??= (await import('./chat-data.js' + new URL(import.meta.url).search)).default; a = reply(text, data, seen, aloud && lang.value !== 'en-IN' ? lang.value.slice(0, 2) : undefined); past.push([text, a]); keep(); }
     catch (e) { console.error(e); a = { text: 'The answers could not be loaded. Check your connection and try again.' }; }
     log.scrollTop += theirs(a).previousSibling.getBoundingClientRect().top - log.getBoundingClientRect().top - 8;
     if (aloud) speak(a);
@@ -238,9 +275,9 @@ if (typeof document !== 'undefined') {
   function speak(a) {
     if (!say) return;
     const items = (a.items || []).slice(0, 4).map(i => i.t), text = [a.text, ...items].join('. ').replace(/https?:\S+/g, '');
-    const want = /[\u0900-\u097f]/.test(a.text) ? ['ne', 'hi'] : ['en'], all = say.getVoices();
+    const want = a.lang === 'hi' ? ['hi'] : a.lang === 'ne' ? ['ne', 'hi'] : ['en'], all = say.getVoices();
     const v = want.map(l => all.find(x => x.lang.toLowerCase().startsWith(l))).find(Boolean);
-    if (!v && want[0] === 'ne') return; // an English voice cannot read Nepali
+    if (!v && want[0] !== 'en') return; // an English voice cannot read Hindi or Nepali
     const u = new SpeechSynthesisUtterance(text);
     if (v) u.voice = v;
     u.lang = v?.lang || 'en-US'; u.onend = u.onerror = idle; u.onstart = idle;
@@ -266,15 +303,16 @@ if (typeof document !== 'undefined') {
   };
   try { lang.value = localStorage.getItem(KEY + '-lang') || 'en-IN'; } catch {}
   if (!lang.value) lang.value = 'en-IN';
-  lang.onchange = () => { try { localStorage.setItem(KEY + '-lang', lang.value); } catch {} };
+  lang.onchange = () => { try { localStorage.setItem(KEY + '-lang', lang.value); } catch {} seen.lang = undefined; hello(); log.scrollTop = log.scrollHeight; };
   say?.getVoices(); // the list loads on first request
   addEventListener('pagehide', hush);
+  const hello = () => { const l = lang.value.slice(0, 2); theirs({ ...HELLO[l], lang: l }); };
   async function show(on) {
     box.hidden = !on; open.setAttribute('aria-expanded', on);
     try { sessionStorage.setItem(KEY + '-open', on ? 1 : ''); } catch {}
     if (!on) { hush(); heard.textContent = ''; return open.focus(); }
     if (!log.childElementCount) {
-      theirs({ text: 'Hello! Ask me about programs, seats, syllabus, admissions or notices. You can type, or press Speak to ask by voice.', chips: ['How many seats are in BIT?', 'Eligibility for BCA-IT', 'Latest notices', 'Show a chart of programs'] });
+      hello();
       for (const [q, a] of past) { mine(q); theirs(a); for (const [s, r] of PROGRAMS) if (r.test(clean(q))) seen.program = s; }
       log.scrollTop = log.scrollHeight;
     }

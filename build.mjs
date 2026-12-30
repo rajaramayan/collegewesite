@@ -52,8 +52,10 @@ const allCourses = Object.values(syllabus).flatMap(y => y.semesters.flatMap(m =>
 
 // What the chat button may answer from. The hash makes browsers fetch it again after a change.
 const chatData = `export default ${JSON.stringify({
-  site: { phones: site.phones, tel: tel(site.phones[0]), email: site.email, address: site.address, hours: site.hours, director: site.director, apply: site.apply, intake: { text: site.intake.text } },
+  site: { phones: site.phones, tel: tel(site.phones[0]), email: site.email, address: site.address, hours: site.hours, director: site.director, apply: site.apply, hoursHi: site.hours_hi, hoursNe: site.hours_ne, intake: { text: site.intake.text, hi: site.intake.text_hi, ne: site.intake.text_ne } },
   formFee: "For the 2083 intake, the entrance form fee was Rs. 1,500, or Rs. 3,000 late, for bachelor's and diploma programs.",
+  formFeeHi: 'वर्ष 2083 के दाखिले में स्नातक और डिप्लोमा का प्रवेश फॉर्म शुल्क रु. 1,500 था, देर से भरने पर रु. 3,000।',
+  formFeeNe: '२०८३ को भर्नामा स्नातक र डिप्लोमाको प्रवेश फाराम शुल्क रु. १,५०० थियो, ढिलो भर्दा रु. ३,०००।',
   examples: ['How many seats are in BIT?', 'Eligibility for BCA-IT', 'Latest notices', 'Show a chart of programs'],
   faq: json('chat.json'), notices,
   programs: programs.map(({ slug, code, name, level, length, terms, seats, fee, about, careers, eligibility }) => ({ slug, code, name, level, length, terms, seats, fee, about, careers, eligibility, semesters: syllabus[slug].semesters.map(m => ({ n: m.n, courses: [...m.courses] })) })),
